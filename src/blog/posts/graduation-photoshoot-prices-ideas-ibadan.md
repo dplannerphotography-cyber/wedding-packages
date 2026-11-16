@@ -1,7 +1,7 @@
 ---
 layout: layouts/post.njk
 title: "Graduation Photoshoot Prices and Ideas in Ibadan: A Graduate's Guide"
-description: "Planning your convocation photoshoot in Ibadan? Explore transparent studio rates from ₦2,000/picture, creative gown concepts, and fast 24-hour turnaround."
+description: "Planning your convocation photoshoot in Ibadan? Explore transparent studio rates from ₦3,000/photo, creative gown concepts, and fast 24-hour turnaround."
 lead: "Graduating from UI, The Polytechnic Ibadan, Lead City, Koladaisi, or Dominican University? Here is your complete guide to graduation photoshoot prices, creative concepts, and 24-hour delivery at DPlanner Photography, Ibadan."
 date: 2026-11-11
 category: "Studio Guide"
@@ -11,7 +11,7 @@ heroImage: /assets/portfolio/studio-portrait-02.webp
 heroAlt: "Gentleman in emerald green corduroy suit jacket and black turtleneck looking confident, DPlanner Photography Ibadan"
 heroCaption: "A polished studio portrait by Samuel Damilare at DPlanner Photography in Yemetu, Ibadan."
 ctaTitle: "Book Your Convocation Session at DPlanner"
-ctaText: "Standard studio portraits are ₦2,000 per edited picture with 24h delivery. Same-day express delivery: +₦500 per picture. Private air-conditioned changing space with mirror in Yemetu, Ibadan."
+ctaText: "Creative studio portraits are ₦3,000 per photo with 24h delivery. Full studio sessions: ₦20,000. Same-day express delivery: +₦500 per photo. Private air-conditioned changing space with mirror in Yemetu, Ibadan."
 ctaBtnText: "Book on WhatsApp"
 ctaPackageLink: "/photography/#pricing"
 ctaPackageLabel: "View Studio Rates"
@@ -43,8 +43,8 @@ At DPlanner Photography, pricing is straightforward: you pay per finished, profe
     </thead>
     <tbody>
       <tr>
-        <td><strong>Standard Studio Portrait</strong></td>
-        <td><strong>₦2,000</strong> <span style="font-size: 0.85em; color: var(--color-text-muted); display: block;">per edited picture</span></td>
+        <td><strong>Creative Portrait (Premium)</strong></td>
+        <td><strong>₦3,000</strong> <span style="font-size: 0.85em; color: var(--color-text-muted); display: block;">per edited photo</span></td>
         <td>
           <ul style="margin: 0; padding-left: 1.2rem; font-size: 0.95em;">
             <li>Standard delivery within <strong>24 hours</strong> of image selection</li>
@@ -52,6 +52,18 @@ At DPlanner Photography, pricing is straightforward: you pay per finished, profe
             <li>Choice of classic seamless backdrops (white, grey, black)</li>
             <li>Professional blemish retouching preserving authentic skin texture</li>
             <li>Private air-conditioned dressing room with mirror</li>
+          </ul>
+        </td>
+      </tr>
+      <tr>
+        <td><strong>Studio Session</strong></td>
+        <td><strong>₦20,000</strong> <span style="font-size: 0.85em; color: var(--color-text-muted); display: block;">per session</span></td>
+        <td>
+          <ul style="margin: 0; padding-left: 1.2rem; font-size: 0.95em;">
+            <li>Full studio session booking for graduates, families, and multiple looks</li>
+            <li>Dedicated shooting time with multiple outfit changes and backdrops</li>
+            <li>Guided creative posing direction by Samuel Damilare</li>
+            <li>Standard delivery within <strong>24 hours</strong></li>
           </ul>
         </td>
       </tr>

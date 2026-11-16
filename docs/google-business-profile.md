@@ -36,17 +36,17 @@ Add these services under **Services** in your Google Business Profile manager:
    - **Description**: Handcrafted 12×24 flush-mount synthetic photobook (50 designed pages) in an executive leather presentation briefcase, matching mini keepsake photobook, and custom anniversary calendar. Available to add to Essential or Classic.
 
 ### Studio & Portrait Photography
-5. **Standard Studio Portraits**
-   - **Price**: ₦2,000 per edited picture
+5. **Creative Portrait (Premium)**
+   - **Price**: ₦3,000 per photo
    - **Description**: Professional studio strobe session in our air-conditioned Yemetu studio. Choice of seamless backdrops (grey, white, wine, black), natural skin retouching, and delivery within 24 hours. Private dressing room with mirrors.
 
-6. **Same-Day Express Delivery (Add-on)**
-   - **Price**: +₦500 per picture
-   - **Description**: Priority expedited turnaround delivering your fully retouched high-resolution studio pictures on the same day as your shoot.
+6. **Studio Session**
+   - **Price**: ₦20,000 per session
+   - **Description**: Dedicated full studio session booking for families, birthdays, milestones, and multi-outfit portraits with guided creative direction by Samuel Damilare.
 
-7. **Creative Concept Portrait Sessions**
-   - **Price**: From ₦3,000 per picture
-   - **Description**: Editorial art-directed photography featuring custom lighting setups, professional posing consultation by Samuel Damilare, backdrop styling, and discipline-specific conceptual staging (graduations, corporate executives, birthdays).
+7. **Same-Day Express Delivery (Add-on)**
+   - **Price**: +₦500 per photo
+   - **Description**: Priority expedited turnaround delivering your fully retouched high-resolution studio pictures on the same day as your shoot.
 
 ---
 
@@ -75,7 +75,7 @@ Copy and paste these directly into Google Business Profile updates:
   Need fresh executive headshots, birthday portraits, or family photos without waiting weeks?
   
   Visit DPlanner Photography at 82 De ACE HALL, besides Turaya Food Canteen, Yemetu, Ibadan:
-  • Standard portraits: ₦2,000 per edited picture
+  • Creative portraits from ₦3,000 per photo; Studio sessions at ₦20,000
   • Delivered to your email or drive within 24 hours
   • Same-day express delivery available (+₦500/pic)
   • Air-conditioned studio with private dressing room

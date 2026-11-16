@@ -155,4 +155,4 @@ Before confirming your booking, verify that your photographer has:
 9. Fair 50/50 payment terms.
 10. Dual-card recording and redundant backup cameras.
 
-If you are planning your wedding in Ibadan or Lagos and value punctuality, cultural reverence, and verified turnaround, message our team on WhatsApp to check availability for your date.
+If you are planning your wedding in Ibadan or Lagos and value punctuality, cultural reverence, and verified turnaround, explore our transparent [wedding photography packages in Ibadan](/weddings/) (Essential ₦180,000, Classic ₦250,000, and Signature Album ₦450,000) or message our team on WhatsApp to check availability for your date.
