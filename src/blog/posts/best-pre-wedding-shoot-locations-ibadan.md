@@ -95,7 +95,7 @@ This is why many couples choose our dedicated photography studio at **82 De ACE 
   * **Absolute Privacy**: Dedicated dressing room with mirror for outfit adjustments away from public onlookers.
   * **Predictable Results**: Consistent, magazine-grade strobe illumination regardless of outdoor weather or time of day.
   * **Swift Turnaround**: Studio portraits are edited and delivered within **24 hours** of picture selection, with **same-day express delivery available for +₦500 per picture**.
-- **Pricing**: Standard studio portraits start from **₦2,000 per edited picture**, while creative concept shoots with tailored lighting and art direction start from **₦3,000 per picture**.
+- **Pricing**: Creative portraits start from **₦3,000 per photo**, while full studio sessions are **₦20,000 per session** (Same-day express delivery: +₦500 per photo).
 
 ---
 

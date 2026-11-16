@@ -70,6 +70,11 @@ htmlFiles.forEach(file => {
     }
   });
 
+  // Check for stale 2,000 studio pricing
+  if (content.includes('2,000') || content.includes('2000/pic')) {
+    errors.push(`Stale ₦2,000 reference found in ${relPath}`);
+  }
+
   // Check schema JSON-LD validity
   const schemaMatches = [...content.matchAll(/<script\s+type=["']application\/ld\+json["']>([\s\S]*?)<\/script>/gi)];
   schemaMatches.forEach((sm, idx) => {
