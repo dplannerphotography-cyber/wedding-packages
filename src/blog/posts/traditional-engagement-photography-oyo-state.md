@@ -98,4 +98,4 @@ Couples booking traditional engagement coverage receive:
 
 Every family's story is unique. Whether your engagement is taking place in a private family compound in Bodija or a major event center along Ring Road, we are here to document your heritage with timeless dignity.
 
-Message Samuel Damilare on WhatsApp with your planned date and venue to check availability.
+Explore our full [wedding photography packages in Ibadan](/weddings/) or message Samuel Damilare on WhatsApp with your planned date and venue to check availability.

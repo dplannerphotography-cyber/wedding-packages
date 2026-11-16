@@ -2190,3 +2190,293 @@ section[id] { scroll-margin-top: 90px; }
   .hero-title { font-size: 2rem; }
   .hero-section { padding: 36px 0 40px; }
 }
+
+
+/* ==========================================================================
+   WEDDING SEO & EXPERIENCE UPGRADES
+   ========================================================================== */
+
+.wedding-intro-section {
+  padding: 60px 0 30px;
+  background: var(--bg-page);
+}
+
+.wedding-features-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+  margin-top: 36px;
+}
+
+.wedding-feature-card {
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-lg);
+  padding: 30px 24px;
+  box-shadow: var(--shadow-card);
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+
+.wedding-feature-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-hover);
+  border-color: var(--border-gold);
+}
+
+.wedding-feature-icon {
+  width: 52px;
+  height: 52px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-champagne);
+  color: var(--wine-primary);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.4rem;
+  margin-bottom: 20px;
+}
+
+.wedding-feature-card h3 {
+  font-size: 1.25rem;
+  color: var(--text-dark);
+  margin-bottom: 12px;
+  font-family: 'Playfair Display', serif;
+}
+
+.wedding-feature-card p {
+  color: var(--text-body);
+  font-size: 0.95rem;
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+.wedding-feature-list {
+  list-style: none;
+  padding: 0;
+  margin: auto 0 0;
+  border-top: 1px solid var(--border-subtle);
+  padding-top: 14px;
+}
+
+.wedding-feature-list li {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.wedding-feature-list li i {
+  color: var(--gold-warm);
+  font-size: 0.8rem;
+}
+
+/* Portfolio Strip */
+.wedding-portfolio-strip {
+  padding: 40px 0 70px;
+  background: #ffffff;
+}
+
+.wedding-gallery-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 18px;
+  margin-top: 32px;
+}
+
+.wedding-photo-card {
+  background: #ffffff;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 1px solid var(--border-subtle);
+  box-shadow: var(--shadow-subtle);
+  transition: var(--transition);
+  display: flex;
+  flex-direction: column;
+}
+
+.wedding-photo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card);
+  border-color: var(--border-gold);
+}
+
+.wedding-photo-card figure {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.wedding-photo-img-wrap {
+  position: relative;
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: var(--bg-champagne);
+}
+
+.wedding-photo-img-wrap img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+  display: block;
+}
+
+.wedding-photo-card:hover .wedding-photo-img-wrap img {
+  transform: scale(1.04);
+}
+
+.wedding-photo-caption {
+  padding: 14px 16px;
+  background: #ffffff;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.wedding-photo-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--wine-primary);
+  margin-bottom: 4px;
+  display: block;
+}
+
+.wedding-photo-title {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text-dark);
+  margin-bottom: 6px;
+  line-height: 1.35;
+}
+
+.wedding-photo-specs {
+  font-size: 0.78rem;
+  color: var(--text-muted);
+}
+
+.portfolio-archive-cta {
+  text-align: center;
+  margin-top: 32px;
+}
+
+.portfolio-archive-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--wine-primary);
+  font-weight: 700;
+  font-size: 1.05rem;
+  text-decoration: none;
+  padding: 10px 22px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-champagne-light);
+  border: 1px solid var(--border-subtle);
+  transition: var(--transition);
+}
+
+.portfolio-archive-link:hover {
+  background: var(--bg-champagne);
+  color: var(--wine-dark);
+  border-color: var(--border-gold);
+  gap: 12px;
+}
+
+/* Guides Section */
+.wedding-guides-section {
+  padding: 60px 0 70px;
+  background: var(--bg-champagne-light);
+  border-top: 1px solid var(--border-subtle);
+}
+
+.guides-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 22px;
+  margin-top: 36px;
+}
+
+.guide-card {
+  background: #ffffff;
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-md);
+  padding: 24px;
+  box-shadow: var(--shadow-subtle);
+  display: flex;
+  flex-direction: column;
+  transition: var(--transition);
+  text-decoration: none;
+  color: inherit;
+}
+
+.guide-card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-card);
+  border-color: var(--wine-primary);
+}
+
+.guide-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: var(--gold-primary);
+  margin-bottom: 10px;
+}
+
+.guide-card h3 {
+  font-size: 1.15rem;
+  color: var(--text-dark);
+  margin-bottom: 10px;
+  font-family: 'Playfair Display', serif;
+  line-height: 1.35;
+}
+
+.guide-card p {
+  color: var(--text-body);
+  font-size: 0.9rem;
+  line-height: 1.5;
+  margin-bottom: 16px;
+  flex: 1;
+}
+
+.guide-read-more {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  color: var(--wine-primary);
+  font-weight: 700;
+  font-size: 0.88rem;
+  margin-top: auto;
+}
+
+.guide-card:hover .guide-read-more {
+  color: var(--wine-dark);
+  gap: 10px;
+}
+
+/* 5-step grid on how to book */
+.path-grid-5 {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 16px;
+}
+
+@media (max-width: 992px) {
+  .wedding-features-grid { grid-template-columns: 1fr; }
+  .path-grid-5 { grid-template-columns: repeat(2, 1fr); }
+  .wedding-gallery-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 576px) {
+  .path-grid-5 { grid-template-columns: 1fr; }
+  .wedding-gallery-grid { grid-template-columns: 1fr; }
+  .guides-grid { grid-template-columns: 1fr; }
+}

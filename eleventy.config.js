@@ -107,24 +107,39 @@ module.exports = function (eleventyConfig) {
     sameAs: [site.social.instagram, site.social.tiktok, site.social.facebook, site.social.x, site.googleUrl]
   }));
 
-  eleventyConfig.addFilter("packageSchema", (pkg, site) => ({
-    "@context": "https://schema.org",
-    "@type": "Service",
-    name: pkg.fullName,
-    serviceType: "Wedding photography",
-    description: pkg.description,
-    url: `${site.url}/weddings/${pkg.slug}/`,
-    provider: { "@id": site.url + "/#business" },
-    areaServed: site.areaServed.map((name) => ({ "@type": "City", name })),
-    offers: {
-      "@type": "Offer",
-      price: String(pkg.price),
-      priceCurrency: "NGN",
-      priceValidUntil: site.promo.ends.slice(0, 10),
-      availability: "https://schema.org/InStock",
-      url: `${site.url}/weddings/${pkg.slug}/`
+  eleventyConfig.addFilter("packageSchema", (pkg, site) => {
+    const isPromoActive = new Date() <= new Date(site.promo.ends);
+    const schema = {
+      "@context": "https://schema.org",
+      "@type": "Service",
+      name: pkg.fullName,
+      serviceType: "Wedding photography",
+      description: pkg.description,
+      url: `${site.url}/weddings/${pkg.slug}/`,
+      provider: { "@id": site.url + "/#business" },
+      areaServed: site.areaServed.map((name) => ({ "@type": "City", name }))
+    };
+
+    if (isPromoActive) {
+      schema.offers = {
+        "@type": "Offer",
+        price: String(pkg.price),
+        priceCurrency: "NGN",
+        priceValidUntil: site.promo.ends.slice(0, 10),
+        availability: "https://schema.org/InStock",
+        url: `${site.url}/weddings/${pkg.slug}/`
+      };
+    } else if (pkg.price2027) {
+      schema.offers = {
+        "@type": "Offer",
+        price: String(pkg.price2027),
+        priceCurrency: "NGN",
+        availability: "https://schema.org/InStock",
+        url: `${site.url}/weddings/${pkg.slug}/`
+      };
     }
-  }));
+    return schema;
+  });
 
   // Only answered questions go into FAQPage markup; TODO items are left out.
   eleventyConfig.addFilter("faqSchema", (faqs) => ({

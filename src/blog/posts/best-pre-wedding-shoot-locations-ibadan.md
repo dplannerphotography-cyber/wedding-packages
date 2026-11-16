@@ -116,3 +116,11 @@ To ensure your shoot day runs smoothly without stress:
 - **Footwear**: Always pack a pair of comfortable slides or flat sandals for moving between outdoor spots, swapping into heels only when the camera is ready.
 - **Touch-Up Essentials**: Bring a compact powder, blotting sheets, lip gloss, and hairpins to manage humidity during outdoor sessions.
 - **Hydration**: Keep a cooler with bottled water and light snacks in your car to keep your energy high throughout the shoot.
+
+---
+
+## Ready to Plan Your Wedding in Ibadan?
+
+Planning your full wedding celebration as well? Our [Signature Album Wedding Package](/weddings/signature/) includes a pre-wedding studio session in our Yemetu studio, in addition to full-day photo and cinema coverage, a 16×20 framed portrait, and a luxury handcrafted 12×24 flush-mount album.
+
+Explore our complete [wedding photography packages in Ibadan](/weddings/) or message Samuel Damilare directly on WhatsApp to check open dates on our calendar.

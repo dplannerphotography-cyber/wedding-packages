@@ -1,0 +1,20 @@
+{
+  "home": {
+    "performance": 94,
+    "accessibility": 94,
+    "bestPractices": 96,
+    "seo": 100
+  },
+  "weddings": {
+    "performance": 91,
+    "accessibility": 94,
+    "bestPractices": 96,
+    "seo": 100
+  },
+  "photography": {
+    "performance": 88,
+    "accessibility": 96,
+    "bestPractices": 96,
+    "seo": 100
+  }
+}
