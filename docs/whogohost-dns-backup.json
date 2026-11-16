@@ -1,0 +1,130 @@
+{
+  "domain": "dplanner.com.ng",
+  "exported_at": "2026-11-11T14:34:00Z",
+  "authoritative_nameservers": [
+    "nsa.whogohost.com",
+    "nsb.whogohost.com"
+  ],
+  "source": "WhoGoHost Control Panel (https://panel.whogohost.com/domains/dns/719241) and direct authoritative DNS query",
+  "records": [
+    {
+      "name": "@",
+      "type": "SOA",
+      "ttl": 86400,
+      "rdata": "nsa.whogohost.com whogohostalert.gmail.com 2026101500 3600 1800 1209600 86400",
+      "notes": "Zone authority"
+    },
+    {
+      "name": "@",
+      "type": "NS",
+      "ttl": 86400,
+      "rdata": "nsa.whogohost.com",
+      "notes": "WhoGoHost primary nameserver"
+    },
+    {
+      "name": "@",
+      "type": "NS",
+      "ttl": 86400,
+      "rdata": "nsb.whogohost.com",
+      "notes": "WhoGoHost secondary nameserver"
+    },
+    {
+      "name": "@",
+      "type": "A",
+      "ttl": 14400,
+      "rdata": "185.199.108.153",
+      "notes": "GitHub Pages IPv4 node 1"
+    },
+    {
+      "name": "@",
+      "type": "A",
+      "ttl": 14400,
+      "rdata": "185.199.109.153",
+      "notes": "GitHub Pages IPv4 node 2"
+    },
+    {
+      "name": "@",
+      "type": "A",
+      "ttl": 14400,
+      "rdata": "185.199.110.153",
+      "notes": "GitHub Pages IPv4 node 3"
+    },
+    {
+      "name": "@",
+      "type": "A",
+      "ttl": 14400,
+      "rdata": "185.199.111.153",
+      "notes": "GitHub Pages IPv4 node 4"
+    },
+    {
+      "name": "www",
+      "type": "CNAME",
+      "ttl": 14400,
+      "rdata": "dplannerphotography-cyber.github.io",
+      "notes": "GitHub Pages canonical CNAME"
+    },
+    {
+      "name": "@",
+      "type": "MX",
+      "ttl": 14400,
+      "rdata": "0 dplanner.com.ng",
+      "notes": "Primary mail exchange"
+    },
+    {
+      "name": "mail",
+      "type": "CNAME",
+      "ttl": 14400,
+      "rdata": "dplanner.com.ng",
+      "notes": "Webmail / mail routing"
+    },
+    {
+      "name": "ftp",
+      "type": "CNAME",
+      "ttl": 14400,
+      "rdata": "dplanner.com.ng",
+      "notes": "FTP routing"
+    },
+    {
+      "name": "@",
+      "type": "TXT",
+      "ttl": 14400,
+      "rdata": "v=spf1 +a +mx +include:relay.mailchannels.net +include:spf.antispamcloud.com ~all",
+      "notes": "SPF email sender policy"
+    },
+    {
+      "name": "campusboost",
+      "type": "TXT",
+      "ttl": 14440,
+      "rdata": "brevo-code:1509a95b1c750415379c2d06b69ac2b1",
+      "notes": "Brevo domain verification for campusboost"
+    },
+    {
+      "name": "brevo1._domainkey.campusboost",
+      "type": "CNAME",
+      "ttl": 14440,
+      "rdata": "b1.campusboost-dplanner-com-ng.dkim.brevo.com",
+      "notes": "Brevo DKIM key 1"
+    },
+    {
+      "name": "brevo2._domainkey.campusboost",
+      "type": "CNAME",
+      "ttl": 14440,
+      "rdata": "b2.campusboost-dplanner-com-ng.dkim.brevo.com",
+      "notes": "Brevo DKIM key 2"
+    },
+    {
+      "name": "_dmarc.campusboost",
+      "type": "TXT",
+      "ttl": 14440,
+      "rdata": "v=DMARC1; p=none; rua=mailto:rua@dmarc.brevo.com",
+      "notes": "DMARC policy for campusboost"
+    },
+    {
+      "name": "share",
+      "type": "CNAME",
+      "ttl": 14440,
+      "rdata": "campusboost-share.pages.dev",
+      "notes": "Cloudflare Pages deployment for campusboost share"
+    }
+  ]
+}

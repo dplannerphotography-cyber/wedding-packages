@@ -43,7 +43,7 @@ module.exports = function (eleventyConfig) {
         itemOffered: {
           "@type": "Service",
           name: "Studio Session",
-          description: "Full studio session booking for portraits, birthdays, maternity, or family sessions in Yemetu, Ibadan."
+          description: "Studio session in Yemetu, Ibadan: 5 creatively edited photos, a 1-minute video, all unedited pictures, and 2–3 outfits per session. Delivered within 24 hours."
         },
         price: "20000",
         priceCurrency: "NGN"

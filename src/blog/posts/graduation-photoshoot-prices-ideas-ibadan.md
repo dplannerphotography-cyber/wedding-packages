@@ -11,7 +11,7 @@ heroImage: /assets/portfolio/studio-portrait-02.webp
 heroAlt: "Gentleman in emerald green corduroy suit jacket and black turtleneck looking confident, DPlanner Photography Ibadan"
 heroCaption: "A polished studio portrait by Samuel Damilare at DPlanner Photography in Yemetu, Ibadan."
 ctaTitle: "Book Your Convocation Session at DPlanner"
-ctaText: "Creative studio portraits are ₦3,000 per photo with 24h delivery. Full studio sessions: ₦20,000. Same-day express delivery: +₦500 per photo. Private air-conditioned changing space with mirror in Yemetu, Ibadan."
+ctaText: "Creative studio portraits are ₦3,000 per photo with 24h delivery. Studio sessions are ₦20,000 (5 creatively edited photos, 1-min video, all unedited pictures, 2–3 outfits). Same-day express delivery: +₦500 per photo."
 ctaBtnText: "Book on WhatsApp"
 ctaPackageLink: "/photography/#pricing"
 ctaPackageLabel: "View Studio Rates"
@@ -51,7 +51,6 @@ At DPlanner Photography, pricing is straightforward: you pay per finished, profe
             <li>Controlled studio strobe illumination tailored for radiant skin tones</li>
             <li>Choice of classic seamless backdrops (white, grey, black)</li>
             <li>Professional blemish retouching preserving authentic skin texture</li>
-            <li>Private air-conditioned dressing room with mirror</li>
           </ul>
         </td>
       </tr>
@@ -60,9 +59,10 @@ At DPlanner Photography, pricing is straightforward: you pay per finished, profe
         <td><strong>₦20,000</strong> <span style="font-size: 0.85em; color: var(--color-text-muted); display: block;">per session</span></td>
         <td>
           <ul style="margin: 0; padding-left: 1.2rem; font-size: 0.95em;">
-            <li>Full studio session booking for graduates, families, and multiple looks</li>
-            <li>Dedicated shooting time with multiple outfit changes and backdrops</li>
-            <li>Guided creative posing direction by Samuel Damilare</li>
+            <li><strong>5 creatively edited photos</strong></li>
+            <li><strong>A 1-minute video</strong></li>
+            <li><strong>All unedited pictures</strong> included</li>
+            <li><strong>2–3 outfits per session</strong></li>
             <li>Standard delivery within <strong>24 hours</strong></li>
           </ul>
         </td>
@@ -147,7 +147,7 @@ DPlanner Photography is conveniently situated in the heart of Ibadan, making it 
 
 - **Studio Address**: **82 De ACE HALL, besides Turaya Food Canteen, Yemetu, Ibadan, Oyo State**.
 - **Proximity**: Located about 20 minutes from UI and central commercial hubs.
-- **Studio Facilities**: Fully air-conditioned, private changing room with mirror, and seamless backdrops in white, grey, and black.
+- **Studio Facilities**: Fully air-conditioned comfort, controlled strobe illumination, and seamless backdrops in white, grey, and black.
 - **Operating Hours**:
   * **Monday to Saturday**: Studio doors open from **9:00 AM**.
   * **2nd & Last Sunday of Each Month**: Open for afternoon appointments from **3:00 PM**.

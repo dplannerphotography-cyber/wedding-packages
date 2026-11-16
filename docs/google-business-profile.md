@@ -9,7 +9,7 @@ Use the copy and assets below to set up and maintain the official **Google Busin
 > **Character Count**: 697 / 750 characters.
 
 ```text
-DPlanner Photography is a premier photography and cinema studio based at 82 De ACE HALL, besides Turaya Food Canteen, Yemetu, Ibadan. Led by Samuel Damilare, we specialise in wedding photography, cinematic highlight films, executive studio portraits, and milestone celebrations. We serve clients across Ibadan and Lagos, and are available for travel nationwide. Our air-conditioned Yemetu studio offers private dressing rooms and rapid 24-hour turnaround on studio portraits, with same-day express delivery available (+₦500/pic). From vibrant traditional Yoruba engagements in bespoke Aso-Oke to clean white weddings and corporate headshots, we capture timeless memories with uncompromising craft.
+DPlanner Photography is a premier photography and cinema studio based at 82 De ACE HALL, besides Turaya Food Canteen, Yemetu, Ibadan. Led by Samuel Damilare, we specialise in wedding photography, cinematic highlight films, executive studio portraits, and milestone celebrations. We serve clients across Ibadan and Lagos, and are available for travel nationwide. Our air-conditioned Yemetu studio offers rapid 24-hour turnaround on studio portraits, with same-day express delivery available (+₦500/pic). From vibrant traditional Yoruba engagements in bespoke Aso-Oke to clean white weddings and corporate headshots, we capture timeless memories with uncompromising craft.
 ```
 
 ---
@@ -38,11 +38,11 @@ Add these services under **Services** in your Google Business Profile manager:
 ### Studio & Portrait Photography
 5. **Creative Portrait (Premium)**
    - **Price**: ₦3,000 per photo
-   - **Description**: Professional studio strobe session in our air-conditioned Yemetu studio. Choice of seamless backdrops (grey, white, wine, black), natural skin retouching, and delivery within 24 hours. Private dressing room with mirrors.
+   - **Description**: Professional studio strobe session in our air-conditioned Yemetu studio. Choice of seamless backdrops (grey, white, wine, black), natural skin retouching, and delivery within 24 hours.
 
 6. **Studio Session**
    - **Price**: ₦20,000 per session
-   - **Description**: Dedicated full studio session booking for families, birthdays, milestones, and multi-outfit portraits with guided creative direction by Samuel Damilare.
+   - **Description**: Complete studio session package including 5 creatively edited photos, a 1-minute video, all unedited pictures, and 2–3 outfits per session. Delivered within 24 hours.
 
 7. **Same-Day Express Delivery (Add-on)**
    - **Price**: +₦500 per photo
@@ -78,7 +78,7 @@ Copy and paste these directly into Google Business Profile updates:
   • Creative portraits from ₦3,000 per photo; Studio sessions at ₦20,000
   • Delivered to your email or drive within 24 hours
   • Same-day express delivery available (+₦500/pic)
-  • Air-conditioned studio with private dressing room
+  • Air-conditioned studio with controlled lighting & backdrops
   
   Open Monday–Saturday from 9:00 AM, and 2nd & last Sunday of each month from 3:00 PM. Walk-ins and appointments welcome!
 - **Button**: Book / Call Now

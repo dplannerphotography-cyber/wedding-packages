@@ -89,13 +89,13 @@ While outdoor locations offer natural variety, weather in Nigeria can be unpredi
 
 This is why many couples choose our dedicated photography studio at **82 De ACE HALL, besides Turaya Food Canteen, Yemetu, Ibadan**.
 
-- **The Visual Aesthetic & Facilities**: Fully air-conditioned comfort, private changing room with mirror, controlled studio strobe lighting, and classic seamless backdrops in white, grey, and black.
+- **The Visual Aesthetic & Facilities**: Fully air-conditioned comfort, controlled studio strobe lighting, and classic seamless backdrops in white, grey, and black.
 - **The Advantages**:
   * **Complete Climate Control**: Air-conditioned studio comfort preserves your makeup, hair styling, and ironed clothing.
-  * **Absolute Privacy**: Dedicated dressing room with mirror for outfit adjustments away from public onlookers.
+  * **Distraction-Free Environment**: Focused studio setting for comfortable couple portrait sessions.
   * **Predictable Results**: Consistent, magazine-grade strobe illumination regardless of outdoor weather or time of day.
   * **Swift Turnaround**: Studio portraits are edited and delivered within **24 hours** of picture selection, with **same-day express delivery available for +₦500 per picture**.
-- **Pricing**: Creative portraits start from **₦3,000 per photo**, while full studio sessions are **₦20,000 per session** (Same-day express delivery: +₦500 per photo).
+- **Pricing**: Creative portraits start from **₦3,000 per photo**, while full studio sessions are **₦20,000 per session** (includes 5 creatively edited photos, a 1-minute video, all unedited pictures, and 2–3 outfits per session; same-day express delivery: +₦500 per photo).
 
 ---
 
