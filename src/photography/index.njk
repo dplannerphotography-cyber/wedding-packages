@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 title: "Photo Studio in Ibadan — Portraits, Birthdays & Events | DPlanner Photography"
-description: "Professional photo studio in Yemetu, Ibadan for portraits, birthdays, children and event coverage. Creative portraits from ₦3,000/photo, studio sessions ₦20,000. 24h delivery."
+description: "Professional photo studio in Yemetu, Ibadan for portraits, birthdays, children and event coverage. Creative portraits ₦3,000/picture (24h delivery), studio sessions ₦20,000, outdoor night shoots ₦20,000."
 ogImage: /assets/og/home.png
 permalink: /photography/
 extraCss: /assets/css/photography.css
@@ -12,14 +12,16 @@ breadcrumbs:
   - name: "Photography"
     url: "/photography/"
 pageFaqs:
-  - q: "How do I book a studio session or wedding?"
-    a: "A 50% deposit secures your studio session. For weddings and major events, a 50% non-refundable deposit secures your date on our calendar. The remaining balance is due before final delivery. Bookings are confirmed directly on WhatsApp (+234 816 820 4080)."
+  - q: "How do I book a studio session, night shoot or wedding?"
+    a: "A 50% deposit secures your studio session or night shoot. For weddings and major events, a 50% non-refundable deposit secures your date on our calendar. The remaining balance is due before final delivery. Bookings are confirmed directly on WhatsApp (+234 816 820 4080)."
   - q: "How quickly will I receive my edited pictures?"
-    a: "Studio portraits are edited and delivered within 24 hours of your picture selection. Same-day express delivery: +₦500 per picture. For weddings, highlight films are delivered within 1 week, and edited wedding photos are delivered within 3–4 weeks after the wedding."
+    a: "In-studio Creative Portraits and Studio Sessions are edited and delivered within 24 hours of your picture selection (same-day express delivery: +₦500 per picture). Outdoor Night Shoot pictures are delivered within 48 hours. For weddings, highlight films are delivered within 1 week, and edited wedding photos are delivered within 3–4 weeks after the wedding."
   - q: "Where is your studio located and what are your opening hours?"
     a: "Our studio is located at 82 De ACE HALL, besides Turaya Food Canteen, Yemetu, Ibadan, Oyo State. We are open Monday to Saturday from 9:00 AM, and on the 2nd and last Sunday of the month from 3:00 PM."
-  - q: "What are your rates for studio portraits?"
-    a: "Creative portraits are ₦3,000 per edited photo (Same-day express delivery: +₦500 per photo). Studio sessions are ₦20,000 and include 5 creatively edited photos, a 1-minute video, all unedited pictures, and 2–3 outfits per session."
+  - q: "What are your rates for studio portraits and night shoots?"
+    a: "Creative portraits are ₦3,000 per edited picture (delivered within 24 hours; same-day express delivery: +₦500 per picture). Studio sessions are ₦20,000 per session (5 creatively edited photos, a 1-minute video, all unedited pictures, and 2–3 outfits per session; delivered within 24 hours). Outdoor Night Shoots are ₦20,000 for 5 edited pictures (shot outdoors or on location from 7:00 PM, delivered within 48 hours, extra pictures ₦4,000 each; location/transport fees, if any, confirmed on WhatsApp)."
+  - q: "How does the Night Shoot package work?"
+    a: "The Night Shoot is ₦20,000 for 5 edited pictures, shot outdoors or on location (not in the studio) starting from 7:00 PM. Edited pictures are delivered within 48 hours, and extra pictures are ₦4,000 each. A 50% deposit secures the session, and location or transport fees, if any, are confirmed on WhatsApp (+234 816 820 4080)."
   - q: "Do you travel outside Ibadan for weddings and events?"
     a: "Yes. While our physical studio base is in Yemetu, Ibadan, we regularly shoot in both Ibadan and Lagos, and are available for travel nationwide (and abroad) upon request."
   - q: "What wedding packages do you offer?"
@@ -327,72 +329,52 @@ pageFaqs:
   <div class="container">
     <div class="section-editorial-head">
       <span class="label-over">Transparent Rates</span>
-      <h2 class="section-title">Studio &amp; Portrait Pricing</h2>
+      <h2 class="section-title">Studio &amp; Outdoor Portrait Pricing</h2>
       <p class="section-sub">
-        Clear, upfront rates for studio portraits and creative sessions at our Yemetu, Ibadan studio.
+        Clear, upfront rates for in-studio portraits, complete studio sessions at our Yemetu, Ibadan studio, and outdoor night shoots from 7:00 PM.
       </p>
     </div>
 
     <div class="pricing-cards-grid">
-      
-      <!-- Creative Portrait (Premium) -->
-      <div class="pricing-card featured-card">
-        <span class="pricing-card-badge">Per-Photo Pricing</span>
-        <h3>Creative Portrait (Premium)</h3>
-        <p class="pricing-rate-sub">Headshots, personal branding, graduations &amp; creative portraits</p>
-        <div class="pricing-rate-line">₦3,000</div>
-        <p class="pricing-rate-sub">per edited photo (Same-day express delivery: +₦500 per photo)</p>
+      {%- for pkg in studio_packages %}
+      <div class="pricing-card{% if pkg.popular %} featured-card{% endif %}" id="pricing-{{ pkg.anchor }}">
+        <span class="pricing-card-badge"{% if not pkg.popular %} style="background:var(--wine-primary)"{% endif %}>{{ pkg.badge }}</span>
+        <h3>{{ pkg.name }}</h3>
+        <p class="pricing-rate-sub">{{ pkg.tagline }}</p>
+        <div class="pricing-rate-line">{{ pkg.price | naira }}</div>
+        <p class="pricing-rate-sub">{{ pkg.priceUnit }} &bull; Delivery: {{ pkg.turnaround }}</p>
         <ul class="pricing-features-list">
-          <li><i class="fa-solid fa-check" aria-hidden="true"></i> Controlled professional studio strobes</li>
-          <li><i class="fa-solid fa-check" aria-hidden="true"></i> Choice of seamless studio backdrops</li>
-          <li><i class="fa-solid fa-check" aria-hidden="true"></i> Natural skin retouching &amp; guided posing</li>
-          <li><i class="fa-solid fa-check" aria-hidden="true"></i> Standard delivery within 24 hours</li>
-          <li><i class="fa-solid fa-check" aria-hidden="true"></i> High-resolution digital files</li>
+          {%- for feature in pkg.features %}
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i> {{ feature }}</li>
+          {%- endfor %}
+          <li><i class="fa-solid fa-lock" aria-hidden="true"></i> {{ site.studioDeposit }}</li>
         </ul>
-        <a href="{{ "Hello DPlanner Photography, I would like to book a Creative Portrait session (₦3,000/photo) at your Yemetu, Ibadan studio." | wa }}" class="btn btn-primary" target="_blank" rel="noopener noreferrer">
-          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Book Creative Portrait
+        <a href="{{ pkg.waMessage | wa }}" class="btn {% if pkg.popular %}btn-primary{% else %}btn-outline{% endif %}" target="_blank" rel="noopener noreferrer">
+          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> {{ pkg.ctaLabel }}
         </a>
+        <div class="card-links" style="margin-top: 12px;">
+          <a href="/studio-prices/#{{ pkg.anchor }}">Shareable page &rarr;</a>
+          <button type="button" class="share-btn"
+                  data-share-url="/studio-prices/#{{ pkg.anchor }}"
+                  data-share-title="{{ pkg.name }} ({{ pkg.price | naira }}) – {{ site.name }}"
+                  data-share-text="{{ pkg.shareText }}">
+            <i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Share
+          </button>
+        </div>
       </div>
+      {%- endfor %}
+    </div>
 
-      <!-- Studio Session -->
-      <div class="pricing-card">
-        <span class="pricing-card-badge" style="background:var(--wine-primary)">Per-Session Pricing</span>
-        <h3>Studio Session</h3>
-        <p class="pricing-rate-sub">Comprehensive studio package for portraits, birthdays &amp; personal branding</p>
-        <div class="pricing-rate-line">₦20,000</div>
-        <p class="pricing-rate-sub">per session (complete package)</p>
-        <ul class="pricing-features-list">
-          <li><i class="fa-solid fa-check" aria-hidden="true"></i> <strong>5 creatively edited photos</strong></li>
-          <li><i class="fa-solid fa-check" aria-hidden="true"></i> <strong>A 1-minute video</strong></li>
-          <li><i class="fa-solid fa-check" aria-hidden="true"></i> <strong>All unedited pictures</strong> included</li>
-          <li><i class="fa-solid fa-check" aria-hidden="true"></i> <strong>2–3 outfits per session</strong></li>
-          <li><i class="fa-solid fa-check" aria-hidden="true"></i> Controlled studio strobes &amp; backdrops</li>
-          <li><i class="fa-solid fa-check" aria-hidden="true"></i> Standard delivery within 24 hours</li>
-        </ul>
-        <a href="{{ "Hello DPlanner Photography, I would like to book a Studio Session (₦20,000/session) at your Yemetu, Ibadan studio." | wa }}" class="btn btn-outline" target="_blank" rel="noopener noreferrer">
-          <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Book Studio Session
-        </a>
-      </div>
-
-      <!-- Wedding Packages Preview -->
-      <div class="pricing-card">
-        <span class="pricing-card-badge" style="background:var(--gold-warm)">Seasonal Promo</span>
-        <h3>Wedding Photography &amp; Film</h3>
-        <p class="pricing-rate-sub">Complete coverage for traditional &amp; church weddings</p>
-        <div class="pricing-rate-line">From ₦180,000</div>
-        <p class="pricing-rate-sub">Promo valid until 31 December 2026</p>
-        <ul class="pricing-features-list">
-          <li><i class="fa-solid fa-check" aria-hidden="true"></i> Essential Package: ₦180,000 (was ₦200,000)</li>
-          <li><i class="fa-solid fa-check" aria-hidden="true"></i> Classic Package (Photo + Video): ₦250,000</li>
-          <li><i class="fa-solid fa-check" aria-hidden="true"></i> Signature Album Package: ₦450,000</li>
-          <li><i class="fa-solid fa-check" aria-hidden="true"></i> Photobook Collection Add-on: ₦180,000</li>
-          <li><i class="fa-solid fa-check" aria-hidden="true"></i> Shoots in Ibadan, Lagos &amp; nationwide</li>
-        </ul>
-        <a href="/weddings/" class="btn btn-outline">
-          <span>Compare All Packages</span> &rarr;
-        </a>
-      </div>
-
+    <div style="text-align: center; margin-top: 32px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px;">
+      <a href="/studio-prices/" class="btn btn-primary">
+        <i class="fa-solid fa-tags" aria-hidden="true"></i> View &amp; Share Studio Prices Page
+      </a>
+      <a href="/assets/studio-prices.jpg" download="DPlanner-Studio-Prices.jpg" class="btn btn-outline">
+        <i class="fa-solid fa-download" aria-hidden="true"></i> Download Studio Price List
+      </a>
+      <a href="/weddings/" class="btn btn-outline">
+        <i class="fa-solid fa-ring" aria-hidden="true"></i> Compare Wedding Packages (From ₦180,000) &rarr;
+      </a>
     </div>
   </div>
 </section>
@@ -614,8 +596,9 @@ pageFaqs:
         <div class="form-group">
           <label for="service_type">Session / Service Type *</label>
           <select id="service_type" name="service_type" class="form-control">
-            <option value="Creative Portrait (₦3,000/photo)">Creative Portrait (₦3,000/photo)</option>
+            <option value="Creative Portrait (₦3,000/picture)">Creative Portrait (₦3,000/picture)</option>
             <option value="Studio Session (₦20,000/session)">Studio Session (₦20,000/session)</option>
+            <option value="Night Shoot (₦20,000 — 5 outdoor pictures from 7 PM)">Night Shoot (₦20,000 — 5 outdoor pictures from 7 PM)</option>
             <option value="Wedding Photography Coverage">Wedding Photography Coverage (From ₦180,000)</option>
             <option value="Birthday & Milestone Shoot">Birthday &amp; Milestone Shoot</option>
             <option value="Corporate / Event Coverage">Corporate / Event Coverage</option>

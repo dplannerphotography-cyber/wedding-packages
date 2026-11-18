@@ -33,22 +33,31 @@ Core specialties:
 2. DETAILED SERVICES & PRICING
 ================================================================================
 
-A. STUDIO & PORTRAIT PHOTOGRAPHY (Yemetu Studio, Ibadan)
-- Creative Portrait (Premium): ₦3,000 per edited photo (per-photo pricing)
+A. STUDIO & OUTDOOR PORTRAIT PHOTOGRAPHY (Ibadan)
+- Creative Portrait (Premium): ₦3,000 per edited picture (per-photo pricing)
 - Studio Session: ₦20,000 per session (per-session pricing)
-- Turnaround: Delivered within 24 hours of picture selection
-- Same-day Express Delivery: +₦500 per photo
-- Inclusions for Creative Portraits:
-  * Access to controlled studio strobes and backdrop choices
+- Night Shoot: ₦20,000 for 5 edited pictures (outdoors / on location from 7:00 PM)
+- Turnaround (In-Studio Creative Portrait & Studio Session): Delivered within 24 hours of picture selection
+- Turnaround (Outdoor Night Shoot): Delivered within 48 hours
+- Same-day Express Delivery (In-Studio): +₦500 per picture
+- Inclusions for Creative Portraits (₦3,000/picture):
+  * Access to controlled studio strobes and backdrop choices at Yemetu studio
   * Natural skin retouching preserving genuine skin texture
-  * High-resolution digital files delivered via download link
-- Inclusions for Studio Sessions:
+  * High-resolution digital files delivered within 24 hours
+- Inclusions for Studio Sessions (₦20,000/session):
   * 5 creatively edited photos
   * A 1-minute video
   * All unedited pictures from the session
   * 2–3 outfits per session
-  * Access to controlled studio strobes and backdrop choices
+  * Access to controlled studio strobes and backdrop choices at Yemetu studio
   * High-resolution gallery delivered within 24 hours
+- Inclusions for Night Shoots (₦20,000 for 5 edited pictures):
+  * 5 edited pictures
+  * Outdoors / on location (not in the studio), starting from 7:00 PM
+  * Delivered within 48 hours
+  * Extra pictures: ₦4,000 each
+  * 50% deposit secures the session
+  * Location/transport fees, if any, are confirmed on WhatsApp
 
 C. 2026 WEDDING PHOTOGRAPHY & FILM PACKAGES (Valid through 31 Dec 2026)
 
@@ -100,14 +109,15 @@ D. BIRTHDAY, CORPORATE & DOCUMENTARY EVENTS
 ================================================================================
 3. TURNAROUND TIMES & DELIVERY COMMITMENTS
 ================================================================================
-- Studio Portraits: Standard delivery within 24 hours of client photo selection. Same-day express delivery: +₦500 per picture.
+- In-Studio Portraits & Studio Sessions: Delivered within 24 hours of client photo selection. Same-day express delivery: +₦500 per picture.
+- Outdoor Night Shoots: Delivered within 48 hours.
 - Wedding Highlight Films: Delivered within 1 week after the wedding.
 - Edited Wedding Photos: Delivered within 3–4 weeks after the wedding.
 
 ================================================================================
 4. BOOKING TERMS & PAYMENT SCHEDULE
 ================================================================================
-- Studio Sessions: 50% deposit required to confirm appointment. Balance due before final image delivery.
+- Studio Sessions & Night Shoots: 50% deposit secures the session. Balance due before final image delivery.
 - Weddings & Major Events: 50% non-refundable deposit secures and guarantees your date on our calendar. Dates are held strictly first-come, first-served upon confirmed deposit payment. The 50% balance is due prior to final delivery of photos and films.
 - How to Book: WhatsApp (+234 816 820 4080) is the official booking channel. Clients share event date, location, and desired package to receive payment details and written confirmation.
 
@@ -124,6 +134,10 @@ D. BIRTHDAY, CORPORATE & DOCUMENTARY EVENTS
 6. CANONICAL SITEMAP & DEEP LINKS
 ================================================================================
 - Homepage: https://dplanner.com.ng/
+- Studio Prices: https://dplanner.com.ng/studio-prices/
+  * Creative Portrait: https://dplanner.com.ng/studio-prices/#creative
+  * Studio Session: https://dplanner.com.ng/studio-prices/#studio-session
+  * Night Shoot: https://dplanner.com.ng/studio-prices/#night-shoot
 - Photography Division: https://dplanner.com.ng/photography/
 - Wedding Packages Hub: https://dplanner.com.ng/weddings/
 - Essential Package: https://dplanner.com.ng/weddings/essential/

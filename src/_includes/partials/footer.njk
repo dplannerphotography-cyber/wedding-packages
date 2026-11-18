@@ -17,13 +17,14 @@
     </div>
 
     <div class="footer-col">
-      <h4>Weddings</h4>
+      <h4>Services &amp; Prices</h4>
       <ul>
-        <li><a href="/weddings/">Compare packages</a></li>
+        <li><a href="/studio-prices/">Studio Prices</a></li>
+        <li><a href="/photography/">Studio &amp; Portraits</a></li>
+        <li><a href="/weddings/">Wedding Packages</a></li>
         {%- for pkg in packages %}
         <li><a href="/weddings/{{ pkg.slug }}/">{{ pkg.name }}</a></li>
         {%- endfor %}
-        <li><a href="/weddings/#terms">Booking terms</a></li>
         <li><a href="/blog/">Journal &amp; Guides</a></li>
       </ul>
     </div>
@@ -34,6 +35,7 @@
       <p><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> <a href="https://wa.me/{{ site.whatsapp }}" class="footer-plain-link">{{ site.phoneDisplay }}</a></p>
       <p><i class="fa-regular fa-envelope" aria-hidden="true"></i> <a href="mailto:{{ site.email }}" class="footer-plain-link">{{ site.email }}</a></p>
       <p><i class="fa-regular fa-clock" aria-hidden="true"></i> Mon–Sat from 9:00 AM; 2nd &amp; last Sunday from 3:00 PM</p>
+      <p><a href="/assets/studio-prices.jpg" download="DPlanner-Studio-Prices.jpg" class="footer-pdf-link"><i class="fa-solid fa-download" aria-hidden="true"></i> Download Studio Price List</a></p>
       <p><a href="/assets/dplanner-wedding-promo.pdf" download="DPlanner-Wedding-Promo-2026.pdf" class="footer-pdf-link promo-only"><i class="fa-solid fa-file-pdf" aria-hidden="true"></i> Wedding promo brochure (PDF)</a></p>
     </div>
   </div>

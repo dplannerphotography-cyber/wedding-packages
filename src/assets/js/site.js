@@ -136,17 +136,19 @@
 
   /* ---------- Highlight the package a link points to ---------- */
   function setupPackageHighlight() {
-    var anchors = ["essential", "classic", "signature", "addon"];
+    var anchors = ["essential", "classic", "signature", "addon", "creative", "studio-session", "night-shoot"];
+    var aliases = { "session": "studio-session", "standard": "studio-session" };
 
     function highlight() {
-      var id = location.hash.replace("#", "");
+      var rawId = location.hash.replace("#", "");
+      var id = aliases[rawId] || rawId;
       if (anchors.indexOf(id) === -1) return;
       var card = document.getElementById(id);
       if (!card) return;
       card.scrollIntoView({ behavior: "instant", block: "start" });
       // Scroll once more after fonts and images have settled, in case the layout moved
       setTimeout(function () {
-        if (location.hash === "#" + id) card.scrollIntoView({ behavior: "instant", block: "start" });
+        if (location.hash === "#" + rawId) card.scrollIntoView({ behavior: "instant", block: "start" });
       }, 1200);
       card.classList.remove("is-highlighted");
       void card.offsetWidth; // restart the animation

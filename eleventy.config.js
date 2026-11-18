@@ -25,30 +25,22 @@ module.exports = function (eleventyConfig) {
   // JSON-LD: output as a safe string for a <script type="application/ld+json">
   eleventyConfig.addFilter("jsonld", (obj) => JSON.stringify(obj, null, 2).replace(/</g, "\\u003c"));
 
+  const studioPackages = require("./src/_data/studio_packages.json");
+
   eleventyConfig.addFilter("businessSchema", (site) => {
     const isPromoActive = new Date() <= new Date(site.promo.ends);
-    const offers = [
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Creative Portrait (Premium)",
-          description: "Controlled studio strobes, backdrop choice, natural skin retouching and 24-hour delivery in Yemetu, Ibadan. Same-day express delivery: +₦500 per photo."
-        },
-        price: "3000",
-        priceCurrency: "NGN"
+    const offers = studioPackages.map((pkg) => ({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: pkg.fullName || pkg.name,
+        description: pkg.schemaDescription
       },
-      {
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Studio Session",
-          description: "Studio session in Yemetu, Ibadan: 5 creatively edited photos, a 1-minute video, all unedited pictures, and 2–3 outfits per session. Delivered within 24 hours."
-        },
-        price: "20000",
-        priceCurrency: "NGN"
-      }
-    ];
+      price: String(pkg.price),
+      priceCurrency: "NGN",
+      availability: "https://schema.org/InStock",
+      url: `${site.url}/studio-prices/#${pkg.anchor}`
+    }));
 
     if (isPromoActive) {
       offers.push({
@@ -151,6 +143,24 @@ module.exports = function (eleventyConfig) {
     }
     return schema;
   });
+
+  eleventyConfig.addFilter("studioPackageSchema", (pkg, site) => ({
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name: pkg.fullName || pkg.name,
+    serviceType: "Portrait photography",
+    description: pkg.schemaDescription || pkg.description,
+    url: `${site.url}/studio-prices/#${pkg.anchor}`,
+    provider: { "@id": site.url + "/#business" },
+    areaServed: site.areaServed.map((name) => ({ "@type": "City", name })),
+    offers: {
+      "@type": "Offer",
+      price: String(pkg.price),
+      priceCurrency: "NGN",
+      availability: "https://schema.org/InStock",
+      url: `${site.url}/studio-prices/#${pkg.anchor}`
+    }
+  }));
 
   // Only answered questions go into FAQPage markup; TODO items are left out.
   eleventyConfig.addFilter("faqSchema", (faqs) => ({
