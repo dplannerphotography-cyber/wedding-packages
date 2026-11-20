@@ -11,7 +11,7 @@ heroImage: /assets/portfolio/couples-01.webp
 heroAlt: "Studio portrait of an elegant couple in formal evening attire, DPlanner Photography Ibadan"
 heroCaption: "Formal couple portrait captured with controlled studio lighting in Ibadan by Samuel Damilare."
 ctaTitle: "Experience the DPlanner Classic Package"
-ctaText: "Full-day photo and cinematic highlight film coverage with guaranteed written delivery dates. The most popular choice for couples in Ibadan and Lagos."
+ctaText: "Full-day photo and cinematic highlight film coverage, with highlight films delivered within 1 week and edited photos within 3–4 weeks. The most popular choice for couples in Ibadan and Lagos."
 ctaBtnText: "Check Your Date on WhatsApp"
 ctaPackageLink: "/weddings/classic/"
 ctaPackageLabel: "View Classic Package"
@@ -49,7 +49,7 @@ This is the single most important question you will ask. It is surprisingly comm
 - When will the full edited gallery be delivered?
 - What happens if the photographer misses the deadline?
 
-At **DPlanner Photography**, we give every couple written delivery guarantees:
+At **DPlanner Photography**, our delivery timelines are:
 - **Cinematic Highlight Films**: Delivered within **1 week** after the wedding.
 - **Complete Edited Photo Galleries**: Delivered within **3–4 weeks** after the wedding.
 - **Studio Portraits**: Delivered within **24 hours** (Same-day express delivery: +₦500 per picture).

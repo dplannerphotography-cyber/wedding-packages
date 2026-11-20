@@ -125,9 +125,9 @@ Our **12×24 flush-mount synthetic photobook (50 designed pages)** uses thick, l
 
 One of the most frequent complaints couples share about Nigerian wedding photographers is waiting six to twelve months to receive their pictures.
 
-Before signing any contract or paying a deposit, **insist on having guaranteed delivery turnaround times in writing**.
+Before signing any contract or paying a deposit, **ask for the delivery turnaround times in writing**.
 
-At DPlanner Photography, our written turnaround guarantees are:
+At DPlanner Photography, our delivery timelines are:
 - **Cinematic Highlight Films**: Delivered within **1 week** after the wedding.
 - **Complete Edited Photo Galleries**: Delivered within **3–4 weeks** after the wedding.
 - **Studio Portrait Sessions**: Delivered within **24 hours** (Same-day express delivery: +₦500 per picture).

@@ -4,7 +4,8 @@
   "scripts": {
     "build": "eleventy",
     "start": "eleventy --serve --port 8812",
-    "og": "node scripts/make-og.js"
+    "og": "node scripts/make-og.js",
+    "favicon": "node scripts/make-favicon.js"
   },
   "devDependencies": {
     "@11ty/eleventy": "^3.1.8"
