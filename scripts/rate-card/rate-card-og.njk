@@ -1,0 +1,74 @@
+{#-
+  1200x630 share-preview (og:image) version of the Studio Rates card: same palette,
+  fonts and row style as rate-card.njk, laid out landscape. Rendered by
+  scripts/make-rate-card.js.
+-#}
+<!doctype html>
+<html lang="en" style="visibility: hidden">
+<head>
+<meta charset="utf-8">
+<title>DPlanner Photography — Studio Rates (share image, 1200x630)</title>
+<style>
+{{ fontFaces | safe }}
+body{margin:0}
+</style>
+</head>
+<body>
+<div style="width: 1200px; height: 630px; box-sizing: border-box; background: #F7F0E6; color: #3A1218; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; display: flex; flex-direction: column">
+
+  <div style="flex: 1; display: grid; grid-template-columns: 400px minmax(0, 1fr); gap: 48px; padding: 44px 64px 30px">
+
+    <div style="display: flex; flex-direction: column; justify-content: space-between; padding-right: 40px; border-right: 1.5px solid #5B1626">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <div style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 34px; letter-spacing: 5px; line-height: 1; color: #5B1626">DPLANNER</div>
+        <div style="font-size: 11px; font-weight: 700; letter-spacing: 5px; color: #6E4A3F">PHOTOGRAPHY  ·  IBADAN</div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <div style="font-size: 13px; font-weight: 600; letter-spacing: 3px; color: #6E4A3F">RATE CARD  ·  {{ year }}</div>
+        <h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 104px; line-height: 0.92; color: #5B1626; letter-spacing: -1px">Studio <span style="font-style: italic; font-weight: 600; color: #A87B2E">Rates</span></h1>
+        <div style="font-size: 18px; line-height: 1.4; color: #6E4A3F">Portraits at our Yemetu studio, and night shoots on location.</div>
+      </div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; justify-content: center; gap: 10px">
+{%- for pkg in packages %}
+{%- set card = pkg.rateCard %}
+      <div style="display: grid; grid-template-columns: 56px minmax(0, 1fr); gap: 14px; align-items: center; padding: 18px 20px; border-radius: 16px;{% if card.featured %} background: #EFE2D0;{% else %} border: 1px solid rgba(91,22,38,0.18);{% endif %}">
+        <div style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-style: italic; font-size: 42px; line-height: 1; color: #A87B2E">{{ card.number }}</div>
+        <div style="display: flex; align-items: baseline; gap: 14px">
+          <div style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 34px; line-height: 1; color: #5B1626; white-space: nowrap">{{ pkg.name }}</div>
+          <div style="flex: 1; border-bottom: 2px dotted rgba(91,22,38,0.35); transform: translateY(-7px)"></div>
+          <div style="display: flex; flex-direction: column; align-items: flex-end">
+            <div style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 44px; line-height: 1; color: #5B1626">{{ pkg.price | naira }}</div>
+            <div style="font-size: 14px; color: #6E4A3F; white-space: nowrap">{{ pkg.priceUnit }}</div>
+          </div>
+        </div>
+      </div>
+{%- endfor %}
+    </div>
+  </div>
+
+  <div style="background: #5B1626; color: #F7F0E6; padding: 22px 64px 24px; display: flex; justify-content: space-between; align-items: center; gap: 24px">
+    <div style="display: flex; flex-direction: column; gap: 4px">
+      <div style="font-size: 12px; font-weight: 700; letter-spacing: 3px; color: #E3CFC2">BOOK ON WHATSAPP</div>
+      <div style="font-size: 28px; font-weight: 700; letter-spacing: 0.5px">{{ site.phoneDisplay }}</div>
+    </div>
+    <div style="display: flex; flex-direction: column; gap: 4px; align-items: flex-end; text-align: right">
+      <div style="font-size: 22px; font-weight: 700; color: #EBCB86">{{ siteHost }}/studio-prices</div>
+      <div style="font-size: 14px; color: #E3CFC2">{{ site.studioDeposit }}  ·  ★ {{ site.rating.value }} from {{ site.rating.count }} Google reviews</div>
+    </div>
+  </div>
+
+</div>
+<script>
+  Promise.all([...document.fonts].map(function (f) { return f.load(); }))
+    .then(function () { return document.fonts.ready; })
+    .then(function () {
+      var ok = [...document.fonts].every(function (f) { return f.status === "loaded"; });
+      document.documentElement.setAttribute("data-fonts", ok ? "ready" : "missing");
+      if (ok) document.documentElement.style.visibility = "visible";
+    })
+    .catch(function (e) { document.documentElement.setAttribute("data-fonts", "error: " + e); });
+</script>
+</body>
+</html>

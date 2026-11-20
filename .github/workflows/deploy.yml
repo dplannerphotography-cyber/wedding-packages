@@ -33,6 +33,11 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Re-render the studio rate card so its "RATE CARD · <year>" and prices follow the
+      # current year and src/_data. If Chrome or fonts fail here, the committed images are used.
+      - name: Render studio rate card
+        continue-on-error: true
+        run: npm run rate-card
       - run: npm run build
       - uses: actions/upload-pages-artifact@v3
         with:

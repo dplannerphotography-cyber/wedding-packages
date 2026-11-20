@@ -14,6 +14,7 @@
     "country": "NG",
     "countryName": "Nigeria"
   },
+  "addressLine": "82 De ACE HALL, beside Turaya Food Canteen, Yemetu, Ibadan",
   "locationLine": "Based in Ibadan, regularly shooting in Ibadan and Lagos, and available for travel nationwide on request.",
   "areaServed": [
     "Ibadan",
@@ -21,7 +22,8 @@
   ],
   "hours": {
     "weekdays": "Monday to Saturday, from 9:00 AM",
-    "sunday": "2nd and last Sunday of the month, from 3:00 PM"
+    "sunday": "2nd and last Sunday of the month, from 3:00 PM",
+    "short": "Mon–Sat from 9 AM  ·  2nd & last Sunday from 3 PM"
   },
   "delivery": {
     "studio": "Within 24 hours",

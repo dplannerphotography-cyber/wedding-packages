@@ -232,29 +232,29 @@ pageFaqs:
   <div class="container">
     <div class="studio-flyer-card">
       <div class="studio-flyer-preview">
-        <a href="/assets/studio-prices.jpg" download="DPlanner-Studio-Prices.jpg" aria-label="Download Studio Price List image">
+        <a href="/assets/studio-prices.jpg" download="DPlanner-Studio-Prices.jpg" aria-label="Download the Studio Rates card image">
           <img src="/assets/studio-prices.jpg"
-               alt="DPlanner Photography Ibadan Studio & Outdoor Portrait Price List: Creative Portrait ₦3,000 per edited picture, Studio Session ₦20,000, Night Shoot ₦20,000 for 5 pictures"
+               alt="DPlanner Photography Studio Rates card: {% for pkg in studio_packages %}{{ pkg.name }} {{ pkg.price | naira }} {{ pkg.priceUnit }}{% if not loop.last %}, {% endif %}{% endfor %}. {{ site.studioDeposit }}. Book on WhatsApp {{ site.phoneDisplay }}."
                width="1080" height="1350" loading="lazy" decoding="async">
         </a>
       </div>
 
       <div class="studio-flyer-info">
         <span class="pill-badge" style="margin-bottom: 12px; display: inline-block;">SAVE &amp; SHARE ON WHATSAPP OR INSTAGRAM</span>
-        <h2 id="flyer-heading" class="section-title" style="font-size: 2rem; margin-bottom: 12px;">Download Our Studio Price List Card</h2>
+        <h2 id="flyer-heading" class="section-title" style="font-size: 2rem; margin-bottom: 12px;">Download Our Studio Rate Card</h2>
         <p style="color: var(--text-body); font-size: 1.02rem; line-height: 1.6; margin-bottom: 18px;">
-          Need a single image with all three portrait packages, prices, delivery times, and our WhatsApp contact to save on your phone or post on WhatsApp Status and Instagram? Download the vertical 1080&times;1350 price card below.
+          Need a single image with all three portrait packages, prices, delivery times, and our WhatsApp contact to save on your phone or post on WhatsApp Status and Instagram? Download the vertical 1080&times;1350 rate card below, or the high-resolution version for printing.
         </p>
 
         <ul class="features-list" style="margin-bottom: 24px;">
-          <li><i class="fa-solid fa-check" aria-hidden="true"></i> <span><strong>Creative Portrait:</strong> ₦3,000 per edited picture (24h delivery; same-day express +₦500/picture)</span></li>
-          <li><i class="fa-solid fa-check" aria-hidden="true"></i> <span><strong>Studio Session:</strong> ₦20,000 (5 creatively edited photos, 1-minute video, all unedited pictures, 2–3 outfits, 24h delivery)</span></li>
-          <li><i class="fa-solid fa-check" aria-hidden="true"></i> <span><strong>Night Shoot:</strong> ₦20,000 for 5 edited pictures (outdoors / on location from 7:00 PM, 48h delivery, extra pictures ₦4,000 each)</span></li>
+          {%- for pkg in studio_packages %}
+          <li><i class="fa-solid fa-check" aria-hidden="true"></i> <span><strong>{{ pkg.name }}:</strong> {{ pkg.price | naira }} {{ pkg.priceUnit }} ({{ pkg.priceSub }})</span></li>
+          {%- endfor %}
         </ul>
 
         <div class="studio-flyer-actions">
           <a href="/assets/studio-prices.jpg" download="DPlanner-Studio-Prices.jpg" class="btn btn-hero-book btn-lg">
-            <i class="fa-solid fa-download" aria-hidden="true"></i> Download Price List (JPG)
+            <i class="fa-solid fa-download" aria-hidden="true"></i> Download Rate Card (JPG)
           </a>
           <a href="/assets/studio-prices.png" download="DPlanner-Studio-Prices.png" class="btn btn-hero-packages btn-lg">
             <i class="fa-solid fa-file-image" aria-hidden="true"></i> Download PNG
@@ -266,6 +266,9 @@ pageFaqs:
             <i class="fa-solid fa-share-nodes" aria-hidden="true"></i> Share Page Link
           </button>
         </div>
+        <p style="margin-top: 14px; font-size: 0.95rem;">
+          <a href="/assets/studio-prices@2x.png" download="DPlanner-Studio-Rate-Card-Print.png" class="footer-pdf-link"><i class="fa-solid fa-print" aria-hidden="true"></i> Print version (2160&times;2700 PNG)</a>
+        </p>
       </div>
     </div>
   </div>

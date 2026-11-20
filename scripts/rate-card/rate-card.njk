@@ -1,0 +1,106 @@
+{#-
+  DPlanner Photography — Studio Rates rate card ("Ivory" edition), 1080x1350.
+  Source design: dplanner-studio-rate-card.html (Nov 2026). Layout, fonts, colours and
+  spacing are unchanged; prices, details and contact facts come from
+  src/_data/studio_packages.json and src/_data/site.json, and the year is the year the
+  card is rendered. Rendered by scripts/make-rate-card.js (`npm run rate-card`).
+-#}
+<!doctype html>
+<html lang="en" style="visibility: hidden">
+<head>
+<meta charset="utf-8">
+<title>DPlanner Photography — Studio Rates (rate card, 1080x1350)</title>
+<!-- Fonts are embedded (no network) so the capture never falls back to a system font. -->
+<style>
+{{ fontFaces | safe }}
+body{margin:0}
+a{color:#5B1626}a:hover{color:#3E0E19}
+</style>
+</head>
+<body>
+<div style="width: 1080px; height: 1350px; box-sizing: border-box; background: #F7F0E6; color: #3A1218; font-family: 'Plus Jakarta Sans', system-ui, sans-serif; display: flex; flex-direction: column">
+
+  <div style="flex: 1; display: flex; flex-direction: column; gap: 34px; padding: 58px 72px 36px">
+
+    <div style="display: flex; justify-content: space-between; align-items: center">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <div style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 40px; letter-spacing: 5px; line-height: 1; color: #5B1626">DPLANNER</div>
+        <div style="font-size: 12px; font-weight: 700; letter-spacing: 5px; color: #6E4A3F">PHOTOGRAPHY  ·  IBADAN</div>
+      </div>
+      <div style="font-size: 14px; font-weight: 600; letter-spacing: 3px; color: #6E4A3F">RATE CARD  ·  {{ year }}</div>
+    </div>
+
+    <div style="display: flex; flex-direction: column; gap: 14px; padding-bottom: 30px; border-bottom: 1.5px solid #5B1626">
+      <h1 style="margin: 0; font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 112px; line-height: 0.95; color: #5B1626; letter-spacing: -1px">Studio <span style="font-style: italic; font-weight: 600; color: #A87B2E">Rates</span></h1>
+      <div style="font-size: 20px; color: #6E4A3F">Portraits at our Yemetu studio, and night shoots on location.</div>
+    </div>
+
+    <div style="flex: 1; display: flex; flex-direction: column; justify-content: space-between">
+{% for pkg in packages %}
+{%- set card = pkg.rateCard %}
+{%- if card.featured %}
+      <div style="display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 20px; padding: 26px 28px 28px 0; margin: 0 -28px; padding-left: 28px; border-radius: 20px; background: #EFE2D0">
+{%- elif loop.first %}
+      <div style="display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 20px; padding: 6px 0 26px; border-bottom: 1px solid rgba(91,22,38,0.18)">
+{%- else %}
+      <div style="display: grid; grid-template-columns: 84px minmax(0, 1fr); gap: 20px; padding: 26px 0 6px; border-top: 1px solid rgba(91,22,38,0.18)">
+{%- endif %}
+        <div style="font-family: 'Cormorant Garamond', serif; font-weight: 600; font-style: italic; font-size: 54px; line-height: 1; color: #A87B2E">{{ card.number }}</div>
+        <div style="display: flex; flex-direction: column; gap: 14px">
+          <div style="display: flex; align-items: baseline; gap: 16px">
+{%- if card.tag %}
+            <div style="display: flex; align-items: center; gap: 14px">
+              <div style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 42px; line-height: 1; color: #5B1626">{{ pkg.name }}</div>
+              <div style="background: #5B1626; color: #F7F0E6; border-radius: 999px; padding: 5px 12px; font-size: 12px; font-weight: 700; letter-spacing: 2px">{{ card.tag }}</div>
+            </div>
+{%- else %}
+            <div style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 42px; line-height: 1; color: #5B1626">{{ pkg.name }}</div>
+{%- endif %}
+            <div style="flex: 1; border-bottom: 2px dotted rgba(91,22,38,0.35); transform: translateY(-8px)"></div>
+            <div style="display: flex; flex-direction: column; align-items: flex-end">
+              <div style="font-family: 'Cormorant Garamond', serif; font-weight: 700; font-size: 54px; line-height: 1; color: #5B1626">{{ pkg.price | naira }}</div>
+              <div style="font-size: 15px; color: #6E4A3F">{{ pkg.priceUnit }}</div>
+            </div>
+          </div>
+          <div style="display: flex; flex-wrap: wrap; gap: 10px">
+{%- for chip in card.chips %}
+            <span style="{% if card.featured %}background: #F7F0E6; {% endif %}border: 1px solid rgba(91,22,38,0.4); border-radius: 999px; padding: 8px 16px; font-size: 17px">{{ chip | chip(pkg) | safe }}</span>
+{%- endfor %}
+          </div>
+        </div>
+      </div>
+{% endfor %}
+    </div>
+  </div>
+
+  <div style="background: #5B1626; color: #F7F0E6; padding: 34px 72px 38px; display: flex; flex-direction: column; gap: 22px">
+    <div style="font-size: 18px; font-weight: 600; color: #EBCB86; letter-spacing: 0.3px">{{ site.studioDeposit }}  ·  Balance due before final delivery</div>
+    <div style="display: flex; justify-content: space-between; align-items: flex-end; gap: 28px">
+      <div style="display: flex; flex-direction: column; gap: 6px">
+        <div style="font-size: 13px; font-weight: 700; letter-spacing: 3px; color: #E3CFC2">BOOK ON WHATSAPP</div>
+        <div style="font-size: 36px; font-weight: 700; letter-spacing: 0.5px">{{ site.phoneDisplay }}</div>
+        <div style="font-size: 15px; color: #E3CFC2">{{ site.addressLine }}</div>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 6px; align-items: flex-end; text-align: right">
+        <div style="font-size: 24px; font-weight: 700; color: #EBCB86">{{ siteHost }}/studio-prices</div>
+        <div style="font-size: 15px; color: #E3CFC2">{{ site.hours.short }}</div>
+        <div style="font-size: 15px; color: #E3CFC2">{{ site.social.handle }}  ·  ★ {{ site.rating.value }} from {{ site.rating.count }} Google reviews</div>
+      </div>
+    </div>
+  </div>
+
+</div>
+<script>
+  // Show the card only once every embedded font face has loaded; the generator refuses
+  // to capture unless data-fonts="ready".
+  Promise.all([...document.fonts].map(function (f) { return f.load(); }))
+    .then(function () { return document.fonts.ready; })
+    .then(function () {
+      var ok = [...document.fonts].every(function (f) { return f.status === "loaded"; });
+      document.documentElement.setAttribute("data-fonts", ok ? "ready" : "missing");
+      if (ok) document.documentElement.style.visibility = "visible";
+    })
+    .catch(function (e) { document.documentElement.setAttribute("data-fonts", "error: " + e); });
+</script>
+</body>
+</html>

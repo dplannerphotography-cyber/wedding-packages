@@ -17,13 +17,24 @@
     "shareText": "Creative Portrait – ₦3,000 per edited picture (delivered within 24 hours; same-day express +₦500/picture). DPlanner Photography, Yemetu, Ibadan.",
     "waMessage": "Hello DPlanner Photography! I'd like to book the Creative Portrait package (₦3,000 per edited picture) at your Yemetu, Ibadan studio. My preferred date is: ",
     "ctaLabel": "Book Creative Portrait",
+    "deliveryHours": 24,
+    "expressFeePerPicture": 500,
     "features": [
       "₦3,000 per edited picture",
       "Delivered within 24 hours",
       "Same-day express delivery: +₦500 per picture",
       "Controlled studio strobes & backdrop choice",
       "Natural skin retouching & high-resolution digital files"
-    ]
+    ],
+    "rateCard": {
+      "number": "01",
+      "chips": [
+        "Delivered in **{deliveryHours} hours**",
+        "Same-day express **+{expressFeePerPicture}**/picture",
+        "White, grey or black backdrop",
+        "Natural skin retouching"
+      ]
+    }
   },
   {
     "slug": "studio-session",
@@ -43,6 +54,8 @@
     "shareText": "Studio Session – ₦20,000 (5 creatively edited photos, a 1-minute video, all unedited pictures, 2–3 outfits per session). Delivered within 24 hours. DPlanner Photography, Ibadan.",
     "waMessage": "Hello DPlanner Photography! I'd like to book the Studio Session package (₦20,000 — 5 creatively edited photos, 1-minute video, all unedited pictures, 2–3 outfits) at your Yemetu, Ibadan studio. My preferred date is: ",
     "ctaLabel": "Book Studio Session",
+    "deliveryHours": 24,
+    "editedPictures": 5,
     "features": [
       "5 creatively edited photos",
       "A 1-minute video",
@@ -50,7 +63,19 @@
       "2–3 outfits per session",
       "Controlled studio strobes & backdrop choice",
       "Delivered within 24 hours (same-day express: +₦500/picture)"
-    ]
+    ],
+    "rateCard": {
+      "number": "02",
+      "tag": "FULL PACKAGE",
+      "featured": true,
+      "chips": [
+        "**{editedPictures}** creatively edited photos",
+        "**1-minute** video",
+        "All unedited pictures",
+        "2–3 outfits",
+        "Delivered in **{deliveryHours} hours**"
+      ]
+    }
   },
   {
     "slug": "night-shoot",
@@ -71,12 +96,24 @@
     "shareText": "Night Shoot – ₦20,000 for 5 edited pictures (outdoors / on location from 7:00 PM, delivered within 48 hours, extra pictures ₦4,000 each). DPlanner Photography, Ibadan.",
     "waMessage": "Hello DPlanner Photography! I'd like to book the Night Shoot package (₦20,000 for 5 edited pictures, outdoors / on location from 7:00 PM). My preferred date and location are: ",
     "ctaLabel": "Book Night Shoot",
+    "deliveryHours": 48,
+    "editedPictures": 5,
+    "startTime": "7 PM",
     "features": [
       "5 edited pictures for ₦20,000",
       "Outdoors / on location (not in the studio), from 7:00 PM",
       "Delivered within 48 hours",
       "Extra pictures: ₦4,000 each",
       "Location/transport fees, if any, are confirmed on WhatsApp"
-    ]
+    ],
+    "rateCard": {
+      "number": "03",
+      "chips": [
+        "Outdoors / on location, from **{startTime}**",
+        "Delivered in **{deliveryHours} hours**",
+        "Extra pictures **{extraPicturePrice}** each",
+        "Transport fees (if any) confirmed on WhatsApp"
+      ]
+    }
   }
 ]
