@@ -1,2 +1,5 @@
 node_modules/
 _site/
+
+# Stitch design mockups (AI-generated): local reference only, never committed
+docs/design-reference/

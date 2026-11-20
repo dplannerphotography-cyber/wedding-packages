@@ -232,7 +232,7 @@ permalink: /weddings/
       {%- set onCard = true %}
       <article class="pricing-card{% if pkg.popular %} featured{% endif %}" id="{{ pkg.anchor }}">
         {%- if pkg.popular %}
-        <div class="popular-ribbon"><i class="fa-solid fa-star" aria-hidden="true"></i> MOST POPULAR</div>
+        <div class="popular-ribbon"><i class="fa-solid fa-star" aria-hidden="true"></i> MOST POPULAR &bull; COMPLETE NARRATIVE</div>
         {%- endif %}
         <div class="package-top-tag">
           <h2 class="tag-title">{{ pkg.name | upper }}</h2>
@@ -381,42 +381,39 @@ permalink: /weddings/
 </section>
 
 <!-- ==========================================================================
-     6. HOW TO BOOK (5 STEPS)
+     6. WHAT HAPPENS NEXT (3-STEP EXPERIENCE WORKFLOW)
      ========================================================================== -->
-<section class="how-to-book-section" id="how-to-book">
+<section class="what-happens-next-section" id="how-to-book" aria-labelledby="process-heading">
+  <span id="booking-process" aria-hidden="true"></span>
   <div class="container">
-    <div class="section-header" style="text-align: center; margin-bottom: 30px;">
-      <h2 class="section-title">How to Book DPlanner Photography</h2>
+    <div class="section-header" style="text-align: center; max-width: 720px; margin: 0 auto 36px;">
+      <span class="pill-badge">EXPERIENCE WORKFLOW</span>
+      <h2 id="process-heading" class="section-title">What Happens Next</h2>
       <p style="color: var(--text-muted); font-size: 1.05rem;">
-        A straightforward, secure booking workflow for couples in Ibadan and Lagos.
+        A straightforward, stress-free booking workflow for couples in Ibadan and Lagos.
       </p>
     </div>
 
-    <div class="path-grid path-grid-5">
-      <div class="path-card">
-        <div class="path-number">1</div>
-        <h3>Check your date</h3>
-        <p>Send your wedding date and venue(s) on WhatsApp (+234 816 820 4080) to verify open calendar availability.</p>
+    <div class="workflow-steps-grid">
+      <div class="workflow-step-card">
+        <div class="workflow-step-number">01</div>
+        <div class="workflow-step-tag">DATE VERIFICATION</div>
+        <h3>Check Date on WhatsApp</h3>
+        <p>Send your wedding date and venue(s) on WhatsApp (<a href="https://wa.me/{{ site.whatsapp }}" class="step-link" target="_blank" rel="noopener noreferrer">{{ site.phoneDisplay }}</a>) to verify calendar availability with Samuel Damilare.</p>
       </div>
-      <div class="path-card">
-        <div class="path-number">2</div>
-        <h3>Choose package</h3>
-        <p>Select Essential (₦180k), Classic (₦250k), Signature Album (₦450k), or ask for custom multi-day coverage.</p>
+
+      <div class="workflow-step-card">
+        <div class="workflow-step-number">02</div>
+        <div class="workflow-step-tag">CONFIRMATION</div>
+        <h3>Secure with 50% Deposit</h3>
+        <p>Select your package (Essential, Classic, or Signature) and lock your date on our calendar with the 50% non-refundable deposit. Dates are held strictly first come, first served.</p>
       </div>
-      <div class="path-card">
-        <div class="path-number">3</div>
-        <h3>Secure the date</h3>
-        <p>Pay the 50% non-refundable deposit. Your wedding date is officially reserved once payment is confirmed.</p>
-      </div>
-      <div class="path-card">
-        <div class="path-number">4</div>
-        <h3>Your wedding day</h3>
-        <p>Lead photographer Samuel Damilare and cinema crew cover agreed events with full artistic professionalism.</p>
-      </div>
-      <div class="path-card">
-        <div class="path-number">5</div>
-        <h3>Receive photo &amp; film</h3>
-        <p>Cinematic highlight film delivered in 1 week; edited photo collection delivered in 3–4 weeks via Google Drive.</p>
+
+      <div class="workflow-step-card">
+        <div class="workflow-step-number">03</div>
+        <div class="workflow-step-tag">DELIVERY</div>
+        <h3>Wedding Day &amp; Fast Delivery</h3>
+        <p>Lead photographer Samuel Damilare and cinema crew cover your day with calm direction. Highlight film delivered in <strong>1 week</strong>, and edited photo gallery in <strong>3–4 weeks</strong> via Google Drive.</p>
       </div>
     </div>
   </div>
@@ -521,19 +518,184 @@ permalink: /weddings/
 </section>
 
 <!-- ==========================================================================
-     9. CTA BANNER
+     9. WINE CHECK YOUR WEDDING DATE BAND
      ========================================================================== -->
-<section class="cta-banner-section">
+<section class="wedding-date-band-section" aria-label="Check Wedding Date Availability">
   <div class="container">
-    <div class="cta-banner">
-      <h2>Ready to Check Availability for Your Wedding?</h2>
-      <p>Message us directly on WhatsApp with your wedding date and venue, and Samuel Damilare will confirm availability.</p>
-      <div class="cta-banner-buttons">
+    <div class="wedding-date-band">
+      <div class="date-band-content">
+        <span class="date-band-eyebrow">DIRECT IBADAN ATELIER CONCIERGE</span>
+        <h2 class="date-band-title">Check Your Wedding Date Availability</h2>
+        <p class="date-band-subtitle">
+          Share your celebration date and wedding venue in Ibadan, Lagos, or beyond. Lead photographer Samuel Damilare will confirm calendar openings directly on WhatsApp.
+        </p>
+      </div>
+      <div class="date-band-action">
         <a href="{{ checkDateWa | wa }}" target="_blank" rel="noopener noreferrer" class="btn btn-hero-book btn-lg">
           <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Check Your Wedding Date
         </a>
+        <p class="deposit-note deposit-note-light" style="color:#ffffff; margin-top: 6px;"><i class="fa-solid fa-lock" aria-hidden="true"></i> {{ site.deposit }}</p>
       </div>
-      <p class="deposit-note deposit-note-light"><i class="fa-solid fa-lock" aria-hidden="true"></i> {{ site.deposit }}</p>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     10. FAQ ACCORDION SECTION
+     ========================================================================== -->
+<section class="wedding-faq-section" id="faq" aria-labelledby="wedding-faq-heading">
+  <div class="container">
+    <div class="section-header" style="text-align: center; max-width: 750px; margin: 0 auto 36px;">
+      <span class="pill-badge">PLANNING &amp; BOOKING FAQS</span>
+      <h2 id="wedding-faq-heading" class="section-title">Frequently Asked Questions</h2>
+      <p style="color: var(--text-muted); font-size: 1.05rem;">
+        Clear answers about our wedding photography packages, turnaround times, booking deposit, and venue coverage across Ibadan and Lagos.
+      </p>
+    </div>
+
+    <div class="faq-accordion-container" style="max-width: 820px; margin: 0 auto;">
+      <details class="faq-item" open>
+        <summary class="faq-question">
+          <span>How much does wedding photography cost in Ibadan with DPlanner Photography?</span>
+          <span class="faq-icon-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
+        </summary>
+        <div class="faq-answer">
+          <p>DPlanner Photography offers three wedding packages: Essential at ₦180,000 (photo only), Classic at ₦250,000 (photo + cinematic highlight film + 12×16 frame + reel), and Signature Album at ₦450,000 (photo, highlight film, pre-wedding session, 16×20 frame, and handcrafted 12×24 flush-mount album). An album collection can also be added to Essential or Classic for ₦180,000.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-question">
+          <span>What is the turnaround time for wedding photos and videos?</span>
+          <span class="faq-icon-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
+        </summary>
+        <div class="faq-answer">
+          <p>Cinematic highlight films are delivered within 1 week after the wedding. Edited high-resolution wedding photos are delivered within 3–4 weeks. Studio and pre-wedding portraits are delivered within 24 hours (with same-day express delivery available at +₦500 per picture).</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-question">
+          <span>How do we secure our wedding date with DPlanner Photography?</span>
+          <span class="faq-icon-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
+        </summary>
+        <div class="faq-answer">
+          <p>A 50% non-refundable deposit secures your wedding date on our calendar. Dates are held first come, first served once the deposit is paid and confirmed. The remaining balance is due before final delivery.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-question">
+          <span>Do you cover traditional Yoruba weddings and white weddings?</span>
+          <span class="faq-icon-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
+        </summary>
+        <div class="faq-answer">
+          <p>Yes. We specialize in both Yoruba traditional engagements (Alaga coordination, Aso-Oke, bridal entrance, proposal letter, gift presentation) and white wedding ceremonies and receptions across Ibadan, Lagos, and nationwide.</p>
+        </div>
+      </details>
+
+      <details class="faq-item">
+        <summary class="faq-question">
+          <span>Which wedding venues do you cover in Ibadan?</span>
+          <span class="faq-icon-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
+        </summary>
+        <div class="faq-answer">
+          <p>We cover weddings across all parts of Ibadan and Oyo State, from major event spaces like Jogor Centre (Ring Road), Manhattan Hall (Jericho), and The Civic Centre (Idi-Ape) to church auditoriums, hotel banquet halls, and family compounds.</p>
+        </div>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     11. CONTACT & LOCATION SECTION WITH MAP
+     ========================================================================== -->
+<section class="contact-location-section" id="contact" aria-labelledby="contact-heading">
+  <div class="container">
+    <div class="contact-header-strip">
+      <div>
+        <span class="pill-badge">DIRECTIONS &amp; LOCATION</span>
+        <h2 id="contact-heading" class="section-title" style="margin-top: 8px;">Find Us in Yemetu, Ibadan</h2>
+        <p style="color: var(--text-muted); font-size: 1.02rem; max-width: 600px;">
+          Visit our studio atelier for portrait sessions, photobook viewings, and wedding consultations.
+        </p>
+      </div>
+      <div>
+        <a href="{{ site.googleUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="background:#ffffff;">
+          <span>Open in Google Maps</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-map-grid">
+      <div class="atelier-card">
+        <div class="atelier-badge">
+          <i class="fa-solid fa-camera" aria-hidden="true"></i>
+          <span>DPlanner Studio Atelier</span>
+        </div>
+        <h3 class="atelier-name">82 De ACE HALL</h3>
+        <p class="atelier-street">
+          Besides Turaya Food Canteen, Yemetu, Ibadan, Oyo State, Nigeria.
+        </p>
+
+        <div class="atelier-hours-box">
+          <div class="hours-row">
+            <span class="hours-days"><i class="fa-regular fa-clock" aria-hidden="true"></i> Monday – Saturday</span>
+            <span class="hours-time">From 9:00 AM</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-days"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> 2nd &amp; Last Sunday</span>
+            <span class="hours-time">From 3:00 PM</span>
+          </div>
+        </div>
+
+        <div class="atelier-contacts-list">
+          <a href="https://wa.me/{{ site.whatsapp }}" class="contact-item" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-whatsapp contact-icon-wa" aria-hidden="true"></i>
+            <div>
+              <strong>WhatsApp &amp; Bookings</strong>
+              <span>{{ site.phoneDisplay }}</span>
+            </div>
+          </a>
+          <a href="mailto:{{ site.email }}" class="contact-item">
+            <i class="fa-regular fa-envelope contact-icon-mail" aria-hidden="true"></i>
+            <div>
+              <strong>Email Inquiries</strong>
+              <span>{{ site.email }}</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="atelier-trust-chip">
+          <i class="fa-brands fa-google" style="color:#4285F4" aria-hidden="true"></i>
+          <span class="stars-gold" aria-hidden="true">★★★★★</span>
+          <span>Rated {{ site.rating.value }} &bull; {{ site.rating.count }} Google Reviews</span>
+        </div>
+      </div>
+
+      <div class="map-frame-wrapper">
+        <iframe
+          src="https://maps.google.com/maps?q=DPlanner+Photography,+82+De+ACE+HALL,+besides+Turaya+Food+Canteen,+Yemetu,+Ibadan&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+          width="100%"
+          height="100%"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="DPlanner Photography location at 82 De ACE HALL, Yemetu, Ibadan"
+          class="map-iframe"></iframe>
+
+        <div class="map-floating-badge">
+          <i class="fa-solid fa-location-dot map-pin-icon" aria-hidden="true"></i>
+          <div>
+            <strong>DPlanner Atelier</strong>
+            <p>82 De ACE HALL, besides Turaya Food Canteen, Yemetu, Ibadan.</p>
+            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=DPLANNER+PHOTOGRAPHY,+82+De+ACE+HALL,+besides+Turaya+Food+Canteen,+Yemetu,+Ibadan,+Oyo+State" target="_blank" rel="noopener noreferrer" class="map-directions-link">
+              Get Driving Directions &rarr;
+            </a>
+          </div>
+        </div>
+      </div>
     </div>
   </div>
 </section>

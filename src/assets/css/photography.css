@@ -1021,7 +1021,7 @@ img {
   font-size: 2.2rem;
   font-weight: 800;
   color: var(--wine-primary);
-  font-family: 'Cinzel', serif;
+  font-family: 'Playfair Display', Georgia, serif;
   margin: 16px 0 6px;
 }
 
@@ -1531,7 +1531,7 @@ details[open] .faq-icon-chevron {
 /* ---------- 11. Final Conversion Section ---------- */
 .final-conversion-section {
   padding: 72px 0;
-  background: linear-gradient(135deg, #8a2136 0%, #6e1628 50%, #4d0e1b 100%);
+  background: var(--wine-gradient);
   color: #ffffff;
   text-align: center;
 }

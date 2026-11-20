@@ -114,15 +114,114 @@ legacyHashRedirect: true
   </div>
 </section>
 
-<section class="cta-banner-section" id="contact" aria-label="Book or Ask a Question">
+<section class="wedding-date-band-section" aria-label="Book a Session or Inquire">
   <div class="container">
-    <div class="cta-banner">
-      <h2>Book or Ask a Question</h2>
-      <p>Message us on WhatsApp and tell us what you are planning. {{ site.hours.weekdays }}; {{ site.hours.sunday }}.</p>
-      <div class="cta-banner-buttons">
+    <div class="wedding-date-band">
+      <div class="date-band-content">
+        <span class="date-band-eyebrow">DIRECT IBADAN ATELIER CONCIERGE</span>
+        <h2 class="date-band-title">Book a Session or Ask a Question</h2>
+        <p class="date-band-subtitle">
+          Whether you're planning a wedding in Ibadan or Lagos, or booking a portrait session at our Yemetu studio, Samuel Damilare is here to help.
+        </p>
+      </div>
+      <div class="date-band-action">
         <a href="{{ "Hello DPlanner Photography! I'd like to make an enquiry." | wa }}" target="_blank" rel="noopener noreferrer" class="btn btn-hero-book btn-lg">
           <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Chat on WhatsApp
         </a>
+        <p class="deposit-note deposit-note-light" style="color:#ffffff; margin-top: 6px;"><i class="fa-solid fa-lock" aria-hidden="true"></i> {{ site.deposit }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ==========================================================================
+     CONTACT & ATELIER LOCATION SECTION WITH MAP
+     ========================================================================== -->
+<section class="contact-location-section" id="contact" aria-labelledby="home-contact-heading">
+  <div class="container">
+    <div class="contact-header-strip">
+      <div>
+        <span class="pill-badge">DIRECTIONS &amp; LOCATION</span>
+        <h2 id="home-contact-heading" class="section-title" style="margin-top: 8px;">Visit Our Yemetu Studio</h2>
+        <p style="color: var(--text-muted); font-size: 1.02rem; max-width: 600px;">
+          Conveniently located in central Ibadan for studio portraits, photobook inspections, and bespoke wedding consultations.
+        </p>
+      </div>
+      <div>
+        <a href="{{ site.googleUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="background:#ffffff;">
+          <span>Open in Google Maps</span> <i class="fa-solid fa-arrow-up-right-from-square" aria-hidden="true"></i>
+        </a>
+      </div>
+    </div>
+
+    <div class="contact-map-grid">
+      <div class="atelier-card">
+        <div class="atelier-badge">
+          <i class="fa-solid fa-camera" aria-hidden="true"></i>
+          <span>DPlanner Studio Atelier</span>
+        </div>
+        <h3 class="atelier-name">82 De ACE HALL</h3>
+        <p class="atelier-street">
+          Besides Turaya Food Canteen, Yemetu, Ibadan, Oyo State, Nigeria.
+        </p>
+
+        <div class="atelier-hours-box">
+          <div class="hours-row">
+            <span class="hours-days"><i class="fa-regular fa-clock" aria-hidden="true"></i> Monday – Saturday</span>
+            <span class="hours-time">From 9:00 AM</span>
+          </div>
+          <div class="hours-row">
+            <span class="hours-days"><i class="fa-regular fa-calendar-check" aria-hidden="true"></i> 2nd &amp; Last Sunday</span>
+            <span class="hours-time">From 3:00 PM</span>
+          </div>
+        </div>
+
+        <div class="atelier-contacts-list">
+          <a href="https://wa.me/{{ site.whatsapp }}" class="contact-item" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-whatsapp contact-icon-wa" aria-hidden="true"></i>
+            <div>
+              <strong>WhatsApp &amp; Bookings</strong>
+              <span>{{ site.phoneDisplay }}</span>
+            </div>
+          </a>
+          <a href="mailto:{{ site.email }}" class="contact-item">
+            <i class="fa-regular fa-envelope contact-icon-mail" aria-hidden="true"></i>
+            <div>
+              <strong>Email Inquiries</strong>
+              <span>{{ site.email }}</span>
+            </div>
+          </a>
+        </div>
+
+        <div class="atelier-trust-chip">
+          <i class="fa-brands fa-google" style="color:#4285F4" aria-hidden="true"></i>
+          <span class="stars-gold" aria-hidden="true">★★★★★</span>
+          <span>Rated {{ site.rating.value }} &bull; {{ site.rating.count }} Google Reviews</span>
+        </div>
+      </div>
+
+      <div class="map-frame-wrapper">
+        <iframe
+          src="https://maps.google.com/maps?q=DPlanner+Photography,+82+De+ACE+HALL,+besides+Turaya+Food+Canteen,+Yemetu,+Ibadan&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+          width="100%"
+          height="100%"
+          style="border:0;"
+          allowfullscreen=""
+          loading="lazy"
+          referrerpolicy="no-referrer-when-downgrade"
+          title="DPlanner Photography location at 82 De ACE HALL, Yemetu, Ibadan"
+          class="map-iframe"></iframe>
+
+        <div class="map-floating-badge">
+          <i class="fa-solid fa-location-dot map-pin-icon" aria-hidden="true"></i>
+          <div>
+            <strong>DPlanner Atelier</strong>
+            <p>82 De ACE HALL, besides Turaya Food Canteen, Yemetu, Ibadan.</p>
+            <a href="https://www.google.com/maps/dir/?api=1&amp;destination=DPLANNER+PHOTOGRAPHY,+82+De+ACE+HALL,+besides+Turaya+Food+Canteen,+Yemetu,+Ibadan,+Oyo+State" target="_blank" rel="noopener noreferrer" class="map-directions-link">
+              Get Driving Directions &rarr;
+            </a>
+          </div>
+        </div>
       </div>
     </div>
   </div>
