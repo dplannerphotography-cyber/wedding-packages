@@ -51,6 +51,12 @@ module.exports = function (eleventyConfig) {
     return html;
   });
 
+  // Inline promo text in content: {% promo %}…{% endpromo %} shows only while the promo runs,
+  // {% postpromo %}…{% endpostpromo %} only after it. Both switch in the browser at midnight
+  // (promo-only / post-promo classes) and are resolved at build time on the next rebuild.
+  eleventyConfig.addPairedShortcode("promo", (content) => (promo.active ? `<span class="promo-only">${content}</span>` : ""));
+  eleventyConfig.addPairedShortcode("postpromo", (content) => (promo.active ? `<span class="post-promo">${content}</span>` : content));
+
   // Wedding share images print promo prices; after the promo, use the price-free versions
   // that `npm run og` writes next to them (e.g. essential-standard.png).
   eleventyConfig.addFilter("ogForPromo", (imgPath) =>

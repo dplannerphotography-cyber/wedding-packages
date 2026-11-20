@@ -6,8 +6,11 @@ const raw = require("../_shared/packages.json");
 
 module.exports = raw.map((pkg) => {
   const { post = {}, ...base } = pkg;
-  if (promo.active) return base;
   const { faqs: faqOverrides = {}, ...fields } = post;
+  if (promo.active) {
+    // Keep the post-promo answer alongside, so the page can switch in the browser at midnight
+    return { ...base, faqs: base.faqs.map((f, i) => (faqOverrides[i] ? { ...f, aPost: faqOverrides[i] } : f)) };
+  }
   return {
     ...base,
     ...fields,

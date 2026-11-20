@@ -9,16 +9,21 @@ const bySlug = Object.fromEntries(packages.map((p) => [p.slug, p]));
 const { essential, classic, signature } = bySlug;
 const addon = bySlug["album-addon"];
 
-const describe = (p) => `${p.name}${promo.active ? ` at ${naira(p.price)}` : ""} (${p.summary})`;
-
-const costAnswer =
-  `DPlanner Photography offers three wedding packages: ${describe(essential)}, ${describe(classic)}, and ${describe(signature)}. ` +
-  (promo.active
-    ? `The Album Collection can also be added to Essential or Classic for ${naira(addon.price)}. These promo prices apply to bookings secured by ${site.promo.endsText}.`
-    : `The Album Collection can also be added to Essential or Classic. ${site.promo.endedMessage}`);
+const costAnswer = (withPrices) => {
+  const describe = (p) => `${p.name}${withPrices ? ` at ${naira(p.price)}` : ""} (${p.summary})`;
+  return (
+    `DPlanner Photography offers three wedding packages: ${describe(essential)}, ${describe(classic)}, and ${describe(signature)}. ` +
+    (withPrices
+      ? `The Album Collection can also be added to Essential or Classic for ${naira(addon.price)}. These promo prices apply to bookings secured by ${site.promo.endsText}.`
+      : `The Album Collection can also be added to Essential or Classic. ${site.promo.endedMessage}`)
+  );
+};
 
 module.exports = [
-  { q: "How much does wedding photography cost in Ibadan with DPlanner Photography?", a: costAnswer },
+  // aPost: shown by the browser from midnight until the next rebuild drops the promo answer
+  promo.active
+    ? { q: "How much does wedding photography cost in Ibadan with DPlanner Photography?", a: costAnswer(true), aPost: costAnswer(false) }
+    : { q: "How much does wedding photography cost in Ibadan with DPlanner Photography?", a: costAnswer(false) },
   {
     q: "What is the turnaround time for wedding photos and videos?",
     a: "Cinematic highlight films are delivered within 1 week after the wedding. Edited high-resolution wedding photos are delivered within 3–4 weeks. Studio portraits are delivered within 24 hours (with same-day express delivery available at +₦500 per picture)."

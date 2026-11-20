@@ -562,7 +562,7 @@ permalink: /weddings/
           <span class="faq-icon-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
         </summary>
         <div class="faq-answer">
-          <p>{{ faq.a }}</p>
+          <p>{% if faq.aPost %}<span class="promo-only">{{ faq.a }}</span><span class="post-promo">{{ faq.aPost }}</span>{% else %}{{ faq.a }}{% endif %}</p>
         </div>
       </details>
       {%- endfor %}

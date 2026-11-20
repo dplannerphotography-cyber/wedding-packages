@@ -115,7 +115,7 @@ Not all photo albums are created equal. Many studios supply press-printed books 
 - What are the dimensions? (Our standard is a generous **12×24 inches**).
 - Does it include a protective storage case?
 
-At DPlanner, our **Signature Album Package{% if promo.active %} (₦450,000){% endif %}** and our standalone **Album Collection Add-on{% if promo.active %} (₦180,000){% endif %}** include a **12×24 flush-mount synthetic photobook (50 designed pages)** housed in a **leather presentation briefcase** designed to protect your album against moisture and dust.
+At DPlanner, our **Signature Album Package{% promo %} (₦450,000){% endpromo %}** and our standalone **Album Collection Add-on{% promo %} (₦180,000){% endpromo %}** include a **12×24 flush-mount synthetic photobook (50 designed pages)** housed in a **leather presentation briefcase** designed to protect your album against moisture and dust.
 
 ---
 
@@ -155,4 +155,4 @@ Before confirming your booking, verify that your photographer has:
 9. Fair 50/50 payment terms.
 10. Dual-card recording and redundant backup cameras.
 
-If you are planning your wedding in Ibadan or Lagos and value punctuality, cultural reverence, and verified turnaround, explore our transparent [wedding photography packages in Ibadan](/weddings/) (Essential{% if promo.active %} ₦180,000{% endif %}, Classic{% if promo.active %} ₦250,000{% endif %}, and Signature Album{% if promo.active %} ₦450,000{% endif %}) or message our team on WhatsApp to check availability for your date.
+If you are planning your wedding in Ibadan or Lagos and value punctuality, cultural reverence, and verified turnaround, explore our transparent [wedding photography packages in Ibadan](/weddings/) (Essential{% promo %} ₦180,000{% endpromo %}, Classic{% promo %} ₦250,000{% endpromo %}, and Signature Album{% promo %} ₦450,000{% endpromo %}) or message our team on WhatsApp to check availability for your date.

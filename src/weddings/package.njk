@@ -89,7 +89,7 @@ eleventyComputed:
           {%- if faq.a %}
           <details class="faq-item">
             <summary>{{ faq.q }}</summary>
-            <p>{{ faq.a }}</p>
+            <p>{% if faq.aPost %}<span class="promo-only">{{ faq.a }}</span><span class="post-promo">{{ faq.aPost }}</span>{% else %}{{ faq.a }}{% endif %}</p>
           </details>
           {%- endif %}
           {%- endfor %}
