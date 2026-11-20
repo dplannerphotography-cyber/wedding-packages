@@ -43,7 +43,7 @@ This document tracks all remaining business inputs needed from Samuel Damilare t
     * **Classic**: Number of shooters (e.g., 2 photographers + 1 cinematographer + 1 assistant).
     * **Signature Album**: Number of shooters (e.g., 2 lead photographers + 2 cinematographers + lighting assistant).
 - **Where it goes in the code**:
-  1. `src/_data/packages.json`: Add `"crew": "..."` or insert the shooter bullet into `features` for Essential (line 16), Classic (line 46), and Signature (line 74).
+  1. `src/_shared/packages.json`: Add `"crew": "..."` or insert the shooter bullet into `features` for Essential (line 16), Classic (line 46), and Signature (line 74).
   2. `src/blog/posts/how-much-does-wedding-photography-cost-in-ibadan-2026.md`: Update Section 1 tier breakdowns with confirmed team sizes.
 
 ---
@@ -69,7 +69,7 @@ This document tracks all remaining business inputs needed from Samuel Damilare t
 - **What is needed from Samuel**:
   - Official 2027 prices in Naira whenever set (e.g., Essential ₦220,000, Classic ₦320,000, Signature ₦550,000, Album Add-on ₦200,000).
 - **Where it goes in the code**:
-  - `src/_data/packages.json`: Simply replace `null` with the number in each package object:
+  - `src/_shared/packages.json`: Simply replace `null` with the number in each package object:
     * Essential (line 9): `"price2027": 220000`
     * Classic (line 39): `"price2027": 320000`
     * Signature Album (line 69): `"price2027": 550000`

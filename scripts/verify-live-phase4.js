@@ -33,7 +33,7 @@ async function verifyAll() {
   const llmsFull = await fetchUrl('https://dplanner.com.ng/llms-full.txt');
   console.log('\n3. https://dplanner.com.ng/llms-full.txt -> Status:', llmsFull.status);
   console.log('   Length (bytes):', llmsFull.body.length);
-  console.log('   Contains Turaya Food Canteen:', llmsFull.body.includes('besides Turaya Food Canteen'));
+  console.log('   Contains Turaya Food Canteen:', llmsFull.body.includes('beside Turaya Food Canteen'));
 
   // 4. sitemap.xml
   const sitemap = await fetchUrl('https://dplanner.com.ng/sitemap.xml');

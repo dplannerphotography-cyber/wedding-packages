@@ -3,7 +3,7 @@
  * Route: /photography/
  * Official WhatsApp: +234 816 820 4080 (link format: 2348168204080)
  * Lead Photographer: Samuel Damilare
- * Studio: 82 De ACE HALL, besides Turaya Food Canteen, Yemetu, Ibadan
+ * Studio: 82 De ACE HALL, beside Turaya Food Canteen, Yemetu, Ibadan
  */
 
 (function () {
@@ -12,7 +12,7 @@
   const DPLANNER_CONFIG = {
     whatsappNumber: '2348168204080',
     email: 'dplannerphotography@gmail.com',
-    studioLocation: '82 De ACE HALL, besides Turaya Food Canteen, Yemetu, Ibadan, Oyo State'
+    studioLocation: '82 De ACE HALL, beside Turaya Food Canteen, Yemetu, Ibadan, Oyo State'
   };
 
   function initAll() {

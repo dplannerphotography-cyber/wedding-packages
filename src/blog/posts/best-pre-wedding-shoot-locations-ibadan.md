@@ -87,7 +87,7 @@ Located atop Oke-Are hill, **Bower’s Tower** offers a historic stone monument 
 
 While outdoor locations offer natural variety, weather in Nigeria can be unpredictable. Scorching mid-day heat, unexpected downpours during the rainy season, and harmattan dust can challenge delicate hair and makeup.
 
-This is why many couples choose our dedicated photography studio at **82 De ACE HALL, besides Turaya Food Canteen, Yemetu, Ibadan**.
+This is why many couples choose our dedicated photography studio at **82 De ACE HALL, beside Turaya Food Canteen, Yemetu, Ibadan**.
 
 - **The Visual Aesthetic & Facilities**: Fully air-conditioned comfort, controlled studio strobe lighting, and classic seamless backdrops in white, grey, and black.
 - **The Advantages**:

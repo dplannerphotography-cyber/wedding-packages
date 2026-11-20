@@ -4,8 +4,6 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addPassthroughCopy({ "src/photography/assets": "photography/assets" });
   eleventyConfig.addPassthroughCopy({ "src/CNAME": "CNAME" });
   eleventyConfig.addPassthroughCopy({ "src/robots.txt": "robots.txt" });
-  eleventyConfig.addPassthroughCopy({ "src/llms.txt": "llms.txt" });
-  eleventyConfig.addPassthroughCopy({ "src/llms-full.txt": "llms-full.txt" });
   eleventyConfig.addPassthroughCopy({ "src/c4d372e5192842bb90f75a6104eb6a58.txt": "c4d372e5192842bb90f75a6104eb6a58.txt" });
   eleventyConfig.addPassthroughCopy({ "src/google2288fffd4948a57b.html": "google2288fffd4948a57b.html" });
 
@@ -26,9 +24,41 @@ module.exports = function (eleventyConfig) {
   eleventyConfig.addFilter("jsonld", (obj) => JSON.stringify(obj, null, 2).replace(/</g, "\\u003c"));
 
   const studioPackages = require("./src/_data/studio_packages.json");
+  const promo = require("./src/_data/promo.js");
+
+  // After the promo ends, strip promo-only markup from every page at build time, so no
+  // promo or "was" price survives in the HTML (not just hidden by CSS), mark <html> as
+  // promo-ended so post-promo text shows without JavaScript, and point WhatsApp links at
+  // their promo-free messages.
+  eleventyConfig.addTransform("promoEnded", function (content) {
+    if (promo.active || !(this.page.outputPath || "").endsWith(".html")) return content;
+    let html = content.replace(/<html lang="en">/, '<html lang="en" class="promo-ended">');
+    html = html.replace(/href="[^"]*"(\s+)data-wa-post="([^"]*)"/g, 'href="$2"');
+    const open = /<([a-z][a-z0-9]*)\b[^>]*\bclass="[^"]*\bpromo-only\b[^"]*"[^>]*>/i;
+    let m;
+    while ((m = open.exec(html))) {
+      const tag = m[1].toLowerCase();
+      const tagRe = new RegExp("<(/?)" + tag + "\\b[^>]*>", "gi");
+      tagRe.lastIndex = m.index + m[0].length;
+      let depth = 1, t, end = -1;
+      while (depth && (t = tagRe.exec(html))) {
+        if (t[1]) depth--; else if (!t[0].endsWith("/>")) depth++;
+        if (!depth) end = tagRe.lastIndex;
+      }
+      if (end < 0) throw new Error("Unclosed promo-only <" + tag + "> in " + this.page.inputPath);
+      html = html.slice(0, m.index) + html.slice(end);
+    }
+    return html;
+  });
+
+  // Wedding share images print promo prices; after the promo, use the price-free versions
+  // that `npm run og` writes next to them (e.g. essential-standard.png).
+  eleventyConfig.addFilter("ogForPromo", (imgPath) =>
+    promo.active ? imgPath : imgPath.replace(/\/assets\/og\/(weddings|essential|classic|signature|album-addon)\.png$/, "/assets/og/$1-standard.png")
+  );
 
   eleventyConfig.addFilter("businessSchema", (site) => {
-    const isPromoActive = new Date() <= new Date(site.promo.ends);
+    const isPromoActive = promo.active;
     const offers = studioPackages.map((pkg) => ({
       "@type": "Offer",
       itemOffered: {
@@ -111,7 +141,7 @@ module.exports = function (eleventyConfig) {
   });
 
   eleventyConfig.addFilter("packageSchema", (pkg, site) => {
-    const isPromoActive = new Date() <= new Date(site.promo.ends);
+    const isPromoActive = promo.active;
     const schema = {
       "@context": "https://schema.org",
       "@type": "Service",

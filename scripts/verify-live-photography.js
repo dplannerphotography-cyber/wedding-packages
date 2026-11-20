@@ -21,8 +21,8 @@ async function verifyLive() {
   const hasTodo = /todo/i.test(body);
   console.log('Contains visible TODO (case-insensitive):', hasTodo);
 
-  const hasLandmark = body.includes('besides Turaya Food Canteen');
-  console.log('Contains verified landmark (besides Turaya Food Canteen):', hasLandmark);
+  const hasLandmark = body.includes('beside Turaya Food Canteen');
+  console.log('Contains verified landmark (beside Turaya Food Canteen):', hasLandmark);
 
   const hasDelivery = body.includes('3–4 weeks') || body.includes('3-4 weeks');
   console.log('Contains wedding delivery (3–4 weeks):', hasDelivery);

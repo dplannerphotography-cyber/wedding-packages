@@ -1,7 +1,8 @@
 ---
 layout: layouts/base.njk
 title: "Wedding Photographer in Ibadan — Photography & Film | DPlanner Photography"
-description: "Looking for a wedding photographer in Ibadan? DPlanner Photography captures traditional Yoruba engagements and white weddings across Ibadan and Lagos. Packages from ₦180,000."
+eleventyComputed:
+  description: "Looking for a wedding photographer in Ibadan? DPlanner Photography captures traditional Yoruba engagements and white weddings across Ibadan and Lagos.{% if promo.active %} Packages from ₦180,000.{% endif %}"
 ogImage: /assets/og/weddings.png
 permalink: /weddings/
 ---
@@ -399,21 +400,21 @@ permalink: /weddings/
         <div class="workflow-step-number">01</div>
         <div class="workflow-step-tag">DATE VERIFICATION</div>
         <h3>Check Date on WhatsApp</h3>
-        <p>Send your wedding date and venue(s) on WhatsApp (<a href="https://wa.me/{{ site.whatsapp }}" class="step-link" target="_blank" rel="noopener noreferrer">{{ site.phoneDisplay }}</a>) to verify calendar availability with Samuel Damilare.</p>
+        <p>Send your wedding date and venue(s) on WhatsApp (<a href="{{ site.enquiryMessage | wa }}" class="step-link" target="_blank" rel="noopener noreferrer">{{ site.phoneDisplay }}</a>) to verify calendar availability with Samuel Damilare.</p>
       </div>
 
       <div class="workflow-step-card">
         <div class="workflow-step-number">02</div>
         <div class="workflow-step-tag">CONFIRMATION</div>
         <h3>Secure with 50% Deposit</h3>
-        <p>Select your package (Essential, Classic, or Signature) and lock your date on our calendar with the 50% non-refundable deposit. Dates are held strictly first come, first served.</p>
+        <p>Select your package (Essential, Classic, or Signature) and lock your date on our calendar with the 50% non-refundable deposit. Dates are held first come, first served.</p>
       </div>
 
       <div class="workflow-step-card">
         <div class="workflow-step-number">03</div>
         <div class="workflow-step-tag">DELIVERY</div>
         <h3>Wedding Day &amp; Fast Delivery</h3>
-        <p>Lead photographer Samuel Damilare and cinema crew cover your day with calm direction. Highlight film delivered in <strong>1 week</strong>, and edited photo gallery in <strong>3–4 weeks</strong> via Google Drive.</p>
+        <p>Lead photographer Samuel Damilare and our team cover your day with calm direction. Highlight film delivered in <strong>1 week</strong>, and edited photo gallery in <strong>3–4 weeks</strong> via Google Drive.</p>
       </div>
     </div>
   </div>
@@ -463,8 +464,8 @@ permalink: /weddings/
             <p>The 50% deposit is non-refundable upon client cancellation, as that date is reserved exclusively and other inquiries are turned down.</p>
           </div>
           <div class="terms-item">
-            <h3>Promotional Rates &amp; Extras</h3>
-            <p>Promo prices apply to bookings secured from 1 September to 31 December 2026, subject to calendar availability. Additional event days, express album turnaround, or extra framed portraits are quoted upon request.</p>
+            <h3><span class="promo-only">Promotional Rates &amp; </span>Extras</h3>
+            <p><span class="promo-only">Promo prices apply to bookings secured from 1 September to 31 December 2026, subject to calendar availability. </span>Additional event days, express album turnaround, or extra framed portraits are quoted upon request.</p>
           </div>
         </div>
       </div>
@@ -524,7 +525,7 @@ permalink: /weddings/
   <div class="container">
     <div class="wedding-date-band">
       <div class="date-band-content">
-        <span class="date-band-eyebrow">DIRECT IBADAN ATELIER CONCIERGE</span>
+        <span class="date-band-eyebrow">DPLANNER PHOTOGRAPHY STUDIO</span>
         <h2 class="date-band-title">Check Your Wedding Date Availability</h2>
         <p class="date-band-subtitle">
           Share your celebration date and wedding venue in Ibadan, Lagos, or beyond. Lead photographer Samuel Damilare will confirm calendar openings directly on WhatsApp.
@@ -554,55 +555,17 @@ permalink: /weddings/
     </div>
 
     <div class="faq-accordion-container" style="max-width: 820px; margin: 0 auto;">
-      <details class="faq-item" open>
+      {%- for faq in weddingFaqs %}
+      <details class="faq-item"{% if loop.first %} open{% endif %}>
         <summary class="faq-question">
-          <span>How much does wedding photography cost in Ibadan with DPlanner Photography?</span>
+          <span>{{ faq.q }}</span>
           <span class="faq-icon-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
         </summary>
         <div class="faq-answer">
-          <p>DPlanner Photography offers three wedding packages: Essential at ₦180,000 (photo only), Classic at ₦250,000 (photo + cinematic highlight film + 12×16 frame + reel), and Signature Album at ₦450,000 (photo, highlight film, pre-wedding session, 16×20 frame, and handcrafted 12×24 flush-mount album). An album collection can also be added to Essential or Classic for ₦180,000.</p>
+          <p>{{ faq.a }}</p>
         </div>
       </details>
-
-      <details class="faq-item">
-        <summary class="faq-question">
-          <span>What is the turnaround time for wedding photos and videos?</span>
-          <span class="faq-icon-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
-        </summary>
-        <div class="faq-answer">
-          <p>Cinematic highlight films are delivered within 1 week after the wedding. Edited high-resolution wedding photos are delivered within 3–4 weeks. Studio and pre-wedding portraits are delivered within 24 hours (with same-day express delivery available at +₦500 per picture).</p>
-        </div>
-      </details>
-
-      <details class="faq-item">
-        <summary class="faq-question">
-          <span>How do we secure our wedding date with DPlanner Photography?</span>
-          <span class="faq-icon-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
-        </summary>
-        <div class="faq-answer">
-          <p>A 50% non-refundable deposit secures your wedding date on our calendar. Dates are held first come, first served once the deposit is paid and confirmed. The remaining balance is due before final delivery.</p>
-        </div>
-      </details>
-
-      <details class="faq-item">
-        <summary class="faq-question">
-          <span>Do you cover traditional Yoruba weddings and white weddings?</span>
-          <span class="faq-icon-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
-        </summary>
-        <div class="faq-answer">
-          <p>Yes. We specialize in both Yoruba traditional engagements (Alaga coordination, Aso-Oke, bridal entrance, proposal letter, gift presentation) and white wedding ceremonies and receptions across Ibadan, Lagos, and nationwide.</p>
-        </div>
-      </details>
-
-      <details class="faq-item">
-        <summary class="faq-question">
-          <span>Which wedding venues do you cover in Ibadan?</span>
-          <span class="faq-icon-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
-        </summary>
-        <div class="faq-answer">
-          <p>We cover weddings across all parts of Ibadan and Oyo State, from major event spaces like Jogor Centre (Ring Road), Manhattan Hall (Jericho), and The Civic Centre (Idi-Ape) to church auditoriums, hotel banquet halls, and family compounds.</p>
-        </div>
-      </details>
+      {%- endfor %}
     </div>
   </div>
 </section>
@@ -617,7 +580,7 @@ permalink: /weddings/
         <span class="pill-badge">DIRECTIONS &amp; LOCATION</span>
         <h2 id="contact-heading" class="section-title" style="margin-top: 8px;">Find Us in Yemetu, Ibadan</h2>
         <p style="color: var(--text-muted); font-size: 1.02rem; max-width: 600px;">
-          Visit our studio atelier for portrait sessions, photobook viewings, and wedding consultations.
+          Visit our Yemetu studio for portrait sessions, or message us on WhatsApp to plan your wedding coverage.
         </p>
       </div>
       <div>
@@ -631,11 +594,11 @@ permalink: /weddings/
       <div class="atelier-card">
         <div class="atelier-badge">
           <i class="fa-solid fa-camera" aria-hidden="true"></i>
-          <span>DPlanner Studio Atelier</span>
+          <span>DPlanner Photography studio</span>
         </div>
         <h3 class="atelier-name">82 De ACE HALL</h3>
         <p class="atelier-street">
-          Besides Turaya Food Canteen, Yemetu, Ibadan, Oyo State, Nigeria.
+          Beside Turaya Food Canteen, Yemetu, Ibadan, Oyo State, Nigeria.
         </p>
 
         <div class="atelier-hours-box">
@@ -650,7 +613,7 @@ permalink: /weddings/
         </div>
 
         <div class="atelier-contacts-list">
-          <a href="https://wa.me/{{ site.whatsapp }}" class="contact-item" target="_blank" rel="noopener noreferrer">
+          <a href="{{ site.enquiryMessage | wa }}" class="contact-item" target="_blank" rel="noopener noreferrer">
             <i class="fa-brands fa-whatsapp contact-icon-wa" aria-hidden="true"></i>
             <div>
               <strong>WhatsApp &amp; Bookings</strong>
@@ -675,7 +638,7 @@ permalink: /weddings/
 
       <div class="map-frame-wrapper">
         <iframe
-          src="https://maps.google.com/maps?q=DPlanner+Photography,+82+De+ACE+HALL,+besides+Turaya+Food+Canteen,+Yemetu,+Ibadan&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
+          data-src="https://maps.google.com/maps?q=DPlanner+Photography,+82+De+ACE+HALL,+besides+Turaya+Food+Canteen,+Yemetu,+Ibadan&amp;t=&amp;z=16&amp;ie=UTF8&amp;iwloc=&amp;output=embed"
           width="100%"
           height="100%"
           style="border:0;"
@@ -688,8 +651,8 @@ permalink: /weddings/
         <div class="map-floating-badge">
           <i class="fa-solid fa-location-dot map-pin-icon" aria-hidden="true"></i>
           <div>
-            <strong>DPlanner Atelier</strong>
-            <p>82 De ACE HALL, besides Turaya Food Canteen, Yemetu, Ibadan.</p>
+            <strong>DPlanner Photography studio</strong>
+            <p>82 De ACE HALL, beside Turaya Food Canteen, Yemetu, Ibadan.</p>
             <a href="https://www.google.com/maps/dir/?api=1&amp;destination=DPLANNER+PHOTOGRAPHY,+82+De+ACE+HALL,+besides+Turaya+Food+Canteen,+Yemetu,+Ibadan,+Oyo+State" target="_blank" rel="noopener noreferrer" class="map-directions-link">
               Get Driving Directions &rarr;
             </a>
@@ -712,11 +675,5 @@ permalink: /weddings/
 </script>
 {%- endfor %}
 <script type="application/ld+json">
-{{ [
-  { q: "How much does wedding photography cost in Ibadan with DPlanner Photography?", a: "DPlanner Photography offers three wedding packages: Essential at ₦180,000 (photo only), Classic at ₦250,000 (photo + cinematic highlight film + 12x16 frame + reel), and Signature Album at ₦450,000 (photo, highlight film, pre-wedding session, 16x20 frame, and handcrafted 12x24 flush-mount album). An album collection can also be added to Essential or Classic for ₦180,000." },
-  { q: "What is the turnaround time for wedding photos and videos?", a: "Cinematic highlight films are delivered within 1 week after the wedding. Edited high-resolution wedding photos are delivered within 3–4 weeks. Studio and pre-wedding portraits are delivered within 24 hours (with same-day express delivery available at +₦500 per picture)." },
-  { q: "How do we secure our wedding date with DPlanner Photography?", a: "A 50% non-refundable deposit secures your wedding date on our calendar. Dates are held first come, first served once the deposit is paid and confirmed. The remaining balance is due before final delivery." },
-  { q: "Do you cover traditional Yoruba weddings and white weddings?", a: "Yes. We specialize in both Yoruba traditional engagements (Alaga coordination, Aso-Oke, bridal entrance, proposal letter, gift presentation) and white wedding ceremonies and receptions across Ibadan, Lagos, and nationwide." },
-  { q: "Which wedding venues do you cover in Ibadan?", a: "We cover weddings across all parts of Ibadan and Oyo State, from major event spaces like Jogor Centre (Ring Road), Manhattan Hall (Jericho), and The Civic Centre (Idi-Ape) to church auditoriums, hotel banquet halls, and family compounds." }
-] | faqSchema | jsonld | safe }}
+{{ weddingFaqs | faqSchema | jsonld | safe }}
 </script>

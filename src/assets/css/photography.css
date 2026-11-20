@@ -1,7 +1,7 @@
 /* ==========================================================================
    DPLANNER PHOTOGRAPHY — DIVISION STYLESHEET (ELEVENTY REBUILD)
    Route: /photography/
-   Studio: 82 De ACE HALL, besides Turaya Food Canteen, Yemetu, Ibadan
+   Studio: 82 De ACE HALL, beside Turaya Food Canteen, Yemetu, Ibadan
    Inherits design system from site.css
    ========================================================================== */
 
@@ -1486,7 +1486,7 @@ details[open] .faq-icon-chevron {
 }
 
 .btn-whatsapp-inquiry {
-  background: var(--whatsapp-green);
+  background: #15803D;
   color: #ffffff;
   font-weight: 700;
   display: inline-flex;
@@ -1502,7 +1502,7 @@ details[open] .faq-icon-chevron {
 }
 
 .btn-whatsapp-inquiry:hover {
-  background: var(--whatsapp-hover);
+  background: #166534;
   transform: translateY(-2px);
   box-shadow: 0 6px 18px rgba(31, 170, 84, 0.35);
 }

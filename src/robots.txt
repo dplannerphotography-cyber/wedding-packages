@@ -1,6 +1,6 @@
 # DPlanner Photography robots.txt
 # Production: https://dplanner.com.ng
-# Verified Studio: 82 De ACE HALL, besides Turaya Food Canteen, Yemetu, Ibadan, Oyo State, Nigeria
+# Verified Studio: 82 De ACE HALL, beside Turaya Food Canteen, Yemetu, Ibadan, Oyo State, Nigeria
 
 User-agent: *
 Allow: /

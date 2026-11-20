@@ -14,7 +14,7 @@ ctaTitle: "Capture Your Traditional Engagement with DPlanner"
 ctaText: "Full-day photo and cinema coverage preserving authentic Aso-Oke colors, elder blessings, and joyous family celebrations across Ibadan and Lagos."
 ctaBtnText: "Inquire on WhatsApp"
 ctaPackageLink: "/weddings/essential/"
-ctaPackageLabel: "View Essential Package (₦180,000)"
+ctaPackageLabel: "View Essential Package"
 ctaWaMsg: "Hello DPlanner Photography! I read your traditional engagement guide and would like to check availability for our wedding."
 ---
 
@@ -90,7 +90,7 @@ Couples booking traditional engagement coverage receive:
 - **Comprehensive Single-Event Coverage**: 300–450+ curated, high-resolution edited photos delivered within **3–4 weeks** via digital delivery (Google Drive).
 - **Cinematic Highlight Film**: Delivered within **1 week** after the wedding (included with the [Classic Package](/weddings/classic/) and [Signature Album Package](/weddings/signature/)).
 - **Framed Portraits & Heirlooms**: A 12×16 framed portrait with the Classic Package, or a 16×20 framed portrait and the full Album Collection with the Signature Album Package.
-- **The 12×24 Album Collection**: A 12×24 flush-mount synthetic photobook (50 designed pages) in a leather presentation briefcase, included with the [Signature Album Package (₦450,000)](/weddings/signature/) or available as the standalone [Album Collection Add-on (₦180,000)](/weddings/album-addon/).
+- **The 12×24 Album Collection**: A 12×24 flush-mount synthetic photobook (50 designed pages) in a leather presentation briefcase, included with the [Signature Album Package{% if promo.active %} (₦450,000){% endif %}](/weddings/signature/) or available as the standalone [Album Collection Add-on{% if promo.active %} (₦180,000){% endif %}](/weddings/album-addon/).
 
 ---
 

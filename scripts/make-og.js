@@ -8,7 +8,7 @@ const { execFileSync } = require("child_process");
 
 const root = path.join(__dirname, "..");
 const site = require(path.join(root, "src/_data/site.json"));
-const packages = require(path.join(root, "src/_data/packages.json"));
+const packages = require(path.join(root, "src/_shared/packages.json"));
 const studioPackages = require(path.join(root, "src/_data/studio_packages.json"));
 const outDir = path.join(root, "src/assets/og");
 const assetsDir = path.join(root, "src/assets");
@@ -129,7 +129,7 @@ function studioOgCard() {
     </div>
     <div class="heading">
       <h1>Studio &amp; Portrait Prices</h1>
-      <p>82 De ACE HALL, besides Turaya Food Canteen, Yemetu, Ibadan</p>
+      <p>82 De ACE HALL, beside Turaya Food Canteen, Yemetu, Ibadan</p>
     </div>
     <div class="grid">
       <div class="pkg">
@@ -277,7 +277,7 @@ function studioFlyerCard() {
     <div class="title-block">
       <div class="kicker">Yemetu Studio &amp; Outdoor Sessions</div>
       <h1>Studio &amp; Portrait Prices</h1>
-      <p>82 De ACE HALL, besides Turaya Food Canteen, Yemetu, Ibadan</p>
+      <p>82 De ACE HALL, beside Turaya Food Canteen, Yemetu, Ibadan</p>
     </div>
 
     <div class="stack">
@@ -359,6 +359,20 @@ const cards = {
   }),
   "studio-prices": studioOgCard()
 };
+// Price-free versions, used automatically once the promo has ended (see ogForPromo in eleventy.config.js)
+cards["weddings-standard"] = card({
+  kicker: "Wedding photography & film",
+  title: "Wedding Photography & Film",
+  line: "Essential · Classic · Signature Album · Ibadan & Lagos"
+});
+for (const pkg of packages) {
+  cards[pkg.slug + "-standard"] = card({
+    kicker: pkg.isAddon ? "Add to Essential or Classic" : "Wedding package",
+    title: pkg.fullName,
+    flag: pkg.popular ? "MOST POPULAR" : "",
+    line: pkg.isAddon ? "Included in Signature Album" : site.deposit
+  });
+}
 for (const pkg of packages) {
   cards[pkg.slug] = card({
     kicker: pkg.isAddon ? "Add to Essential or Classic" : "Wedding package · book by " + site.promo.endsText,
@@ -400,5 +414,22 @@ execFileSync(browser, [
 ], { stdio: "ignore" });
 fs.copyFileSync(flyerPngFile, path.join(assetsDir, "studio-prices.png"));
 console.log("wrote", path.relative(root, path.join(assetsDir, "studio-prices.png")));
+
+// JPG copy of the price card (the download links point at the smaller JPG)
+const jpgHtmlFile = path.join(tmp, "studio-prices-jpg.html");
+fs.writeFileSync(jpgHtmlFile, `<!DOCTYPE html><html><body style="margin:0"><img id="i" src="file:///${flyerPngFile.replace(/\\/g, "/")}"><script>
+  const img = document.getElementById("i");
+  img.onload = () => { const c = document.createElement("canvas"); c.width = img.naturalWidth; c.height = img.naturalHeight;
+    c.getContext("2d").drawImage(img, 0, 0); document.title = "done"; document.body.setAttribute("data-jpg", c.toDataURL("image/jpeg", 0.9)); };
+</script></body></html>`);
+const dumped = execFileSync(browser, [
+  "--headless=new", "--disable-gpu", "--allow-file-access-from-files",
+  "--user-data-dir=" + path.join(tmp, "profile-jpg"), "--virtual-time-budget=6000", "--dump-dom",
+  "file:///" + jpgHtmlFile.replace(/\\/g, "/")
+], { encoding: "utf8", maxBuffer: 64 * 1024 * 1024 });
+const b64 = (dumped.match(/data-jpg="data:image\/jpeg;base64,([^"]+)"/) || [])[1];
+if (!b64) throw new Error("JPG conversion of the price card failed");
+fs.writeFileSync(path.join(assetsDir, "studio-prices.jpg"), Buffer.from(b64, "base64"));
+console.log("wrote", path.relative(root, path.join(assetsDir, "studio-prices.jpg")));
 
 fs.rmSync(tmp, { recursive: true, force: true });

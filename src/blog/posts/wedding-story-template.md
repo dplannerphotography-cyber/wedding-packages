@@ -10,7 +10,7 @@ ogImage: /assets/og/signature.png
 heroImage: /assets/img/flyer.png
 heroAlt: "Traditional wedding story feature frame in Ibadan"
 ctaTitle: "Have Your Wedding Story Documented"
-ctaText: "Discover the Signature Album Package (₦450,000) featuring full photo and cinema coverage, a luxury 12×24 handcrafted album, and custom presentation briefcase."
+ctaText: "Discover the Signature Album Package featuring full photo and cinema coverage, a luxury 12×24 handcrafted album, and custom presentation briefcase."
 ctaBtnText: "Explore Signature Package"
 ctaPackageLink: "/weddings/signature/"
 ctaPackageLabel: "View Signature Album Details"
@@ -42,7 +42,7 @@ Caption: Couple Names • Wedding Date • Primary Venue, Ibadan/Lagos
   * Grand Reception: [Ballroom / Banquet Hall Name, City]
 - **DPlanner Package Chosen**: [Essential ₦180k / Classic ₦250k / Signature Album ₦450k]
 - **Lead Photographer**: Samuel Damilare
-- **Videography Lead**: DPlanner Cinema Crew
+- **Videography Lead**: DPlanner Photography team
 
 ---
 

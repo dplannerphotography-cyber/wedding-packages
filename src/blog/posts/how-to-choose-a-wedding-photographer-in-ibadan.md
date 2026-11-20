@@ -14,7 +14,7 @@ ctaTitle: "Experience the DPlanner Classic Package"
 ctaText: "Full-day photo and cinematic highlight film coverage with guaranteed written delivery dates. The most popular choice for couples in Ibadan and Lagos."
 ctaBtnText: "Check Your Date on WhatsApp"
 ctaPackageLink: "/weddings/classic/"
-ctaPackageLabel: "View Classic Package (₦250,000)"
+ctaPackageLabel: "View Classic Package"
 ctaWaMsg: "Hello DPlanner Photography! I read your 10 questions guide and would like to ask about availability for our wedding."
 ---
 
@@ -78,12 +78,12 @@ A wedding is an unrepeatable live event with multiple locations. While the bride
 
 Does the photographer operate exclusively from a social media handle, or do they have a physical studio base where you can meet in person, review physical album samples, and hold consultations?
 
-Having a physical atelier provides vital accountability:
+Having a physical studio provides vital accountability:
 - You know exactly where their production workstation is based.
 - You can inspect physical handcrafted photobook briefcases before ordering.
 - You have an established point of contact for inquiries and pickups.
 
-DPlanner Photography is based at **82 De ACE HALL, besides Turaya Food Canteen, Yemetu, Ibadan**, and is verified on Google with a **4.9 rating from 46 client reviews**.
+DPlanner Photography is based at **82 De ACE HALL, beside Turaya Food Canteen, Yemetu, Ibadan**, and is verified on Google with a **4.9 rating from 46 client reviews**.
 
 ---
 
@@ -115,7 +115,7 @@ Not all photo albums are created equal. Many studios supply press-printed books 
 - What are the dimensions? (Our standard is a generous **12×24 inches**).
 - Does it include a protective storage case?
 
-At DPlanner, our **Signature Album Package (₦450,000)** and our standalone **Album Collection Add-on (₦180,000)** include a **12×24 flush-mount synthetic photobook (50 designed pages)** housed in a **leather presentation briefcase** designed to protect your album against moisture and dust.
+At DPlanner, our **Signature Album Package{% if promo.active %} (₦450,000){% endif %}** and our standalone **Album Collection Add-on{% if promo.active %} (₦180,000){% endif %}** include a **12×24 flush-mount synthetic photobook (50 designed pages)** housed in a **leather presentation briefcase** designed to protect your album against moisture and dust.
 
 ---
 
@@ -155,4 +155,4 @@ Before confirming your booking, verify that your photographer has:
 9. Fair 50/50 payment terms.
 10. Dual-card recording and redundant backup cameras.
 
-If you are planning your wedding in Ibadan or Lagos and value punctuality, cultural reverence, and verified turnaround, explore our transparent [wedding photography packages in Ibadan](/weddings/) (Essential ₦180,000, Classic ₦250,000, and Signature Album ₦450,000) or message our team on WhatsApp to check availability for your date.
+If you are planning your wedding in Ibadan or Lagos and value punctuality, cultural reverence, and verified turnaround, explore our transparent [wedding photography packages in Ibadan](/weddings/) (Essential{% if promo.active %} ₦180,000{% endif %}, Classic{% if promo.active %} ₦250,000{% endif %}, and Signature Album{% if promo.active %} ₦450,000{% endif %}) or message our team on WhatsApp to check availability for your date.

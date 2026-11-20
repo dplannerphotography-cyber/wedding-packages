@@ -7,10 +7,10 @@ pagination:
   addAllPagesToCollections: true
 permalink: "/weddings/{{ pkg.slug }}/"
 eleventyComputed:
-  title: "{{ pkg.title }}"
-  description: "{{ pkg.description }}"
-  ogTitle: "{{ pkg.fullName }} – {{ pkg.price | naira }} | {{ site.name }}"
-  ogDescription: "{{ pkg.shareText }}"
+  title: "{{ pkg.title | safe }}"
+  description: "{{ pkg.description | safe }}"
+  ogTitle: "{{ pkg.fullName | safe }}{% if promo.active %} – {{ pkg.price | naira }}{% endif %} | {{ site.name }}"
+  ogDescription: "{{ pkg.shareText | safe }}"
   ogImage: "/assets/og/{{ pkg.slug }}.png"
 ---
 {%- if pkg.isAddon %}

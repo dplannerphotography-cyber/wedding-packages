@@ -13,6 +13,13 @@
     "title": "Essential Wedding Photography Package (₦180,000) | DPlanner Photography",
     "description": "Essential wedding photography package by DPlanner Photography in Ibadan: full-day ceremony and reception coverage, couple & family portraits, digital delivery. ₦180,000.",
     "shareText": "Essential Wedding Package – ₦180,000 (was ₦200,000). One-day photo + film by DPlanner Photography, Ibadan.",
+    "summary": "one-day photo + film",
+    "post": {
+      "title": "Essential Wedding Photography Package | DPlanner Photography",
+      "description": "Essential wedding photography package by DPlanner Photography in Ibadan: one-day photo + film, ceremony and reception coverage, couple & family portraits, digital delivery.",
+      "shareText": "Essential Wedding Package – one-day photo + film by DPlanner Photography, Ibadan. Message us on WhatsApp for 2027 rates.",
+      "faqs": { "1": "Yes. The Album Collection can be added to Essential. Message us on WhatsApp for 2027 rates." }
+    },
     "features": [
       "One-day photo + film",
       "Ceremony + reception coverage",
@@ -42,6 +49,13 @@
     "title": "Classic Wedding Photo & Cinema Package (₦250,000) | DPlanner Photography",
     "description": "Our most popular wedding package: full-day photo, cinematic highlight film, morning prep coverage, 12x16 framed portrait, and social reel in Ibadan for ₦250,000.",
     "shareText": "Classic Wedding Package (Most Popular) – ₦250,000 (was ₦300,000). Highlight film, framed portrait and social reel by DPlanner Photography, Ibadan.",
+    "summary": "everything in Essential plus bride + groom preparation, cinematic highlight film, 12×16 framed portrait and social wedding reel",
+    "post": {
+      "title": "Classic Wedding Photo & Cinema Package | DPlanner Photography",
+      "description": "Our most popular wedding package: full-day photo, cinematic highlight film, morning prep coverage, 12x16 framed portrait, and social reel in Ibadan.",
+      "shareText": "Classic Wedding Package (Most Popular) – highlight film, framed portrait and social reel by DPlanner Photography, Ibadan. Message us on WhatsApp for 2027 rates.",
+      "faqs": { "2": "No. The Album Collection is included in the Signature Album package. You can add it to Classic; message us on WhatsApp for 2027 rates." }
+    },
     "includesFrom": "Essential",
     "features": [
       "Bride + groom preparation",
@@ -71,6 +85,12 @@
     "title": "Signature Album Wedding Package (₦450,000) | Luxury Wedding Photography Ibadan",
     "description": "Complete luxury wedding coverage: photo, highlight film, pre-wedding studio session, 16x20 frame, and handcrafted 12x24 flush-mount album in presentation briefcase. ₦450,000.",
     "shareText": "Signature Album Wedding Package – ₦450,000 (was ₦550,000). Album Collection included. DPlanner Photography, Ibadan.",
+    "summary": "everything in Classic plus a pre-wedding studio session, 16×20 framed portrait, the Album Collection (12×24 flush-mount album) and priority delivery",
+    "post": {
+      "title": "Signature Album Wedding Package | Luxury Wedding Photography Ibadan",
+      "description": "Complete luxury wedding coverage: photo, highlight film, pre-wedding studio session, 16x20 frame, and handcrafted 12x24 flush-mount album in presentation briefcase.",
+      "shareText": "Signature Album Wedding Package – Album Collection included. DPlanner Photography, Ibadan. Message us on WhatsApp for 2027 rates."
+    },
     "includesFrom": "Classic",
     "features": [
       "Pre-wedding studio session",
@@ -100,6 +120,14 @@
     "title": "Wedding Album Collection Add-on (₦180,000) | Handcrafted Photobook Ibadan",
     "description": "Add a luxury handcrafted 12×24 flush-mount synthetic leather photobook (50 designed pages) in a presentation briefcase to your Essential or Classic wedding package for ₦180,000.",
     "shareText": "Album Collection Add-on – ₦180,000 (was ₦200,000). Add it to Essential or Classic. DPlanner Photography, Ibadan.",
+    "summary": "12×24 flush-mount album, leather presentation briefcase, mini keepsake photobook and anniversary calendar",
+    "post": {
+      "title": "Wedding Album Collection Add-on | Handcrafted Photobook Ibadan",
+      "description": "Add a luxury handcrafted 12×24 flush-mount synthetic leather photobook (50 designed pages) in a presentation briefcase to your Essential or Classic wedding package.",
+      "tagline": "Included in Signature. Add it to Essential or Classic.",
+      "shareText": "Album Collection Add-on – add it to Essential or Classic. DPlanner Photography, Ibadan. Message us on WhatsApp for 2027 rates.",
+      "faqs": { "1": "Message us on WhatsApp for 2027 Album Collection rates." }
+    },
     "features": [
       "12×24 flush-mount synthetic photobook (50 designed pages)",
       "Leather presentation briefcase",

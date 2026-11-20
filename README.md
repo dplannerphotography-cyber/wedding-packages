@@ -17,7 +17,7 @@ npm run og         # regenerate share images after changing a package name or pr
 | What | File |
 |---|---|
 | Business facts (phone, address, hours, promo end date) | `src/_data/site.json` |
-| Wedding packages, prices, features, FAQs | `src/_data/packages.json` |
+| Wedding packages, prices, features, FAQs | `src/_shared/packages.json` |
 | Header and footer (shared by every page) | `src/_includes/partials/` |
 | Home page | `src/index.njk` |
 | Wedding comparison page | `src/weddings/index.njk` |

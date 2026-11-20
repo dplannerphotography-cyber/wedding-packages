@@ -146,7 +146,7 @@ A stress-free studio experience starts with proper preparation. We recommend pac
 
 DPlanner Photography is conveniently situated in the heart of Ibadan, making it easily accessible from major university campuses across the city:
 
-- **Studio Address**: **82 De ACE HALL, besides Turaya Food Canteen, Yemetu, Ibadan, Oyo State**.
+- **Studio Address**: **82 De ACE HALL, beside Turaya Food Canteen, Yemetu, Ibadan, Oyo State**.
 - **Proximity**: Located about 20 minutes from UI and central commercial hubs.
 - **Studio Facilities**: Fully air-conditioned comfort, controlled strobe illumination, and seamless backdrops in white, grey, and black.
 - **Operating Hours**:

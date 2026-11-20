@@ -8,7 +8,7 @@
   "email": "dplannerphotography@gmail.com",
   "address": {
     "street": "82 De ACE HALL, Yemetu",
-    "landmark": "besides Turaya Food Canteen",
+    "landmark": "beside Turaya Food Canteen",
     "city": "Ibadan",
     "region": "Oyo State",
     "country": "NG",
@@ -40,6 +40,7 @@
     "facebook": "https://facebook.com/dplannerphotography",
     "x": "https://x.com/dplannerphotography"
   },
+  "enquiryMessage": "Hello DPlanner Photography! I'd like to make an enquiry.",
   "deposit": "50% non-refundable deposit secures your date",
   "depositLong": "A 50% non-refundable deposit secures your date. The balance is due before final delivery.",
   "studioDelivery": "Studio photos delivered within 24 hours",

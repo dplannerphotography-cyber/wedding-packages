@@ -14,7 +14,7 @@
   /* Text Colors */
   --text-dark: #111827;
   --text-body: #4B5563;
-  --text-muted: #6B7280;
+  --text-muted: #5B6270;
   --text-light: #9CA3AF;
   --charcoal-main: #111827;
   --charcoal-muted: #4B5563;
@@ -97,30 +97,13 @@ img {
 }
 
 /* Headings (Editorial Heritage Playfair Display) */
-h1, h2, h3, h4, .brand-name, .hero-title, .path-number, .deposit-stat, .page-title, .section-title {
+h1, h2, h3, h4, .brand-name, .hero-title, .deposit-stat, .page-title, .section-title {
   font-family: 'Playfair Display', Georgia, serif;
   color: var(--text-dark);
   letter-spacing: -0.015em;
 }
 
 /* Top Announcement Bar */
-.announcement-bar {
-  background: var(--wine-gradient);
-  color: #fff;
-  font-size: 0.84rem;
-  padding: 10px 0;
-  border-bottom: 1px solid rgba(255, 255, 255, 0.15);
-  position: relative;
-  z-index: 100;
-}
-
-.announcement-inner {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
 
 .pill-badge {
   background: rgba(0, 0, 0, 0.3);
@@ -131,20 +114,6 @@ h1, h2, h3, h4, .brand-name, .hero-title, .path-number, .deposit-stat, .page-tit
   letter-spacing: 1px;
   margin-right: 8px;
   display: inline-block;
-  color: var(--gold-light);
-}
-
-.announcement-social a {
-  color: #fff;
-  text-decoration: none;
-  font-weight: 600;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  transition: var(--transition);
-}
-
-.announcement-social a:hover {
   color: var(--gold-light);
 }
 
@@ -292,21 +261,12 @@ h1, h2, h3, h4, .brand-name, .hero-title, .path-number, .deposit-stat, .page-tit
 }
 
 /* Secondary outline buttons on dark wine CTA cards/banners */
-.band-cta .btn-outline,
-.final-cta .btn-outline,
-.cta-banner .btn-outline,
 .post-cta-card .btn-outline {
   background: rgba(255, 255, 255, 0.08) !important;
   color: #ffffff !important;
   border: 1.5px solid rgba(255, 255, 255, 0.7) !important;
 }
 
-.band-cta .btn-outline:hover,
-.band-cta .btn-outline:focus-visible,
-.final-cta .btn-outline:hover,
-.final-cta .btn-outline:focus-visible,
-.cta-banner .btn-outline:hover,
-.cta-banner .btn-outline:focus-visible,
 .post-cta-card .btn-outline:hover,
 .post-cta-card .btn-outline:focus-visible {
   background: #ffffff !important;
@@ -314,18 +274,6 @@ h1, h2, h3, h4, .brand-name, .hero-title, .path-number, .deposit-stat, .page-tit
   border-color: #ffffff !important;
   transform: translateY(-2px);
   box-shadow: 0 4px 14px rgba(0, 0, 0, 0.25);
-}
-
-.btn-outline-nav {
-  background: transparent;
-  color: var(--text-body);
-  border: 1px solid var(--border-subtle);
-}
-
-.btn-outline-nav:hover {
-  background: var(--bg-champagne);
-  color: var(--wine-primary);
-  border-color: var(--gold-warm);
 }
 
 /* Instant Navbar Booking Button */
@@ -347,17 +295,6 @@ h1, h2, h3, h4, .brand-name, .hero-title, .path-number, .deposit-stat, .page-tit
   padding: 60px 0 50px;
   background: linear-gradient(180deg, #fdfbf7 0%, #f7f1e6 100%);
   border-bottom: 1px solid var(--border-subtle);
-}
-
-.hero-glow-overlay {
-  position: absolute;
-  top: -10%;
-  right: -5%;
-  width: 550px;
-  height: 550px;
-  background: radial-gradient(circle, rgba(203, 160, 67, 0.12) 0%, rgba(253, 251, 247, 0) 70%);
-  pointer-events: none;
-  z-index: 1;
 }
 
 .hero-container {
@@ -409,34 +346,6 @@ h1, h2, h3, h4, .brand-name, .hero-title, .path-number, .deposit-stat, .page-tit
 }
 
 /* HERO BOOKING CARD (Unmissable above the fold!) */
-.hero-booking-card {
-  background: #ffffff;
-  border: 2px solid var(--gold-warm);
-  border-radius: var(--radius-lg);
-  padding: 22px 26px;
-  box-shadow: 0 10px 30px rgba(110, 22, 40, 0.09);
-  margin-bottom: 24px;
-  position: relative;
-}
-
-.booking-card-header {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  font-size: 0.92rem;
-  color: var(--wine-primary);
-  margin-bottom: 14px;
-}
-
-.pulse-dot {
-  width: 10px;
-  height: 10px;
-  background-color: var(--whatsapp-bright);
-  border-radius: 50%;
-  display: inline-block;
-  box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
-  animation: pulse-ring 1.8s infinite;
-}
 
 @keyframes pulse-ring {
   0% {
@@ -489,16 +398,6 @@ h1, h2, h3, h4, .brand-name, .hero-title, .path-number, .deposit-stat, .page-tit
 }
 
 /* Quick Packages Strip */
-.quick-packages-strip {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  flex-wrap: wrap;
-  font-size: 0.82rem;
-  color: var(--text-muted);
-  padding-top: 10px;
-  border-top: 1px dashed var(--border-subtle);
-}
 
 .quick-pill {
   background: var(--bg-champagne-light);
@@ -527,58 +426,6 @@ h1, h2, h3, h4, .brand-name, .hero-title, .path-number, .deposit-stat, .page-tit
   background: var(--wine-dark);
 }
 
-.hero-meta-strip {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-  margin-bottom: 22px;
-}
-
-.meta-item {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  color: var(--text-body);
-  font-size: 0.95rem;
-}
-
-.meta-item i {
-  color: var(--wine-primary);
-  font-size: 1.05rem;
-}
-
-.social-proof-bar {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-  font-size: 0.88rem;
-  color: var(--text-muted);
-  padding-top: 15px;
-  border-top: 1px solid var(--border-subtle);
-}
-
-.social-proof-links {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
-
-.social-proof-links a {
-  color: var(--wine-primary);
-  font-size: 1.1rem;
-  transition: var(--transition);
-}
-
-.social-proof-links a:hover {
-  color: var(--gold-primary);
-  transform: translateY(-2px);
-}
-
-.handle-tag {
-  font-weight: 700;
-  color: var(--text-dark);
-}
-
 /* Hero Visual */
 .hero-visual {
   position: relative;
@@ -604,28 +451,7 @@ h1, h2, h3, h4, .brand-name, .hero-title, .path-number, .deposit-stat, .page-tit
   transform: scale(1.02);
 }
 
-.badge-signature {
-  position: absolute;
-  bottom: 16px;
-  left: 16px;
-  right: 16px;
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(10px);
-  padding: 8px 16px;
-  border-radius: 20px;
-  font-size: 0.82rem;
-  color: var(--wine-primary);
-  text-align: center;
-  border: 1px solid rgba(255, 255, 255, 0.4);
-  font-weight: 700;
-  letter-spacing: 1px;
-}
-
 /* Urgency Bar Section */
-.urgency-bar-section {
-  padding: 30px 0 50px;
-  background: var(--bg-page);
-}
 
 .urgency-box {
   background: #ffffff;
@@ -643,14 +469,6 @@ h1, h2, h3, h4, .brand-name, .hero-title, .path-number, .deposit-stat, .page-tit
   display: flex;
   align-items: center;
   gap: 16px;
-}
-
-.urgency-fire {
-  font-size: 1.8rem;
-  color: var(--wine-primary);
-  background: rgba(110, 22, 40, 0.08);
-  padding: 14px;
-  border-radius: 50%;
 }
 
 .urgency-message strong {
@@ -829,7 +647,6 @@ h1, h2, h3, h4, .brand-name, .hero-title, .path-number, .deposit-stat, .page-tit
   font-weight: 700;
   letter-spacing: -0.01em;
 }
-}
 
 .pricing-block {
   margin-bottom: 12px;
@@ -850,12 +667,6 @@ h1, h2, h3, h4, .brand-name, .hero-title, .path-number, .deposit-stat, .page-tit
   font-weight: 800;
   line-height: 1.1;
   margin-bottom: 10px;
-}
-
-.new-price span {
-  font-size: 1.7rem;
-  font-weight: 700;
-  margin-right: 2px;
 }
 
 .pricing-card:not(.featured) .new-price {
@@ -883,12 +694,6 @@ h1, h2, h3, h4, .brand-name, .hero-title, .path-number, .deposit-stat, .page-tit
 .savings-pill.highlight-pill {
   background: var(--gold-gradient);
   color: #1a1505;
-  border: none;
-}
-
-.savings-pill.max-savings {
-  background: var(--wine-gradient);
-  color: #fff;
   border: none;
 }
 
@@ -937,10 +742,6 @@ h1, h2, h3, h4, .brand-name, .hero-title, .path-number, .deposit-stat, .page-tit
 
 .pricing-card.featured .lead-feature {
   border-bottom-color: rgba(255, 255, 255, 0.25);
-}
-
-.gold-icon {
-  color: var(--gold-light) !important;
 }
 
 .card-cta {
@@ -1018,15 +819,6 @@ h1, h2, h3, h4, .brand-name, .hero-title, .path-number, .deposit-stat, .page-tit
   align-items: center;
 }
 
-.addon-kicker {
-  font-family: 'Playfair Display', serif;
-  font-style: italic;
-  color: var(--wine-primary);
-  font-size: 1.15rem;
-  margin-bottom: 6px;
-  display: block;
-}
-
 .addon-title {
   font-size: 2.2rem;
   color: var(--text-dark);
@@ -1094,24 +886,6 @@ h1, h2, h3, h4, .brand-name, .hero-title, .path-number, .deposit-stat, .page-tit
   margin-bottom: 8px;
 }
 
-.addon-new-price span {
-  font-size: 1.6rem;
-  margin-right: 2px;
-}
-
-.addon-save-tag {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  background: var(--wine-gradient);
-  color: #fff;
-  font-size: 0.8rem;
-  font-weight: 800;
-  padding: 4px 12px;
-  border-radius: 6px;
-  margin-bottom: 20px;
-}
-
 /* Comparison Table */
 .comparison-section {
   padding: 70px 0;
@@ -1159,17 +933,6 @@ h1, h2, h3, h4, .brand-name, .hero-title, .path-number, .deposit-stat, .page-tit
   color: #ffffff !important;
 }
 
-.badge-mini {
-  background: var(--gold-gradient);
-  color: #121316;
-  font-size: 0.65rem;
-  font-weight: 800;
-  padding: 2px 8px;
-  border-radius: 10px;
-  margin-left: 6px;
-  letter-spacing: 0.5px;
-}
-
 .comparison-table td:first-child {
   text-align: left;
   font-weight: 600;
@@ -1185,75 +948,12 @@ h1, h2, h3, h4, .brand-name, .hero-title, .path-number, .deposit-stat, .page-tit
   font-size: 1.1rem;
 }
 
-.check-icon.gold {
-  color: var(--gold-primary);
-}
-
 .dash-cell {
   color: var(--text-light);
   font-size: 1.2rem;
 }
 
-.highlight-spec {
-  color: var(--wine-primary);
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 1.05rem;
-}
-
 /* How to Book */
-.how-to-book-section {
-  padding: 80px 0;
-  background: var(--bg-page);
-}
-
-.path-grid {
-  display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 22px;
-}
-
-.path-card {
-  background: #ffffff;
-  border: 1px solid var(--border-subtle);
-  border-radius: var(--radius-lg);
-  padding: 32px 24px;
-  position: relative;
-  transition: var(--transition);
-  box-shadow: var(--shadow-subtle);
-}
-
-.path-card:hover {
-  border-color: var(--gold-warm);
-  transform: translateY(-4px);
-  box-shadow: var(--shadow-card);
-}
-
-.path-number {
-  width: 48px;
-  height: 48px;
-  border-radius: 50%;
-  background: var(--bg-champagne);
-  color: var(--wine-primary);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.4rem;
-  font-weight: 700;
-  margin-bottom: 18px;
-  border: 1.5px solid var(--gold-warm);
-}
-
-.path-card h3 {
-  font-size: 1.18rem;
-  color: var(--text-dark);
-  margin-bottom: 10px;
-}
-
-.path-card p {
-  color: var(--text-muted);
-  font-size: 0.92rem;
-  line-height: 1.55;
-}
 
 /* Terms & Deposit */
 .terms-section {
@@ -1311,28 +1011,6 @@ h1, h2, h3, h4, .brand-name, .hero-title, .path-number, .deposit-stat, .page-tit
   font-size: 1.5rem;
   color: var(--text-dark);
   margin-bottom: 18px;
-}
-
-.terms-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 12px;
-}
-
-.terms-list li {
-  font-size: 0.92rem;
-  color: var(--text-body);
-  display: flex;
-  align-items: flex-start;
-  gap: 10px;
-  line-height: 1.5;
-}
-
-.terms-list li i {
-  color: var(--wine-primary);
-  margin-top: 5px;
-  font-size: 0.85rem;
 }
 
 /* Call to Action Banner */
@@ -1410,11 +1088,6 @@ h1, h2, h3, h4, .brand-name, .hero-title, .path-number, .deposit-stat, .page-tit
   margin: 14px 0 20px;
   font-size: 0.92rem;
   line-height: 1.6;
-}
-
-.brand-bio em {
-  color: var(--wine-rich);
-  font-family: 'Playfair Display', serif;
 }
 
 .footer-social-strip {
@@ -1519,92 +1192,7 @@ h1, h2, h3, h4, .brand-name, .hero-title, .path-number, .deposit-stat, .page-tit
   align-items: center;
 }
 
-.floating-book-pill {
-  display: inline-flex;
-  align-items: center;
-  gap: 12px;
-  background: #ffffff;
-  padding: 6px 6px 6px 18px;
-  border-radius: 50px;
-  text-decoration: none;
-  border: 1.5px solid rgba(37, 211, 102, 0.45);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12), 0 0 25px rgba(37, 211, 102, 0.25);
-  transition: all 0.3s cubic-bezier(0.16, 1, 0.3, 1);
-  animation: float-side-glow 3s ease-in-out infinite alternate;
-}
-
-@keyframes float-side-glow {
-  0% {
-    transform: translateY(0px);
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.12), 0 0 20px rgba(37, 211, 102, 0.25);
-  }
-  100% {
-    transform: translateY(-5px);
-    box-shadow: 0 16px 36px rgba(0, 0, 0, 0.16), 0 0 35px rgba(37, 211, 102, 0.45);
-  }
-}
-
-.floating-book-pill:hover {
-  transform: translateY(-5px) scale(1.03);
-  border-color: #25d366;
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.18), 0 0 38px rgba(37, 211, 102, 0.55);
-}
-
-.floating-pill-content {
-  display: flex;
-  flex-direction: column;
-  line-height: 1.15;
-}
-
-.floating-pill-tag {
-  font-family: 'Playfair Display', Georgia, serif;
-  font-size: 0.9rem;
-  font-weight: 700;
-  color: #1b1918;
-  letter-spacing: 0.5px;
-  display: flex;
-  align-items: center;
-  gap: 6px;
-}
-
-.floating-live-dot {
-  width: 8px;
-  height: 8px;
-  background-color: #25d366;
-  border-radius: 50%;
-  display: inline-block;
-  box-shadow: 0 0 0 0 rgba(37, 211, 102, 0.7);
-  animation: pulse-ring 1.8s infinite;
-}
-
-.floating-pill-sub {
-  font-size: 0.7rem;
-  color: var(--wine-rich);
-  font-weight: 700;
-  letter-spacing: 0.3px;
-}
-
 /* The exact round green button from user screenshot with soft green glow halo */
-.floating-whatsapp-circle {
-  width: 52px;
-  height: 52px;
-  border-radius: 50%;
-  background: #25d366;
-  color: #ffffff;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 1.85rem;
-  box-shadow: 0 0 24px rgba(37, 211, 102, 0.8), 0 4px 14px rgba(0, 0, 0, 0.12);
-  transition: all 0.3s ease;
-  flex-shrink: 0;
-}
-
-.floating-book-pill:hover .floating-whatsapp-circle {
-  transform: scale(1.08) rotate(6deg);
-  background: #1eb956;
-  box-shadow: 0 0 35px rgba(37, 211, 102, 1), 0 6px 18px rgba(0, 0, 0, 0.18);
-}
 
 /* Responsive Media Queries */
 @media (max-width: 992px) {
@@ -1618,15 +1206,7 @@ h1, h2, h3, h4, .brand-name, .hero-title, .path-number, .deposit-stat, .page-tit
     margin: 0 auto 24px;
   }
 
-  .hero-meta-strip {
-    align-items: center;
-  }
-
   .hero-actions {
-    justify-content: center;
-  }
-
-  .social-proof-bar {
     justify-content: center;
   }
 
@@ -1652,10 +1232,6 @@ h1, h2, h3, h4, .brand-name, .hero-title, .path-number, .deposit-stat, .page-tit
   .addon-grid {
     grid-template-columns: 1fr;
     gap: 30px;
-  }
-
-  .path-grid {
-    grid-template-columns: repeat(2, 1fr);
   }
 
   .terms-box {
@@ -1726,41 +1302,8 @@ h1, h2, h3, h4, .brand-name, .hero-title, .path-number, .deposit-stat, .page-tit
     grid-template-columns: 1fr;
   }
 
-  .path-grid {
-    grid-template-columns: 1fr;
-  }
-
-  .hero-booking-card {
-    padding: 18px;
-  }
-
   .btn-hero-book {
     width: 100%;
-  }
-
-  .quick-packages-strip {
-    justify-content: center;
-  }
-}
-
-@media (max-width: 576px) {
-  .floating-book-pill {
-    padding: 5px 5px 5px 14px;
-    gap: 10px;
-  }
-
-  .floating-pill-tag {
-    font-size: 0.8rem;
-  }
-
-  .floating-pill-sub {
-    font-size: 0.65rem;
-  }
-
-  .floating-whatsapp-circle {
-    width: 46px;
-    height: 46px;
-    font-size: 1.6rem;
   }
 }
 
@@ -1810,16 +1353,6 @@ h1, h2, h3, h4, .brand-name, .hero-title, .path-number, .deposit-stat, .page-tit
 
 .terms-item h3 { font-size: 1.02rem; margin-bottom: 6px; }
 .terms-item p { font-size: 0.92rem; color: var(--text-body); line-height: 1.55; }
-
-.todo-note {
-  margin-top: 8px;
-  padding: 8px 10px;
-  border: 1px dashed var(--gold-warm);
-  border-radius: var(--radius-sm);
-  background: var(--gold-pale);
-  font-size: 0.8rem !important;
-  color: var(--text-dark) !important;
-}
 
 @media (max-width: 768px) {
   .terms-grid { grid-template-columns: 1fr; }
@@ -2181,7 +1714,6 @@ section[id] { scroll-margin-top: 90px; }
 }
 
 .faq-item p { padding: 0 16px 14px; font-size: 0.95rem; }
-.faq-item .todo-note { margin: 0 16px 14px; }
 
 .other-packages {
   list-style: none;
@@ -2497,20 +2029,13 @@ section[id] { scroll-margin-top: 90px; }
 }
 
 /* 5-step grid on how to book */
-.path-grid-5 {
-  display: grid;
-  grid-template-columns: repeat(5, 1fr);
-  gap: 16px;
-}
 
 @media (max-width: 992px) {
   .wedding-features-grid { grid-template-columns: 1fr; }
-  .path-grid-5 { grid-template-columns: repeat(2, 1fr); }
   .wedding-gallery-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
 @media (max-width: 576px) {
-  .path-grid-5 { grid-template-columns: 1fr; }
   .wedding-gallery-grid { grid-template-columns: 1fr; }
   .guides-grid { grid-template-columns: 1fr; }
 }
@@ -3090,3 +2615,83 @@ section[id] { scroll-margin-top: 90px; }
     max-width: none;
   }
 }
+
+/* ==========================================================================
+   Review fixes (Nov 2026): contrast, tap targets, mobile overflow, mobile performance
+   ========================================================================== */
+
+/* Contrast: every label at least 4.5:1 */
+.pill-badge {
+  background: var(--wine-deep);
+  color: var(--gold-light);
+}
+.guide-badge,
+.workflow-step-tag {
+  color: #7A5C12;
+}
+
+/* Tap targets: footer links and breadcrumbs are at least 44px tall */
+.footer-col ul { gap: 0; }
+.footer-col ul a,
+.footer-col p > a,
+.footer-plain-link,
+.footer-pdf-link {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+.footer-col p { margin-bottom: 0; }
+.breadcrumb a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* Mobile overflow: grid and flex children may shrink below their content width */
+.contact-map-grid > *,
+.contact-header-strip > * { min-width: 0; }
+.atelier-contacts-list .contact-item span { overflow-wrap: anywhere; }
+
+@media (max-width: 900px) {
+  .contact-map-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 600px) {
+  .btn { white-space: normal; text-align: center; max-width: 100%; }
+  .atelier-card { padding: 28px 20px; }
+}
+
+/* Mobile performance: no backdrop blur, lighter shadows */
+@media (max-width: 768px) {
+  :root {
+    --shadow-hover: var(--shadow-card);
+    --shadow-wine: 0 6px 16px rgba(74, 18, 26, 0.18);
+  }
+  .navbar,
+  .map-floating-badge {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+  .navbar { background: #ffffff; }
+  .pricing-card.featured,
+  .pricing-card.featured:hover { box-shadow: 0 6px 16px rgba(74, 18, 26, 0.2); }
+  .studio-flyer-preview img,
+  .map-floating-badge,
+  .toast { box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12); }
+}
+
+/* Absolutely positioned children (e.g. .sr-only labels) must stay inside the table
+   scroller; otherwise they widen the page on phones and push fixed buttons off-screen. */
+.table-responsive { position: relative; }
+
+/* WhatsApp buttons with white text: darker green for 4.5:1 contrast */
+.btn-nav-book { background: #15803D; }
+.btn-nav-book:hover { background: #166534; }
+
+/* Struck-through "was" prices: readable grey */
+.old-price,
+.addon-old-price { color: #6B645B; }
+.pricing-card.featured .old-price { color: var(--gold-light); }
+
+/* Footer social icons: 44px tap targets */
+.footer-social-strip a { width: 44px; height: 44px; }

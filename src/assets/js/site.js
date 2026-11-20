@@ -9,7 +9,31 @@
     setupCountdowns();
     setupShareButtons();
     setupPackageHighlight();
+    setupDeferredMaps();
   });
+
+  /* ---------- Google Maps embed: load only when scrolled near (all screen sizes) ---------- */
+  function setupDeferredMaps() {
+    var frames = document.querySelectorAll("iframe[data-src]");
+    if (!frames.length) return;
+    function load(frame) {
+      if (frame.getAttribute("src")) return;
+      frame.setAttribute("src", frame.getAttribute("data-src"));
+    }
+    if (!("IntersectionObserver" in window)) {
+      frames.forEach(load);
+      return;
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (entry) {
+        if (entry.isIntersecting) {
+          load(entry.target);
+          io.unobserve(entry.target);
+        }
+      });
+    }, { rootMargin: "300px 0px" });
+    frames.forEach(function (frame) { io.observe(frame); });
+  }
 
   /* ---------- Mobile menu ---------- */
   function setupMobileNav() {
