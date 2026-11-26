@@ -105,7 +105,6 @@ module.exports = function (eleventyConfig) {
       telephone: site.phoneE164,
       email: site.email,
       priceRange: "₦₦",
-      founder: { "@type": "Person", name: site.leadPhotographer },
       address: {
         "@type": "PostalAddress",
         streetAddress: `${site.address.street}, ${site.address.landmark}`,
@@ -263,10 +262,9 @@ module.exports = function (eleventyConfig) {
       ? new Date(postData.dateModified).toISOString().slice(0, 10)
       : postData.date ? new Date(postData.date).toISOString().slice(0, 10) : undefined,
     author: {
-      "@type": "Person",
-      name: postData.author || site.leadPhotographer,
-      jobTitle: "Lead Photographer",
-      url: site.url + "/photography/"
+      "@type": "Organization",
+      name: site.name,
+      url: site.url + "/"
     },
     publisher: {
       "@type": "Organization",

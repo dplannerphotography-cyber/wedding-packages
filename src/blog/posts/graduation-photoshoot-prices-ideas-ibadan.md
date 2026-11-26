@@ -5,11 +5,11 @@ description: "Planning your convocation photoshoot in Ibadan? Explore transparen
 lead: "Graduating from UI, The Polytechnic Ibadan, Lead City, Koladaisi, or Dominican University? Here is your complete guide to graduation photoshoot prices, creative concepts, and 24-hour delivery at DPlanner Photography, Ibadan."
 date: 2026-11-11
 category: "Studio Guide"
-author: "Samuel Damilare"
+author: "DPlanner Photography"
 ogImage: /assets/og/home.png
 heroImage: /assets/portfolio/studio-portrait-02.webp
 heroAlt: "Gentleman in emerald green corduroy suit jacket and black turtleneck looking confident, DPlanner Photography Ibadan"
-heroCaption: "A polished studio portrait by Samuel Damilare at DPlanner Photography in Yemetu, Ibadan."
+heroCaption: "A polished studio portrait by DPlanner Photography in Yemetu, Ibadan."
 ctaTitle: "Book Your Convocation Session at DPlanner"
 ctaText: "Creative studio portraits are ₦3,000 per edited picture (24h delivery; same-day express +₦500/picture). Studio sessions are ₦20,000 (5 creatively edited photos, 1-min video, all unedited pictures, 2–3 outfits; 24h delivery). Outdoor Night Shoots are ₦20,000 for 5 edited pictures (from 7:00 PM; 48h delivery)."
 ctaBtnText: "Book on WhatsApp"
@@ -152,6 +152,6 @@ DPlanner Photography is conveniently situated in the heart of Ibadan, making it 
 - **Operating Hours**:
   * **Monday to Saturday**: Studio doors open from **9:00 AM**.
   * **2nd & Last Sunday of Each Month**: Open for afternoon appointments from **3:00 PM**.
-  <!-- TODO (Samuel): confirm official daily evening closing time (e.g., 6:00 PM or 7:00 PM) to publish full operating hours table -->
+  <!-- TODO: confirm official daily evening closing time (e.g., 6:00 PM or 7:00 PM) to publish full operating hours table -->
 
 Ready to immortalise your academic triumph? Book your convocation portrait session early, especially during peak university convocation weeks when studio slots fill up rapidly.

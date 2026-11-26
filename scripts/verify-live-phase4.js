@@ -25,7 +25,7 @@ async function verifyAll() {
   const llms = await fetchUrl('https://dplanner.com.ng/llms.txt');
   console.log('\n2. https://dplanner.com.ng/llms.txt -> Status:', llms.status);
   console.log('   Title:', llms.body.split('\n')[0]);
-  console.log('   Contains Samuel Damilare:', llms.body.includes('Samuel Damilare'));
+  console.log('   Owner name absent (privacy):', !/samuel|damilare/i.test(llms.body));
   console.log('   Contains Yemetu Studio:', llms.body.includes('Yemetu'));
   console.log('   Contains ₦180,000:', llms.body.includes('₦180,000'));
 

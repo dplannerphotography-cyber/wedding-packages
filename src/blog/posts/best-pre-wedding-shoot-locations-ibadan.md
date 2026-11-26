@@ -5,11 +5,11 @@ description: "Looking for pre-wedding shoot locations in Ibadan? Explore top out
 lead: "From lush tropical canopies and tranquil lakes to neoclassical historic stone pillars and controlled studio lighting, here is our photographer's guide to the best pre-wedding shoot locations across Ibadan."
 date: 2026-11-11
 category: "Location Guide"
-author: "Samuel Damilare"
+author: "DPlanner Photography"
 ogImage: /assets/og/home.png
 heroImage: /assets/portfolio/couples-02.webp
 heroAlt: "Smiling couple in coordinating outfits during a pre-wedding portrait session by DPlanner Photography Ibadan"
-heroCaption: "A relaxed couple portrait session by Samuel Damilare of DPlanner Photography, Ibadan."
+heroCaption: "A relaxed couple portrait session by DPlanner Photography, Ibadan."
 ctaTitle: "Planning Your Pre-Wedding Session in Ibadan?"
 ctaText: "Creative concept portrait sessions start from ₦3,000 per picture with styling consultation and bespoke lighting. Studio or on-location in Ibadan."
 ctaBtnText: "Inquire on WhatsApp"
@@ -123,4 +123,4 @@ To ensure your shoot day runs smoothly without stress:
 
 Planning your full wedding celebration as well? Our [Signature Album Wedding Package](/weddings/signature/) includes a pre-wedding studio session in our Yemetu studio, in addition to full-day photo and cinema coverage, a 16×20 framed portrait, and a luxury handcrafted 12×24 flush-mount album.
 
-Explore our complete [wedding photography packages in Ibadan](/weddings/) or message Samuel Damilare directly on WhatsApp to check open dates on our calendar.
+Explore our complete [wedding photography packages in Ibadan](/weddings/) or message us directly on WhatsApp to check open dates on our calendar.

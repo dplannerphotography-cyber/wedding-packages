@@ -2,7 +2,6 @@
  * DPlanner Photography — Division Interactions
  * Route: /photography/
  * Official WhatsApp: +234 816 820 4080 (link format: 2348168204080)
- * Lead Photographer: Samuel Damilare
  * Studio: 82 De ACE HALL, beside Turaya Food Canteen, Yemetu, Ibadan
  */
 
@@ -260,7 +259,7 @@
         if (!validateName(data)) return;
 
         const subject = encodeURIComponent(`Photography Inquiry: ${data.service} - ${data.name}`);
-        let body = `Hello Samuel and the DPlanner Photography Team,\n\n`;
+        let body = `Hello DPlanner Photography Team,\n\n`;
         body += `My name is ${data.name}.\n`;
         body += `Service requested: ${data.service}\n`;
         if (data.date) body += `Preferred date: ${data.date}\n`;

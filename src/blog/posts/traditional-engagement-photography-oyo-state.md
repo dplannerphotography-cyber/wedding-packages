@@ -5,11 +5,11 @@ description: "A complete visual and cultural guide to traditional Yoruba engagem
 lead: "From the spirited banter of the Alagas to the groom's reverent prostration and the bride's grand entrance, here is what couples should expect when documenting a Yoruba traditional engagement in Oyo State."
 date: 2026-11-11
 category: "Cultural Weddings"
-author: "Samuel Damilare"
+author: "DPlanner Photography"
 ogImage: /assets/og/essential.png
 heroImage: /assets/portfolio/weddings-traditional-03.webp
 heroAlt: "Nigerian bride in powder-blue lace gown and sculpted Gele against illuminated gold alcoves, DPlanner Photography Ibadan"
-heroCaption: "Yoruba bride in powder-blue lace and sculpted Gele, photographed by Samuel Damilare in Ibadan."
+heroCaption: "Yoruba bride in powder-blue lace and sculpted Gele, photographed by DPlanner Photography in Ibadan."
 ctaTitle: "Capture Your Traditional Engagement with DPlanner"
 ctaText: "Full-day photo and cinema coverage preserving authentic Aso-Oke colors, elder blessings, and joyous family celebrations across Ibadan and Lagos."
 ctaBtnText: "Inquire on WhatsApp"
@@ -98,4 +98,4 @@ Couples booking traditional engagement coverage receive:
 
 Every family's story is unique. Whether your engagement is taking place in a private family compound in Bodija or a major event center along Ring Road, we are here to document your heritage with timeless dignity.
 
-Explore our full [wedding photography packages in Ibadan](/weddings/) or message Samuel Damilare on WhatsApp with your planned date and venue to check availability.
+Explore our full [wedding photography packages in Ibadan](/weddings/) or message us on WhatsApp with your planned date and venue to check availability.

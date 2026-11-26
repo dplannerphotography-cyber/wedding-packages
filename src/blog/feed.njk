@@ -18,7 +18,7 @@ eleventyExcludeFromCollections: true
       <guid>{{ site.url }}{{ post.url }}</guid>
       <pubDate>{{ post.data.date | dateRfc822 }}</pubDate>
       <description>{{ post.data.description }}</description>
-      <author>{{ site.email }} ({{ post.data.author or site.leadPhotographer }})</author>
+      <author>{{ site.email }} ({{ site.name }})</author>
     </item>
     {%- endfor %}
   </channel>

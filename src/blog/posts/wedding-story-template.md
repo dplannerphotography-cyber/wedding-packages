@@ -5,7 +5,7 @@ description: "The official DPlanner Photography editorial framework for featurin
 lead: "A modular, ready-to-use editorial template designed for couples and readers to see how real wedding stories, cultural traditions, and heirloom albums are documented and published."
 date: 2026-11-11
 category: "Wedding Stories"
-author: "Samuel Damilare"
+author: "DPlanner Photography"
 ogImage: /assets/og/signature.png
 heroImage: /assets/img/flyer.png
 heroAlt: "Traditional wedding story feature frame in Ibadan"
@@ -41,7 +41,7 @@ Caption: Couple Names • Wedding Date • Primary Venue, Ibadan/Lagos
   * Church Blessing / Solemnization: [Church / Chapel Name, City]
   * Grand Reception: [Ballroom / Banquet Hall Name, City]
 - **DPlanner Package Chosen**: [Essential ₦180k / Classic ₦250k / Signature Album ₦450k]
-- **Lead Photographer**: Samuel Damilare
+- **Photography**: DPlanner Photography
 - **Videography Lead**: DPlanner Photography team
 
 ---
@@ -119,4 +119,4 @@ Caption: Couple Names • Wedding Date • Primary Venue, Ibadan/Lagos
 
 ## Instructions for Submitting Your Wedding for a Feature
 
-Couples who have had their wedding documented by DPlanner Photography can request an editorial feature on our website by sharing their favorite moments and vendor list with Samuel Damilare on WhatsApp.
+Couples who have had their wedding documented by DPlanner Photography can request an editorial feature on our website by sharing their favorite moments and vendor list with us on WhatsApp.

@@ -5,11 +5,11 @@ description: "Planning your wedding in Ibadan? Ask these 10 essential questions 
 lead: "Your wedding day cannot be repeated. Before paying a non-refundable deposit to any photographer in Ibadan or Oyo State, make sure you ask these 10 vital questions."
 date: 2026-11-11
 category: "Wedding Guide"
-author: "Samuel Damilare"
+author: "DPlanner Photography"
 ogImage: /assets/og/classic.png
 heroImage: /assets/portfolio/couples-01.webp
 heroAlt: "Studio portrait of an elegant couple in formal evening attire, DPlanner Photography Ibadan"
-heroCaption: "Formal couple portrait captured with controlled studio lighting in Ibadan by Samuel Damilare."
+heroCaption: "Formal couple portrait captured with controlled studio lighting in Ibadan by DPlanner Photography."
 ctaTitle: "Experience the DPlanner Classic Package"
 ctaText: "Full-day photo and cinematic highlight film coverage, with highlight films delivered within 1 week and edited photos within 3–4 weeks. The most popular choice for couples in Ibadan and Lagos."
 ctaBtnText: "Check Your Date on WhatsApp"

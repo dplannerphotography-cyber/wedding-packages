@@ -27,7 +27,7 @@ ogType: article
       <div class="post-meta-strip">
         <div class="post-author-box">
           <span class="post-author-avatar"><i class="fa-solid fa-camera" aria-hidden="true"></i></span>
-          <span>By {{ author or site.leadPhotographer }}</span>
+          <span>By {{ site.name }}</span>
         </div>
         <span>&bull;</span>
         <time datetime="{{ date | dateIso }}">{{ date | dateReadable }}</time>
@@ -56,7 +56,7 @@ ogType: article
       <!-- Contextual Call-to-Action Card -->
       <section class="post-cta-card" aria-label="Action and Inquiry">
         <h3>{{ ctaTitle or "Planning an upcoming wedding or session in Ibadan?" }}</h3>
-        <p>{{ ctaText or "Speak with Samuel Damilare directly on WhatsApp to check date availability, request sample galleries, or discuss custom requirements." }}</p>
+        <p>{{ ctaText or "Speak with our team directly on WhatsApp to check date availability, request sample galleries, or discuss custom requirements." }}</p>
         <div class="post-cta-actions">
           <a href="{{ (ctaWaMsg or "Hello DPlanner Photography! I read your article on " + title + " and would like to discuss a photography booking.") | wa }}" class="btn btn-card-featured" target="_blank" rel="noopener noreferrer">
             <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> {{ ctaBtnText or "Chat on WhatsApp" }}

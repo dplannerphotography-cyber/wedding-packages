@@ -5,11 +5,11 @@ description: "A transparent guide to wedding photography and film costs in Ibada
 lead: "Planning a wedding in Ibadan? From traditional engagements to church ceremonies, here is a transparent breakdown of what professional wedding photography and cinema coverage realistically costs in 2026."
 date: 2026-11-11
 category: "Pricing & Planning"
-author: "Samuel Damilare"
+author: "DPlanner Photography"
 ogImage: /assets/og/weddings.png
 heroImage: /assets/portfolio/weddings-traditional-01.webp
 heroAlt: "Traditional Yoruba wedding couple embracing in indigo Aso-Oke attire, DPlanner Photography Ibadan"
-heroCaption: "Traditional wedding couple in indigo and royal blue Aso-Oke, photographed by Samuel Damilare in Ibadan."
+heroCaption: "Traditional wedding couple in indigo and royal blue Aso-Oke, photographed by DPlanner Photography in Ibadan."
 ctaTitle: "Explore DPlanner's Wedding Packages"
 ctaText: "Compare transparent packages for full photo and highlight film coverage across Ibadan and Lagos."
 ctaBtnText: "Check My Wedding Date"
