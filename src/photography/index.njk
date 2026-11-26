@@ -19,7 +19,7 @@ pageFaqs:
   - q: "Where is your studio located and what are your opening hours?"
     a: "Our studio is located at 82 De ACE HALL, beside Turaya Food Canteen, Yemetu, Ibadan, Oyo State. We are open Monday to Saturday from 9:00 AM to 7:00 PM, and every Sunday from 3:00 PM to 7:00 PM."
   - q: "What are your rates for studio portraits and night shoots?"
-    a: "Creative portraits are ₦3,000 per edited picture (delivered within 24 hours; same-day express delivery: +₦500 per picture). Studio sessions are ₦20,000 per session (5 creatively edited photos, a 1-minute video, all unedited pictures, and 2–3 outfits per session; delivered within 24 hours). Outdoor Night Shoots are ₦20,000 for 5 edited pictures (shot outdoors or on location from 7:00 PM, delivered within 48 hours, extra pictures ₦4,000 each; location/transport fees, if any, confirmed on WhatsApp)."
+    a: "Creative portraits are ₦3,000 per edited picture (minimum 2 pictures per session; delivered within 24 hours; same-day express delivery: +₦500 per picture). Studio sessions are ₦20,000 per session (5 creatively edited photos, a 1-minute video, all unedited pictures, and 2–3 outfits per session; delivered within 24 hours). Outdoor Night Shoots are ₦20,000 for 5 edited pictures (shot outdoors or on location from 7:00 PM, delivered within 48 hours, extra pictures ₦4,000 each; location/transport fees, if any, confirmed on WhatsApp)."
   - q: "How does the Night Shoot package work?"
     a: "The Night Shoot is ₦20,000 for 5 edited pictures, shot outdoors or on location (not in the studio) starting from 7:00 PM. Edited pictures are delivered within 48 hours, and extra pictures are ₦4,000 each. A 50% deposit secures the session, and location or transport fees, if any, are confirmed on WhatsApp (+234 816 820 4080)."
   - q: "Do you travel outside Ibadan for weddings and events?"
@@ -404,7 +404,7 @@ pageFaqs:
         </div>
         <div class="about-pillar-box">
           <strong><i class="fa-solid fa-clock" aria-hidden="true"></i> 24h Studio Turnaround</strong>
-          <p>Standard studio portraits are edited and delivered within 24 hours of your selection.</p>
+          <p>Studio portraits are edited and delivered within 24 hours of your selection.</p>
         </div>
       </div>
     </div>
@@ -571,7 +571,7 @@ pageFaqs:
           <a href="{{ site.googleUrl }}" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
             <i class="fa-brands fa-google" aria-hidden="true"></i> View on Google
           </a>
-          <a href="https://www.google.com/maps/dir/?api=1&destination=DPLANNER+PHOTOGRAPHY,+82+De+ACE+HALL,+besides+Turaya+Food+Canteen,+Yemetu,+Ibadan,+Oyo+State" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
+          <a href="https://www.google.com/maps/dir/?api=1&destination=DPLANNER+PHOTOGRAPHY,+82+De+ACE+HALL,+beside+Turaya+Food+Canteen,+Yemetu,+Ibadan,+Oyo+State" target="_blank" rel="noopener noreferrer" class="btn btn-primary">
             <i class="fa-solid fa-location-arrow" aria-hidden="true"></i> Get Directions
           </a>
         </div>
@@ -593,9 +593,14 @@ pageFaqs:
         </div>
 
         <div class="form-group">
+          <label for="client_phone">Phone / WhatsApp Number</label>
+          <input type="tel" id="client_phone" name="client_phone" class="form-control" placeholder="e.g. 0803 123 4567" autocomplete="tel" inputmode="tel">
+        </div>
+
+        <div class="form-group">
           <label for="service_type">Session / Service Type *</label>
           <select id="service_type" name="service_type" class="form-control">
-            <option value="Creative Portrait (₦3,000/picture)">Creative Portrait (₦3,000/picture)</option>
+            <option value="Creative Portrait (₦3,000/picture, min. 2 pictures)">Creative Portrait (₦3,000/picture, min. 2 pictures)</option>
             <option value="Studio Session (₦20,000/session)">Studio Session (₦20,000/session)</option>
             <option value="Night Shoot (₦20,000 — 5 outdoor pictures from 7 PM)">Night Shoot (₦20,000 — 5 outdoor pictures from 7 PM)</option>
             <option value="Wedding Photography Coverage">Wedding Photography Coverage</option>

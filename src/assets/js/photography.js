@@ -209,12 +209,13 @@
 
     function getFormData() {
       const name = (form.querySelector('[name="client_name"]')?.value || '').trim();
+      const phone = (form.querySelector('[name="client_phone"]')?.value || '').trim();
       const service = (form.querySelector('[name="service_type"]')?.value || 'Photography Session').trim();
       const date = (form.querySelector('[name="preferred_date"]')?.value || '').trim();
       const location = (form.querySelector('[name="location"]')?.value || '').trim();
       const notes = (form.querySelector('[name="notes"]')?.value || '').trim();
 
-      return { name, service, date, location, notes };
+      return { name, phone, service, date, location, notes };
     }
 
     function validateName(data) {
@@ -236,6 +237,9 @@
         if (!validateName(data)) return;
 
         let msg = `Hello DPlanner Photography! My name is ${data.name}. I would like to inquire about booking: ${data.service}.`;
+        if (data.phone) {
+          msg += ` Phone/WhatsApp: ${data.phone}.`;
+        }
         if (data.date) {
           msg += ` Preferred date: ${data.date}.`;
         }
@@ -261,6 +265,7 @@
         const subject = encodeURIComponent(`Photography Inquiry: ${data.service} - ${data.name}`);
         let body = `Hello DPlanner Photography Team,\n\n`;
         body += `My name is ${data.name}.\n`;
+        if (data.phone) body += `Phone/WhatsApp: ${data.phone}\n`;
         body += `Service requested: ${data.service}\n`;
         if (data.date) body += `Preferred date: ${data.date}\n`;
         if (data.location) body += `Location/Venue: ${data.location}\n`;
