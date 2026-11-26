@@ -250,6 +250,7 @@
           msg += ` Notes: ${data.notes}`;
         }
 
+        window.dpTrack && window.dpTrack('inquiry_form_submit', { delivery_method: 'whatsapp', service_type: data.service });
         const encoded = encodeURIComponent(msg);
         const waUrl = `https://wa.me/${DPLANNER_CONFIG.whatsappNumber}?text=${encoded}`;
         window.open(waUrl, '_blank', 'noopener,noreferrer');
@@ -272,6 +273,7 @@
         if (data.notes) body += `\nAdditional Details:\n${data.notes}\n`;
         body += `\nLooking forward to hearing from you.`;
 
+        window.dpTrack && window.dpTrack('inquiry_form_submit', { delivery_method: 'email', service_type: data.service });
         const mailtoUrl = `mailto:${DPLANNER_CONFIG.email}?subject=${subject}&body=${encodeURIComponent(body)}`;
         window.location.href = mailtoUrl;
       });

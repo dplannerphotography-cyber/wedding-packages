@@ -33,6 +33,8 @@
     "value": "4.9",
     "count": "46"
   },
+  "ga4MeasurementId": "",
+  "ga4Hosts": ["dplanner.com.ng", "www.dplanner.com.ng"],
   "googleUrl": "https://www.google.com/maps/place/DPLANNER+PHOTOGRAPHY,+82+De+ACE+HALL,+besides+Turaya+Food+Canteen,+Yemetu,+Ibadan,+Oyo+State/",
   "social": {
     "handle": "@dplannerphotography",

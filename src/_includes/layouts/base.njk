@@ -37,6 +37,24 @@
   <meta name="twitter:image" content="{{ shareImage }}">
 
   {# Hide promo content straight away once the promo is over, before the page paints #}
+  {%- if site.ga4MeasurementId %}
+  {# Google Analytics 4: loads only on the live domain, never on localhost or previews #}
+  <script>
+    (function () {
+      var hosts = {{ site.ga4Hosts | dump | safe }};
+      if (hosts.indexOf(location.hostname) === -1) return;
+      var id = "{{ site.ga4MeasurementId }}";
+      window.dataLayer = window.dataLayer || [];
+      window.gtag = function () { window.dataLayer.push(arguments); };
+      window.gtag("js", new Date());
+      window.gtag("config", id);
+      var s = document.createElement("script");
+      s.async = true;
+      s.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(id);
+      document.head.appendChild(s);
+    })();
+  </script>
+  {%- endif %}
   <script>
     window.DP_PROMO_END = "{{ site.promo.ends }}";
     if (Date.now() > new Date(window.DP_PROMO_END).getTime()) document.documentElement.classList.add("promo-ended");

@@ -10,6 +10,7 @@
     setupShareButtons();
     setupPackageHighlight();
     setupDeferredMaps();
+    setupAnalytics();
   });
 
   /* ---------- Google Maps embed: load only when scrolled near (all screen sizes) ---------- */
@@ -102,6 +103,61 @@
 
     tick();
     timer = setInterval(tick, 1000);
+  }
+
+  /* ---------- Analytics events (no-op unless the GA4 tag loaded) ---------- */
+  function track(name, params) {
+    if (typeof window.gtag === "function") window.gtag("event", name, params || {});
+  }
+  window.dpTrack = track;
+
+  function packageFromText(text) {
+    var t = text || "";
+    if (/creative portrait/i.test(t)) return "Creative Portrait";
+    if (/studio session/i.test(t)) return "Studio Session";
+    if (/night shoot/i.test(t)) return "Night Shoot";
+    if (/wedding|essential|classic|signature|album/i.test(t)) return "Wedding";
+    return "General";
+  }
+
+  function setupAnalytics() {
+    document.addEventListener("click", function (e) {
+      var el = e.target.closest && e.target.closest("a, button");
+      if (!el) return;
+      var href = el.getAttribute("href") || "";
+      var page = location.pathname;
+
+      if (/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href)) {
+        var msg = "";
+        try { msg = new URL(href).searchParams.get("text") || ""; } catch (err) { msg = ""; }
+        track("whatsapp_book_click", { package_name: packageFromText(msg), source_page: page });
+        return;
+      }
+
+      if (/\/assets\/(studio-prices[^/]*\.(jpg|png)|dplanner-wedding-promo\.pdf)$/i.test(href.split("?")[0])) {
+        track("rate_card_download", { asset_name: el.getAttribute("download") || href.split("/").pop(), source_page: page });
+        return;
+      }
+
+      if (el.classList.contains("share-btn")) {
+        var shareUrl = el.getAttribute("data-share-url") || "";
+        var title = el.getAttribute("data-share-title") || "";
+        var name = /#./.test(shareUrl) || /^\/weddings\/[^/]+\/$/.test(shareUrl)
+          ? title.split(/ \(| – | - /)[0]
+          : (shareUrl === "/weddings/" ? "All Wedding Packages" : "All Studio Prices");
+        track("share_price_click", { package_name: name, source_page: page });
+        return;
+      }
+
+      var dest = null;
+      if (/google\.[a-z.]+\/maps\/dir/i.test(href)) dest = "google_directions";
+      else if (/google\.[a-z.]+\/maps\/place|g\.page\/|maps\.app\.goo\.gl/i.test(href)) dest = "google_profile";
+      else if (/instagram\.com/i.test(href)) dest = "instagram";
+      else if (/facebook\.com/i.test(href)) dest = "facebook";
+      else if (/tiktok\.com/i.test(href)) dest = "tiktok";
+      else if (/(^|\/\/)(www\.)?(x|twitter)\.com/i.test(href)) dest = "x";
+      if (dest) track("location_or_social_click", { destination: dest, source_page: page });
+    }, true);
   }
 
   /* ---------- Share / copy link ---------- */
