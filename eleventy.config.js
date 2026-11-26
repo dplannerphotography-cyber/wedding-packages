@@ -123,18 +123,18 @@ module.exports = function (eleventyConfig) {
         ratingValue: site.rating.value,
         reviewCount: site.rating.count
       },
-      // Closing times are not confirmed yet, so only opening times are published.
       openingHoursSpecification: [
         {
           "@type": "OpeningHoursSpecification",
           dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"],
-          opens: "09:00"
+          opens: "09:00",
+          closes: "19:00"
         },
         {
           "@type": "OpeningHoursSpecification",
           dayOfWeek: ["Sunday"],
-          description: "2nd and last Sunday of the month",
-          opens: "15:00"
+          opens: "15:00",
+          closes: "19:00"
         }
       ],
       hasOfferCatalog: {

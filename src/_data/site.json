@@ -20,9 +20,9 @@
     "Lagos"
   ],
   "hours": {
-    "weekdays": "Monday to Saturday, from 9:00 AM",
-    "sunday": "2nd and last Sunday of the month, from 3:00 PM",
-    "short": "Mon–Sat from 9 AM  ·  2nd & last Sunday from 3 PM"
+    "weekdays": "Monday to Saturday, 9:00 AM – 7:00 PM",
+    "sunday": "Every Sunday, 3:00 PM – 7:00 PM",
+    "short": "Mon–Sat 9 AM – 7 PM  ·  Sun 3 PM – 7 PM"
   },
   "delivery": {
     "studio": "Within 24 hours",

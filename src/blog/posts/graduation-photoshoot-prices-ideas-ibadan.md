@@ -150,8 +150,7 @@ DPlanner Photography is conveniently situated in the heart of Ibadan, making it 
 - **Proximity**: Located about 20 minutes from UI and central commercial hubs.
 - **Studio Facilities**: Fully air-conditioned comfort, controlled strobe illumination, and seamless backdrops in white, grey, and black.
 - **Operating Hours**:
-  * **Monday to Saturday**: Studio doors open from **9:00 AM**.
-  * **2nd & Last Sunday of Each Month**: Open for afternoon appointments from **3:00 PM**.
-  <!-- TODO: confirm official daily evening closing time (e.g., 6:00 PM or 7:00 PM) to publish full operating hours table -->
+  * **Monday to Saturday**: **9:00 AM – 7:00 PM**.
+  * **Sunday**: **3:00 PM – 7:00 PM**.
 
 Ready to immortalise your academic triumph? Book your convocation portrait session early, especially during peak university convocation weeks when studio slots fill up rapidly.
