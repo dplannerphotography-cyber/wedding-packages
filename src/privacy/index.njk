@@ -1,0 +1,85 @@
+---
+layout: layouts/base.njk
+title: "Privacy Policy | DPlanner Photography"
+description: "How DPlanner Photography in Ibadan uses website analytics and the details you send with an inquiry or booking, and how to ask us to delete them."
+permalink: /privacy/
+extraCss: /assets/css/blog.css
+breadcrumbs:
+  - name: "Home"
+    url: "/"
+  - name: "Privacy Policy"
+    url: "/privacy/"
+---
+
+<article class="post-article">
+  <div class="container">
+
+    <nav class="breadcrumb" aria-label="Breadcrumb" style="margin-bottom: 28px;">
+      <a href="/">Home</a> <span aria-hidden="true">/</span>
+      <span aria-current="page">Privacy Policy</span>
+    </nav>
+
+    <header class="post-header">
+      <h1 class="post-title">Privacy Policy</h1>
+      <p class="post-lead">A plain-English summary of what we collect on this website, why, and the choices you have.</p>
+      <div class="post-meta-strip">
+        <span>Last updated <time datetime="2026-11-27">27 November 2026</time></span>
+      </div>
+    </header>
+
+    <div class="post-content">
+      <h2>Who we are</h2>
+      <p>
+        This website belongs to <strong>{{ site.name }}</strong>, {{ site.addressLine }}, {{ site.address.region }}, {{ site.address.countryName }}.
+        You can reach us on WhatsApp or by phone at <a href="tel:{{ site.phoneE164 }}">{{ site.phoneDisplay }}</a>
+        or by email at <a href="mailto:{{ site.email }}">{{ site.email }}</a>.
+      </p>
+
+      <h2>Website analytics</h2>
+      <p>
+        We use Google Analytics 4 to understand how people use this website: which pages are visited, roughly
+        which cities or countries visitors come from, what kind of device they use, and which buttons are tapped
+        (for example “Book on WhatsApp” or a price list download). We look at this as overall, anonymous traffic
+        so we can improve the site. It does not tell us who you are, and we never send your name, phone number or
+        message to Google Analytics.
+      </p>
+      <p>
+        Google Analytics uses cookies, small files stored by your browser, to tell visits apart. Google processes
+        this data on our behalf; you can read how in
+        <a href="https://policies.google.com/technologies/partner-sites" target="_blank" rel="noopener noreferrer">How Google uses information from sites that use its services</a>.
+      </p>
+
+      <h2>Inquiries and bookings</h2>
+      <p>
+        When you use our inquiry form, or message us on WhatsApp or by email, you share details such as your name,
+        phone number, preferred date, venue and event details. The inquiry form does not store anything on this
+        website: it simply opens WhatsApp or your email app with your message filled in, and you choose whether to send it.
+      </p>
+      <p>
+        We use these details only to reply to your inquiry, arrange your booking and deliver your photographs and
+        films. We never sell your personal details or share them with anyone for marketing. Your messages naturally
+        pass through the service you choose to contact us with (WhatsApp or email), and finished pictures are
+        delivered through Google Drive or WhatsApp.
+      </p>
+
+      <h2>Your choices</h2>
+      <ul>
+        <li>
+          <strong>Analytics cookies:</strong> you can block or delete cookies in your browser settings, or install
+          Google’s <a href="https://tools.google.com/dlpage/gaoptout" target="_blank" rel="noopener noreferrer">Analytics opt-out browser add-on</a>.
+          The website works the same without them.
+        </li>
+        <li>
+          <strong>Your inquiry details:</strong> contact us at any time on {{ site.phoneDisplay }} or
+          {{ site.email }} to ask what we hold about you, or to have your inquiry details deleted.
+        </li>
+      </ul>
+
+      <h2>Changes to this policy</h2>
+      <p>
+        If we change how we use your information, we will update this page and the date at the top.
+      </p>
+    </div>
+
+  </div>
+</article>

@@ -218,15 +218,30 @@
       return { name, phone, service, date, location, notes };
     }
 
+    // One inline message under the Name field; no browser bubble or alert().
+    const nameInput = form.querySelector('[name="client_name"]');
+    const nameError = document.getElementById('client_name_error');
+
+    function setNameError(show) {
+      if (!nameInput) return;
+      if (show) nameInput.setAttribute('aria-invalid', 'true');
+      else nameInput.removeAttribute('aria-invalid');
+      if (nameError) nameError.hidden = !show;
+    }
+
+    if (nameInput) {
+      nameInput.addEventListener('input', () => {
+        if (nameInput.value.trim()) setNameError(false);
+      });
+    }
+
     function validateName(data) {
       if (!data.name) {
-        const nameInput = form.querySelector('[name="client_name"]');
-        if (nameInput) {
-          nameInput.focus();
-          nameInput.reportValidity?.() || alert('Please enter your name to send an inquiry.');
-        }
+        setNameError(true);
+        if (nameInput) nameInput.focus();
         return false;
       }
+      setNameError(false);
       return true;
     }
 

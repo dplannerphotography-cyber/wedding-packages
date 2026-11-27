@@ -1472,6 +1472,26 @@ details[open] .faq-icon-chevron {
   box-shadow: 0 0 0 3px rgba(110, 22, 40, 0.12);
 }
 
+.form-control[aria-invalid="true"] {
+  border-color: #B42318;
+  background: #ffffff;
+}
+
+.form-control[aria-invalid="true"]:focus {
+  box-shadow: 0 0 0 3px rgba(180, 35, 24, 0.15);
+}
+
+.form-error {
+  margin: 6px 0 0;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #B42318;
+}
+
+.form-error[hidden] {
+  display: none;
+}
+
 .form-row-2col {
   display: grid;
   grid-template-columns: 1fr 1fr;
