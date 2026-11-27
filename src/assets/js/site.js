@@ -116,6 +116,7 @@
     if (/creative portrait/i.test(t)) return "Creative Portrait";
     if (/studio session/i.test(t)) return "Studio Session";
     if (/night shoot/i.test(t)) return "Night Shoot";
+    if (/birthday/i.test(t)) return "Birthday";
     if (/wedding|essential|classic|signature|album/i.test(t)) return "Wedding";
     return "General";
   }
@@ -130,7 +131,7 @@
       if (/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//i.test(href)) {
         var msg = "";
         try { msg = new URL(href).searchParams.get("text") || ""; } catch (err) { msg = ""; }
-        track("whatsapp_book_click", { package_name: packageFromText(msg), source_page: page });
+        track("whatsapp_book_click", { package_name: packageFromText(msg), source_page: el.getAttribute("data-source-page") || page });
         return;
       }
 

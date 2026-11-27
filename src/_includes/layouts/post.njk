@@ -27,7 +27,7 @@ ogType: article
       <div class="post-meta-strip">
         <div class="post-author-box">
           <span class="post-author-avatar"><i class="fa-solid fa-camera" aria-hidden="true"></i></span>
-          <span>By {{ site.name }}</span>
+          <span>By {{ author or site.name }}</span>
         </div>
         <span>&bull;</span>
         <time datetime="{{ date | dateIso }}">{{ date | dateReadable }}</time>
@@ -58,7 +58,7 @@ ogType: article
         <h3>{{ ctaTitle or "Planning an upcoming wedding or session in Ibadan?" }}</h3>
         <p>{{ ctaText or "Speak with our team directly on WhatsApp to check date availability, request sample galleries, or discuss custom requirements." }}</p>
         <div class="post-cta-actions">
-          <a href="{{ (ctaWaMsg or "Hello DPlanner Photography! I read your article on " + title + " and would like to discuss a photography booking.") | wa }}" class="btn btn-card-featured" target="_blank" rel="noopener noreferrer">
+          <a href="{{ (ctaWaMsg or "Hello DPlanner Photography! I read your article on " + title + " and would like to discuss a photography booking.") | wa }}" class="btn btn-card-featured" target="_blank" rel="noopener noreferrer"{% if ctaSourcePage %} data-source-page="{{ ctaSourcePage }}"{% endif %}>
             <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> {{ ctaBtnText or "Chat on WhatsApp" }}
           </a>
           {%- if ctaPackageLink %}
@@ -100,6 +100,7 @@ ogType: article
   title: title,
   description: description,
   ogImage: ogImage,
+  heroImage: heroImage,
   date: date,
   dateModified: dateModified,
   author: author

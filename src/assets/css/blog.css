@@ -196,6 +196,41 @@
 }
 
 /* Tables inside Posts (Responsive auto-scroll on mobile) */
+/* In-article photos: single or a side-by-side pair, never wider than the text column */
+.post-figure {
+  margin: 28px 0 32px;
+}
+
+.post-figure-pair {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+}
+
+.post-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-card);
+  background: var(--bg-white);
+}
+
+.post-figure:not(.post-figure-pair) img {
+  max-width: 420px;
+  margin: 0 auto;
+}
+
+.post-figure figcaption {
+  grid-column: 1 / -1;
+  margin-top: 8px;
+  font-size: 0.84rem;
+  color: var(--text-muted);
+  text-align: center;
+}
+
 .post-content table {
   display: block;
   width: 100%;

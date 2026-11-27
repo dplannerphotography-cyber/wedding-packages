@@ -254,18 +254,18 @@ module.exports = function (eleventyConfig) {
     "@type": "BlogPosting",
     headline: postData.title,
     description: postData.description,
-    image: (postData.ogImage || "/assets/og/home.png").startsWith("http")
-      ? (postData.ogImage || "/assets/og/home.png")
-      : site.url + (postData.ogImage || "/assets/og/home.png"),
+    // Featured (hero) image first, then the social share image.
+    image: [postData.heroImage, postData.ogImage || "/assets/og/home.png"]
+      .filter(Boolean)
+      .map((img) => (img.startsWith("http") ? img : site.url + img)),
     datePublished: postData.date ? new Date(postData.date).toISOString().slice(0, 10) : undefined,
     dateModified: postData.dateModified
       ? new Date(postData.dateModified).toISOString().slice(0, 10)
       : postData.date ? new Date(postData.date).toISOString().slice(0, 10) : undefined,
-    author: {
-      "@type": "Organization",
-      name: site.name,
-      url: site.url + "/"
-    },
+    // A named person when the post sets one; otherwise the studio itself.
+    author: postData.author && postData.author !== site.name
+      ? { "@type": "Person", name: postData.author, worksFor: { "@type": "Organization", name: site.name, url: site.url + "/" } }
+      : { "@type": "Organization", name: site.name, url: site.url + "/" },
     publisher: {
       "@type": "Organization",
       name: site.name,
