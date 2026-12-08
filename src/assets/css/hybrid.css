@@ -450,3 +450,6 @@
   .hx-rw-hero-figure img { aspect-ratio: 16 / 9; }
   .hx-rw-hero-copy .hx-lead { font-size: 16px; }
 }
+
+/* Links inside running text are underlined, not told apart by colour alone */
+.hx-footer-bottom a, .hx-trust a { text-decoration: underline; text-underline-offset: 3px; }
