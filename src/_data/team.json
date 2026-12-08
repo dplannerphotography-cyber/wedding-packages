@@ -1,0 +1,5 @@
+{
+  "_note": "Behind-the-camera section on the homepage. It stays hidden until the owner supplies approved photographs (photographer portrait, team at work, studio set) and the intro text. Each photo: { src, srcLarge, width, height, alt }.",
+  "intro": "",
+  "photos": []
+}

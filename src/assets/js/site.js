@@ -11,7 +11,80 @@
     setupPackageHighlight();
     setupDeferredMaps();
     setupAnalytics();
+    setupTabs();
+    setupBookBar();
   });
+
+  /* ---------- Price switcher tabs (ARIA tabs; without JS every panel shows) ---------- */
+  function setupTabs() {
+    document.querySelectorAll("[data-tabs]").forEach(function (root) {
+      var tabs = Array.prototype.slice.call(root.querySelectorAll('[role="tab"]'));
+      if (!tabs.length) return;
+      function select(tab, focus) {
+        tabs.forEach(function (t) {
+          var on = t === tab;
+          t.setAttribute("aria-selected", on ? "true" : "false");
+          t.tabIndex = on ? 0 : -1;
+          var panel = document.getElementById(t.getAttribute("aria-controls"));
+          if (panel) panel.hidden = !on;
+        });
+        if (focus) tab.focus();
+      }
+      tabs.forEach(function (tab, i) {
+        tab.addEventListener("click", function () { select(tab, false); });
+        tab.addEventListener("keydown", function (e) {
+          var next = null;
+          if (e.key === "ArrowRight") next = tabs[(i + 1) % tabs.length];
+          else if (e.key === "ArrowLeft") next = tabs[(i - 1 + tabs.length) % tabs.length];
+          else if (e.key === "Home") next = tabs[0];
+          else if (e.key === "End") next = tabs[tabs.length - 1];
+          if (next) { e.preventDefault(); select(next, true); }
+        });
+      });
+      select(tabs.filter(function (t) { return t.getAttribute("aria-selected") === "true"; })[0] || tabs[0], false);
+    });
+  }
+
+  /* ---------- Mobile book bar: appears once the hero's booking button has scrolled away,
+     hides while the enquiry form, the footer or the on-screen keyboard is in view ---------- */
+  function setupBookBar() {
+    var bar = document.getElementById("hx-bookbar");
+    if (!bar || !("IntersectionObserver" in window)) {
+      if (bar) setVisible(true);
+      return;
+    }
+    var trigger = document.querySelector("[data-bookbar-trigger]");
+    var blockers = document.querySelectorAll("[data-bookbar-hide], .hx-footer");
+    var heroGone = !trigger, blocked = {}, typing = false;
+
+    function setVisible(on) {
+      bar.classList.toggle("is-visible", on);
+      bar.setAttribute("aria-hidden", on ? "false" : "true");
+      bar.querySelectorAll("a").forEach(function (a) { a.tabIndex = on ? 0 : -1; });
+    }
+    function update() {
+      var anyBlocked = Object.keys(blocked).some(function (k) { return blocked[k]; });
+      setVisible(heroGone && !anyBlocked && !typing);
+    }
+    if (trigger) {
+      new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { heroGone = !en.isIntersecting && en.boundingClientRect.top < 0; });
+        update();
+      }).observe(trigger);
+    }
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (en) { blocked[en.target.__bbId] = en.isIntersecting; });
+      update();
+    });
+    Array.prototype.forEach.call(blockers, function (el, i) { el.__bbId = "b" + i; io.observe(el); });
+    document.addEventListener("focusin", function (e) {
+      if (e.target.matches && e.target.matches("input, select, textarea")) { typing = true; update(); }
+    });
+    document.addEventListener("focusout", function (e) {
+      if (e.target.matches && e.target.matches("input, select, textarea")) { typing = false; update(); }
+    });
+    update();
+  }
 
   /* ---------- Google Maps embed: load only when scrolled near (all screen sizes) ---------- */
   function setupDeferredMaps() {

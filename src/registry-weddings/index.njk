@@ -6,6 +6,17 @@ ogTitle: "Court & Registry Wedding Photography in Ibadan, from ₦50,000"
 ogImage: /assets/og/weddings-standard.png
 extraCss: /assets/css/registry.css
 extraJs: /assets/js/registry.js
+noIconFont: true
+preloadImage:
+  src: /assets/photos/signing-marriage-register-800.webp
+  srcset: "/assets/photos/signing-marriage-register-800.webp 800w, /assets/photos/signing-marriage-register-1600.webp 1600w"
+  sizes: "(max-width: 1023px) 100vw, 640px"
+bookBar:
+  dark: true
+  label: "Check my wedding date"
+  message: "Hello DPlanner Weddings. I’m planning a registry wedding on [date] at [registry or venue]. Are you available for photography?"
+  secondaryLabel: "Packages"
+  secondaryHref: "#packages"
 permalink: /registry-weddings/
 breadcrumbs:
   - { name: "Home", url: "/" }
@@ -33,227 +44,225 @@ pageFaqs:
   - q: "Do you also photograph full weddings?"
     a: "Yes. For traditional and white weddings, see our full wedding packages."
 ---
-{%- set waBase = "Hello DPlanner Weddings. I’m planning a court/registry wedding on [date] at [registry]." %}
+{%- from "partials/icons.njk" import icon -%}
 {%- set registryWa = "Hello DPlanner Weddings. I’m planning a registry wedding on [date] at [registry or venue]. Are you available for photography?" %}
 {%- set featured = registry.packages | selectattr("featured") | first %}
+{%- set frameImg = registry.promo.images[0] %}
+<div class="hx-page hx-weddings">
 
-<section class="rw-hero" aria-labelledby="rw-title">
-  <div class="container rw-hero-inner">
-    <nav class="breadcrumb rw-breadcrumb" aria-label="Breadcrumb">
+<section class="hx-dark" aria-labelledby="rw-title">
+  <div class="hx-container hx-rw-hero">
+    <nav class="hx-crumbs" aria-label="Breadcrumb">
       <a href="/">Home</a> <span aria-hidden="true">/</span>
       <a href="/weddings/">Weddings</a> <span aria-hidden="true">/</span>
       <span aria-current="page">Court &amp; Registry Weddings</span>
     </nav>
-    <span class="rw-kicker">DPlanner Weddings &middot; Ibadan</span>
-    <h1 id="rw-title" class="rw-title">Court &amp; Registry Wedding Photography in Ibadan</h1>
-    <p class="rw-lead">Beautiful photos of a short ceremony: the signing where photos are allowed, your first portraits as a married couple, and pictures with the family and friends who came to celebrate with you.</p>
-    <p class="rw-price">Packages from <strong>{{ registry.startingPrice | naira }}</strong><span class="rw-dot" aria-hidden="true">&middot;</span><span>{{ featured.name }} {{ featured.price | naira }}</span></p>
-    {%- if registry.promo.active %}
-    <p class="rw-hero-promo"><a class="rw-promo-tag" href="#frame-offer"><i class="fa-solid fa-gift" aria-hidden="true"></i> {{ registry.promo.label }}</a><span>with Registry Express &amp; Registry Luxury, for a limited time</span></p>
-    {%- endif %}
-    <div class="rw-actions">
-      <a href="{{ registryWa | wa }}" class="btn rw-btn-wa btn-lg" target="_blank" rel="noopener noreferrer" data-source-page="registry_landing"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Check my wedding date</a>
-      <a href="#packages" class="btn rw-btn-ghost btn-lg">Compare packages</a>
+    <div class="hx-rw-hero-grid">
+      <div class="hx-rw-hero-copy">
+        <p class="hx-eyebrow">DPlanner Weddings &middot; Ibadan</p>
+        <h1 id="rw-title" class="hx-h1">Court &amp; Registry Wedding Photography in Ibadan</h1>
+        <p class="hx-lead">Beautiful photos of a short ceremony: the signing where photos are allowed, your first portraits as a married couple, and pictures with the family and friends who came to celebrate with you.</p>
+        <p class="hx-rw-from">Packages from <b>{{ registry.startingPrice | naira }}</b> &middot; {{ featured.name }} {{ featured.price | naira }}</p>
+        <div class="hx-rw-hero-actions">
+          <a href="{{ registryWa | wa }}" class="hx-btn hx-btn--gold" target="_blank" rel="noopener noreferrer" data-source-page="registry_landing" data-bookbar-trigger>{{ icon("whatsapp") }} Check my wedding date</a>
+          <a href="#packages" class="hx-link">Compare packages &rarr;</a>
+        </div>
+        {%- if registry.promo.active %}
+        <a class="hx-frame-line" href="#frame-offer">
+          {%- if frameImg %}<img src="{{ frameImg.src }}" alt="" width="44" height="55" decoding="async">{% endif %}
+          <span><span class="l1">{{ registry.promo.label }}</span><span class="l2">With Registry Express and Registry Luxury, for a limited time</span></span>
+        </a>
+        {%- endif %}
+      </div>
+      <figure class="hx-rw-hero-figure">
+        <img src="/assets/photos/signing-marriage-register-800.webp" srcset="/assets/photos/signing-marriage-register-800.webp 800w, /assets/photos/signing-marriage-register-1600.webp 1600w" sizes="(max-width: 1023px) 100vw, 640px" width="800" height="534" alt="Bride signing the marriage register at a church wedding, with the groom beside her and the minister watching" fetchpriority="high" decoding="async">
+        <figcaption class="hx-caption">Signing the marriage register at a church wedding, photographed by DPlanner.</figcaption>
+      </figure>
     </div>
-    <p class="rw-trust"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> Rated {{ site.rating.value }} from {{ site.rating.count }} Google reviews &middot; Studio in Yemetu, Ibadan</p>
   </div>
 </section>
 
-<section class="rw-section" id="packages" aria-labelledby="rw-packages-heading">
-  <div class="container">
-    <div class="rw-head">
-      <span class="rw-eyebrow">Packages &amp; prices</span>
-      <h2 id="rw-packages-heading">Court wedding photography prices in Ibadan</h2>
-      <p>Four registry packages, all with edited high-resolution photos delivered online. Pick one now or ask us which suits your ceremony.</p>
-    </div>
-    <div class="rw-packages">
-      {%- for pkg in registry.packages %}
-      {%- set hasPromo = registry.promo.active and pkg.promoFrame %}
-      {%- set bookMsg = "Hello DPlanner Weddings. I’d like to book " + pkg.name + " (" + (pkg.price | naira) + ")" + (" with the free 16 × 20-inch frame promo bonus" if hasPromo else "") + " for my registry wedding on [date] at [registry]." %}
-      <article class="rw-card{% if pkg.featured %} is-featured{% endif %}" id="{{ pkg.slug }}">
-        {%- if pkg.badge %}<span class="rw-badge">{{ pkg.badge }}</span>{% endif %}
-        <h3>{{ pkg.name }}</h3>
-        <p class="rw-card-price">{{ pkg.price | naira }}</p>
-        {%- if hasPromo %}<a class="rw-promo-tag" href="#frame-offer"><i class="fa-solid fa-gift" aria-hidden="true"></i> {{ registry.promo.label }}</a>{% endif %}
-        <p class="rw-card-meta">{{ pkg.duration }} &middot; {{ pkg.edited }} edited pictures</p>
-        <p class="rw-card-tag">{{ pkg.tagline }}</p>
-        {%- if registry.showInclusions %}
-        {%- if not registry.inclusionsConfirmed %}<span class="rw-draft">Draft inclusions: owner to confirm</span>{% endif %}
-        <ul class="rw-list">
-          {%- for f in pkg.features %}<li>{{ f }}</li>{% endfor %}
-          <li><strong>{{ pkg.delivery }}</strong></li>
-          {%- if hasPromo %}<li class="rw-promo-item"><strong>Promo bonus:</strong> one {{ registry.promo.short }} (limited time)</li>{% endif %}
-        </ul>
-        {%- else %}
-        <p class="rw-card-ask">Message us on WhatsApp for what&rsquo;s included and delivery times.</p>
-        {%- endif %}
-        <a href="{{ bookMsg | wa }}" class="btn {% if pkg.featured %}rw-btn-gold{% else %}rw-btn-dark{% endif %} btn-block" target="_blank" rel="noopener noreferrer" data-source-page="registry_packages"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Book {{ pkg.name }}</a>
-      </article>
-      {%- endfor %}
-    </div>
-    <div class="rw-terms">
-      <div class="rw-terms-box">
-        <h3>Booking &amp; delivery terms</h3>
-        <ul class="rw-ticks">
-          <li><strong>50% deposit:</strong> {{ site.depositLong }}</li>
-          <li><strong>Digital delivery only:</strong> all packages are delivered digitally. Printed photos and albums are not included{% if registry.promo.active %}, apart from the limited-time promotional frame on Registry Express and Registry Luxury{% endif %}.</li>
-          <li><strong>Delivery times</strong> start from your wedding day: 72 hours for Essential, Express and Classic; 5 days for Luxury.</li>
-        </ul>
-      </div>
-      <div class="rw-terms-box">
-        <h3>Optional additional services</h3>
-        <ul class="rw-extras">
-          {%- for x in registry.extras %}
-          <li><span>{% if x.link %}<a href="{{ x.link }}">{{ x.name }}</a>{% else %}{{ x.name }}{% endif %}</span><strong>{{ x.price }}</strong></li>
-          {%- endfor %}
-        </ul>
-      </div>
-    </div>
+<section class="hx-trust-strip" aria-label="At a glance">
+  <div class="hx-container hx-trust-grid">
+    <div><p class="t1">{{ site.rating.value }} &#9733; Google</p><p class="t2">Rated by real clients &middot; <a href="{{ site.googleUrl }}" target="_blank" rel="noopener noreferrer">read reviews</a></p></div>
+    <div><p class="t1">24h – 5 days</p><p class="t2">Digital delivery, by package</p></div>
+    <div><p class="t1">Across Ibadan</p><p class="t2">Registry weddings covered across Ibadan</p></div>
+    <div><p class="t1">50% deposit</p><p class="t2">Secures your date</p></div>
   </div>
+</section>
+
+<section class="hx-container hx-section hx-stack hx-gap-28" id="packages" aria-labelledby="rw-packages-heading">
+  <div class="hx-stack hx-gap-8 hx-center">
+    <p class="hx-eyebrow">Packages &amp; prices</p>
+    <h2 id="rw-packages-heading" class="hx-h2">Court wedding photography prices in Ibadan</h2>
+    <p class="hx-body">Four registry packages, all with edited high-resolution photos delivered online. {{ site.depositLong }}</p>
+  </div>
+  <div class="hx-pkg-grid">
+    {%- for pkg in registry.packages %}
+    {%- set hasPromo = registry.promo.active and pkg.promoFrame %}
+    {%- set bookMsg = "Hello DPlanner Weddings. I’d like to book " + pkg.name + " (" + (pkg.price | naira) + ")" + (" with the free 16 × 20-inch frame promo bonus" if hasPromo else "") + " for my registry wedding on [date] at [registry]." %}
+    <article class="hx-pkg{% if pkg.featured %} is-featured{% endif %}" id="{{ pkg.slug }}">
+      <p class="hx-pkg-flag">{% if pkg.badge %}{{ pkg.badge }}{% endif %}</p>
+      <h3>{{ pkg.name }}</h3>
+      <p class="hx-price">{{ pkg.price | naira }}</p>
+      <p class="hx-pkg-meta">{{ pkg.duration }} &middot; {{ pkg.edited }} edited pictures</p>
+      <p class="hx-pkg-tag">{{ pkg.tagline }}</p>
+      {%- if registry.showInclusions %}
+      {%- if not registry.inclusionsConfirmed %}<p class="hx-small">Draft inclusions: owner to confirm</p>{% endif %}
+      <ul>
+        {%- for f in pkg.features %}<li>{{ f }}</li>{% endfor %}
+      </ul>
+      <p class="hx-pkg-delivery">{{ pkg.delivery }}</p>
+      {%- else %}
+      <p class="hx-small">Message us on WhatsApp for what&rsquo;s included and delivery times.</p>
+      {%- endif %}
+      {%- if hasPromo %}<a class="hx-pkg-frame" href="#frame-offer">+ {{ registry.promo.label }} (limited time)</a>{% endif %}
+      <a href="{{ bookMsg | wa }}" class="hx-btn {% if pkg.featured %}hx-btn--gold{% else %}hx-btn--black{% endif %}" target="_blank" rel="noopener noreferrer" data-source-page="registry_packages">{{ icon("whatsapp") }} Book {{ pkg.name }}</a>
+    </article>
+    {%- endfor %}
+  </div>
+</section>
+
+<section class="hx-container hx-stack hx-gap-16" style="padding-bottom:var(--hx-section)" aria-labelledby="rw-compare-heading">
+  <h2 id="rw-compare-heading" class="hx-h2" style="font-size:clamp(24px,2.4vw,30px)">Compare at a glance</h2>
+  <div class="hx-table-wrap" role="region" aria-labelledby="rw-compare-heading" tabindex="0">
+    <table class="hx-table">
+      <thead>
+        <tr>
+          <td></td>
+          {%- for pkg in registry.packages %}<th scope="col"{% if pkg.featured %} class="is-featured"{% endif %}>{{ pkg.name | replace("Registry ", "") }} &middot; {{ pkg.price | naira }}</th>{% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        <tr><th scope="row">Coverage</th>{% for pkg in registry.packages %}<td{% if pkg.featured %} class="is-featured"{% endif %}>{{ pkg.duration }}</td>{% endfor %}</tr>
+        <tr><th scope="row">Edited pictures</th>{% for pkg in registry.packages %}<td{% if pkg.featured %} class="is-featured"{% endif %}>{{ pkg.edited }}</td>{% endfor %}</tr>
+        <tr><th scope="row">All usable JPEG pictures</th>{% for pkg in registry.packages %}<td{% if pkg.featured %} class="is-featured"{% endif %}>{% if "All usable JPEG pictures" in pkg.features %}Included{% else %}<span aria-hidden="true">—</span><span class="sr-only">Not included</span>{% endif %}</td>{% endfor %}</tr>
+        <tr><th scope="row">Highlights</th>
+          <td>Ceremony, couple and family portraits</td>
+          <td class="is-featured">Certificate signing coverage &middot; 10 priority pictures within 24 hours</td>
+          <td>Outdoor couple portraits</td>
+          <td>One-minute cinematic highlight video &middot; private online gallery</td>
+        </tr>
+        <tr><th scope="row">Delivery</th>{% for pkg in registry.packages %}<td{% if pkg.featured %} class="is-featured"{% endif %}>{{ pkg.delivery }}</td>{% endfor %}</tr>
+        {%- if registry.promo.active %}
+        <tr><th scope="row">Free 16 &times; 20-inch frame (limited-time promo)</th>{% for pkg in registry.packages %}<td{% if pkg.featured %} class="is-featured"{% endif %}>{% if pkg.promoFrame %}<b>Included</b>{% else %}<span aria-hidden="true">—</span><span class="sr-only">Not included</span>{% endif %}</td>{% endfor %}</tr>
+        {%- endif %}
+      </tbody>
+    </table>
+  </div>
+  <p class="hx-table-note">All packages are delivered digitally. Printed photos and albums are not included{% if registry.promo.active %}, apart from the limited-time promotional frame on Registry Express and Registry Luxury{% endif %}. Delivery times start from your wedding day.</p>
 </section>
 
 {%- if registry.promo.active %}
 {%- set promoPkgs = registry.packages | selectattr("promoFrame") %}
 {%- set expressPkg = promoPkgs[0] %}
 {%- set luxuryPkg = promoPkgs[1] %}
-<section class="rw-promo" id="frame-offer" aria-labelledby="rw-promo-heading">
-  <div class="container rw-promo-inner">
-    <div class="rw-promo-copy">
-      <span class="rw-promo-kicker"><i class="fa-solid fa-gift" aria-hidden="true"></i> Limited-time promotional bonus</span>
-      <h2 id="rw-promo-heading">{{ registry.promo.headline }}</h2>
-      <p>Book <strong>{{ expressPkg.name }}</strong> ({{ expressPkg.price | naira }}) or <strong>{{ luxuryPkg.name }}</strong> ({{ luxuryPkg.price | naira }}) and receive one <strong>{{ registry.promo.short }}</strong> at no extra cost. Your package price and everything else in it stay the same.</p>
-      <ul class="rw-ticks rw-ticks-light">
+<section class="hx-dark" id="frame-offer" aria-labelledby="rw-promo-heading">
+  <div class="hx-container hx-section hx-frame-section-grid">
+    {%- if frameImg %}
+    <figure>
+      <img src="{{ frameImg.src }}" alt="{{ frameImg.alt }}" width="{{ frameImg.width }}" height="{{ frameImg.height }}" loading="lazy" decoding="async">
+      <figcaption class="hx-caption">{{ frameImg.caption }}: a real DPlanner frame</figcaption>
+    </figure>
+    {%- endif %}
+    <div class="hx-frame-copy">
+      <p class="hx-eyebrow">{{ registry.promo.label }}</p>
+      <h2 id="rw-promo-heading" class="hx-h2">{{ registry.promo.headline }}</h2>
+      <p class="hx-body">Book <strong>{{ expressPkg.name }}</strong> ({{ expressPkg.price | naira }}) or <strong>{{ luxuryPkg.name }}</strong> ({{ luxuryPkg.price | naira }}) and receive one <strong>{{ registry.promo.short }}</strong> at no extra cost. Your package price and everything else in it stay the same.</p>
+      <ul>
         <li>One free 16 &times; 20-inch picture frame per eligible booking</li>
         <li>Available on Registry Express and Registry Luxury only</li>
         <li>A limited-time promotional bonus, not a permanent package inclusion. It may end without notice, so confirm it when you book.</li>
       </ul>
-      <div class="rw-promo-actions">
-        <a href="{{ ("Hello DPlanner Weddings. I’d like to book " + expressPkg.name + " (" + (expressPkg.price | naira) + ") with the free 16 × 20-inch frame promo bonus for my registry wedding on [date] at [registry].") | wa }}" class="btn rw-btn-gold" target="_blank" rel="noopener noreferrer" data-source-page="registry_frame_promo"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Book {{ expressPkg.name }} + free frame</a>
-        <a href="{{ ("Hello DPlanner Weddings. I’d like to book " + luxuryPkg.name + " (" + (luxuryPkg.price | naira) + ") with the free 16 × 20-inch frame promo bonus for my registry wedding on [date] at [registry].") | wa }}" class="btn rw-btn-ghost" target="_blank" rel="noopener noreferrer" data-source-page="registry_frame_promo"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Book {{ luxuryPkg.name }} + free frame</a>
+      <div class="hx-frame-actions">
+        <a href="{{ ("Hello DPlanner Weddings. I’d like to book " + expressPkg.name + " (" + (expressPkg.price | naira) + ") with the free 16 × 20-inch frame promo bonus for my registry wedding on [date] at [registry].") | wa }}" class="hx-btn hx-btn--gold" target="_blank" rel="noopener noreferrer" data-source-page="registry_frame_promo">{{ icon("whatsapp") }} Book {{ expressPkg.name }} + free frame</a>
+        <a href="{{ ("Hello DPlanner Weddings. I’d like to book " + luxuryPkg.name + " (" + (luxuryPkg.price | naira) + ") with the free 16 × 20-inch frame promo bonus for my registry wedding on [date] at [registry].") | wa }}" class="hx-btn hx-btn--ghost-dark" target="_blank" rel="noopener noreferrer" data-source-page="registry_frame_promo">{{ icon("whatsapp") }} Book {{ luxuryPkg.name }} + free frame</a>
       </div>
     </div>
-    {%- if registry.promo.images.length %}
-    <div class="rw-promo-media{% if registry.promo.images.length == 1 %} rw-promo-media--single{% endif %}">
-      {%- for img in registry.promo.images %}
-      <figure class="{% if loop.first %}rw-promo-main{% else %}rw-promo-side{% endif %}">
-        <img src="{{ img.src }}" alt="{{ img.alt }}" width="{{ img.width }}" height="{{ img.height }}" loading="lazy" decoding="async">
-        <figcaption>{{ img.caption }}</figcaption>
-      </figure>
-      {%- endfor %}
-      <p class="rw-promo-note">Real frame {{ "sample" if registry.promo.images.length == 1 else "samples" }} from DPlanner Photography.</p>
-    </div>
-    {%- elif registry.preview %}
-    <div class="rw-promo-media"><p class="rw-draft">Preview only: frame sample photos go here once supplied.</p></div>
-    {%- endif %}
   </div>
 </section>
 {%- endif %}
 
-<section class="rw-section rw-alt" aria-labelledby="rw-coverage-heading">
-  <div class="container rw-two">
-    <div>
-      <span class="rw-eyebrow">What we cover</span>
-      <h2 id="rw-coverage-heading">Your registry wedding, photographed properly</h2>
-      <ul class="rw-ticks">
-        <li>The ceremony and the signing, wherever your registry allows photos</li>
-        <li>Your first portraits as a married couple</li>
-        <li>Group photos with family, witnesses and friends</li>
-        <li>40 to 120 edited pictures, depending on your package</li>
-        <li>Digital delivery within 72 hours (Registry Luxury: within 5 days)</li>
+<section class="hx-container hx-section hx-stack hx-gap-24" aria-labelledby="rw-work-heading">
+  <div class="hx-stack hx-gap-8" style="max-width:760px">
+    <p class="hx-eyebrow">Our work</p>
+    <h2 id="rw-work-heading" class="hx-h2">The signing, the portraits, the people</h2>
+    <p class="hx-body">Photographs from weddings we have covered, shared with our clients&rsquo; permission. They show the signing of the marriage register at a church wedding and the portraits around it: the same moments we cover at registry ceremonies.</p>
+  </div>
+  <div class="hx-rw-gallery">
+    <figure class="g-wide">
+      <img src="/assets/photos/signing-marriage-register-smiling-800.webp" srcset="/assets/photos/signing-marriage-register-smiling-800.webp 800w, /assets/photos/signing-marriage-register-smiling-1600.webp 1600w" sizes="(max-width: 767px) 92vw, (max-width: 1023px) 92vw, 620px" width="800" height="534" alt="Couple smiling while signing the marriage register at a church wedding" loading="lazy" decoding="async">
+      <figcaption>Signing the marriage register at a church wedding</figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/photos/white-wedding-couple-forehead-kiss-800.webp" srcset="/assets/photos/white-wedding-couple-forehead-kiss-800.webp 800w, /assets/photos/white-wedding-couple-forehead-kiss-1600.webp 1600w" sizes="(max-width: 1023px) 46vw, 300px" width="800" height="1200" alt="Groom kissing the bride's forehead" loading="lazy" decoding="async">
+      <figcaption>First portraits as a married couple</figcaption>
+    </figure>
+    <figure>
+      <img src="/assets/photos/white-wedding-bride-seated-800.webp" srcset="/assets/photos/white-wedding-bride-seated-800.webp 800w, /assets/photos/white-wedding-bride-seated-1600.webp 1600w" sizes="(max-width: 1023px) 46vw, 300px" width="800" height="1200" alt="Bride in a lace gown seated on a leather sofa" loading="lazy" decoding="async">
+      <figcaption>Bridal portrait</figcaption>
+    </figure>
+    <figure class="g-wide">
+      <img src="/assets/photos/marriage-certificate-after-signing-800.webp" srcset="/assets/photos/marriage-certificate-after-signing-800.webp 800w, /assets/photos/marriage-certificate-after-signing-1600.webp 1600w" sizes="(max-width: 1023px) 92vw, 620px" width="800" height="534" alt="Newly married couple holding their marriage certificate in church" loading="lazy" decoding="async">
+      <figcaption>With the marriage certificate, after signing the register at a church wedding</figcaption>
+    </figure>
+    <figure class="g-wide">
+      <img src="/assets/photos/white-wedding-couple-portrait-800.webp" srcset="/assets/photos/white-wedding-couple-portrait-800.webp 800w, /assets/photos/white-wedding-couple-portrait-1600.webp 1600w" sizes="(max-width: 1023px) 46vw, 300px" width="800" height="1200" style="object-position:50% 30%" alt="Bride and groom standing together in a hotel lounge" loading="lazy" decoding="async">
+      <figcaption>Couple portrait</figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="hx-alt" aria-label="Reviews and booking">
+  <div class="hx-container hx-section hx-two">
+    <div class="hx-stack hx-gap-16">
+      <h2 class="hx-h2" id="rw-reviews-heading">What our clients say</h2>
+      {%- for t in registry.testimonials %}
+      <blockquote class="hx-rating-card" style="margin:0"><p class="hx-tagline" style="color:#111;font-size:20px">&ldquo;{{ t.quote }}&rdquo;</p><footer class="hx-small">{{ t.name }}{% if t.month %} &middot; {{ t.month }}{% endif %}</footer></blockquote>
+      {%- endfor %}
+      <div class="hx-rating-card">
+        <p class="big">{{ site.rating.value }} on Google</p>
+        <p class="hx-small">Rated {{ site.rating.value }} out of 5 by our clients on Google.</p>
+        <a href="{{ site.googleUrl }}" target="_blank" rel="noopener noreferrer" class="hx-link">Read our reviews on Google &rarr;</a>
+      </div>
+    </div>
+    <div class="hx-stack hx-gap-16">
+      <h2 class="hx-h2" id="rw-steps-heading">How booking works</h2>
+      <ol class="hx-booking-steps">
+        <li><strong>1. Send your date and registry</strong> on WhatsApp or with the form below.</li>
+        <li><strong>2. We confirm availability</strong>, your package and what it includes.</li>
+        <li><strong>3. Pay a 50% non-refundable deposit</strong> to secure your date.</li>
+        <li><strong>4. Pay the balance before final delivery</strong> and receive your photos.</li>
+      </ol>
+      <h3 class="hx-h3" style="margin-top:8px">Optional additional services</h3>
+      <ul class="hx-extras">
+        {%- for x in registry.extras %}
+        <li><span>{% if x.link %}<a href="{{ x.link }}">{{ x.name }}</a>{% else %}{{ x.name }}{% endif %}</span><strong>{{ x.price }}</strong></li>
+        {%- endfor %}
       </ul>
     </div>
-    <div>
-      <span class="rw-eyebrow">How booking works</span>
-      <h2>Four simple steps</h2>
-      <ol class="rw-steps">
-        <li><strong>Send your date and registry</strong> on WhatsApp or with the form below.</li>
-        <li><strong>We confirm availability</strong>, your package and what it includes.</li>
-        <li><strong>Pay a 50% non-refundable deposit</strong> to secure your date.</li>
-        <li><strong>Pay the balance before final delivery</strong> and receive your photos.</li>
-      </ol>
-    </div>
   </div>
 </section>
 
-{%- if registryPortfolio.length or registry.preview %}
-<section class="rw-section" aria-labelledby="registry-portfolio-heading">
-  <div class="container">
-    <div class="rw-head">
-      <span class="rw-eyebrow">Portfolio</span>
-      <h2 id="registry-portfolio-heading">Registry weddings we&rsquo;ve photographed</h2>
-    </div>
-    {%- if registryPortfolio.length %}
-    <div class="registry-gallery">
-      {%- for photo in registryPortfolio %}
-      <figure>
-        <img src="{{ photo.image }}" alt="{{ photo.alt }}" width="{{ photo.width }}" height="{{ photo.height }}" loading="lazy" decoding="async">
-        {%- if photo.caption %}<figcaption>{{ photo.caption }}</figcaption>{% endif %}
-      </figure>
-      {%- endfor %}
-    </div>
-    {%- else %}
-    <div class="registry-gallery is-placeholder" aria-hidden="true">
-      <figure></figure><figure></figure><figure></figure><figure></figure><figure></figure><figure></figure>
-    </div>
-    <p class="rw-draft">Preview only: this section stays hidden until authentic DPlanner registry photos are added.</p>
-    {%- endif %}
+<section class="hx-container hx-section hx-enquire" id="enquire" aria-labelledby="rw-enquire-heading" data-bookbar-hide>
+  <div class="hx-stack hx-gap-16">
+    <p class="hx-eyebrow">Enquire</p>
+    <h2 id="rw-enquire-heading" class="hx-h2">Check your date in one message</h2>
+    <p class="hx-body">Tell us your wedding date, registry and preferred package. The form opens WhatsApp with your details filled in. Nothing is sent until you press send in WhatsApp.</p>
+    <p class="hx-small" style="color:#111"><strong>What happens next:</strong> we reply on WhatsApp to confirm availability and your package. {{ site.deposit }}.</p>
+    <a href="{{ registryWa | wa }}" class="hx-link" target="_blank" rel="noopener noreferrer" data-source-page="registry_enquire">Or chat on WhatsApp now &rarr;</a>
   </div>
-</section>
-{%- endif %}
-
-<section class="rw-section rw-alt" aria-labelledby="rw-reviews-heading">
-  <div class="container">
-    <div class="rw-head">
-      <span class="rw-eyebrow">Reviews</span>
-      <h2 id="rw-reviews-heading">What our clients say</h2>
-    </div>
-    {%- if registry.testimonials.length %}
-    <div class="rw-quotes">
-      {%- for t in registry.testimonials %}
-      <blockquote class="rw-quote"><p>&ldquo;{{ t.quote }}&rdquo;</p><footer>{{ t.name }}{% if t.month %}, {{ t.month }}{% endif %}</footer></blockquote>
-      {%- endfor %}
-    </div>
-    {%- endif %}
-    <div class="rw-rating">
-      <p class="rw-rating-score"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> {{ site.rating.value }}</p>
-      <p>Rated {{ site.rating.value }} out of 5 from {{ site.rating.count }} reviews on Google.</p>
-      <a href="{{ site.googleUrl }}" target="_blank" rel="noopener noreferrer" class="rw-link">Read our reviews on Google &rarr;</a>
-    </div>
-  </div>
-</section>
-
-<section class="rw-section" aria-labelledby="rw-registries-heading">
-  <div class="container rw-narrow">
-    <span class="rw-eyebrow">Registries across Ibadan</span>
-    <h2 id="rw-registries-heading">Registry wedding photography across Ibadan</h2>
-    <p>We&rsquo;re based in Yemetu and photograph court and registry weddings across Ibadan&rsquo;s local government areas, including:</p>
-    <ul class="rw-areas">
-      {%- for area in registry.areas %}<li>{{ area }}</li>{% endfor %}
-    </ul>
-    <h3>Ibadan North Marriage Registry photography</h3>
-    <p>At Ibadan North Marriage Registry, couples can bring their own photographer. Tell us your date and ceremony time so we can plan your coverage.</p>
-    <h3>Marrying at another registry?</h3>
-    <p>Each registry sets its own rules about photos during the ceremony, and they can change. Ask your registry what it allows on your date and share the answer with us. We&rsquo;ll plan around it, with portraits outside or at a nearby location if needed.</p>
-    <p><small>DPlanner Weddings is an independent photography business and is not affiliated with any marriage registry. The relevant authority handles marriage registration, official fees and ceremony rules.</small></p>
-  </div>
-</section>
-
-<section class="rw-section rw-dark" id="enquire" aria-labelledby="rw-enquire-heading">
-  <div class="container rw-two rw-enquire">
-    <div>
-      <span class="rw-eyebrow">Enquire</span>
-      <h2 id="rw-enquire-heading">Check your date</h2>
-      <p>Tell us your wedding date, registry and preferred package. The form opens WhatsApp with your details filled in, ready to send.</p>
-      <a href="{{ registryWa | wa }}" class="btn rw-btn-wa" target="_blank" rel="noopener noreferrer" data-source-page="registry_enquire"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Or chat on WhatsApp now</a>
-    </div>
-    <form class="rw-form" id="registry-form" novalidate data-wa="{{ site.whatsapp }}"{% if registry.promo.active %} data-promo{% endif %}>
+  <form class="hx-form" id="registry-form" novalidate data-wa="{{ site.whatsapp }}"{% if registry.promo.active %} data-promo{% endif %}>
+    <div class="hx-field">
       <label for="rw-name">Your first name</label>
       <input id="rw-name" name="name" type="text" autocomplete="given-name" required aria-describedby="rw-name-error">
       <p class="rw-error" id="rw-name-error" hidden>Please add your first name.</p>
-
+    </div>
+    <div class="hx-field">
       <label for="rw-date">Wedding date</label>
       <input id="rw-date" name="date" type="date">
-
+    </div>
+    <div class="hx-field">
       <label for="rw-registry">Registry location</label>
       <select id="rw-registry" name="registry">
         <option value="">Choose your registry</option>
@@ -261,41 +270,42 @@ pageFaqs:
         <option>Another registry</option>
         <option>Not sure yet</option>
       </select>
-
+    </div>
+    <div class="hx-field">
       <label for="rw-package">Preferred package</label>
       <select id="rw-package" name="package">
         {%- for pkg in registry.packages %}<option value="{{ pkg.name }}"{% if pkg.featured %} selected{% endif %}>{{ pkg.name }} ({{ pkg.price | naira }}){% if registry.promo.active and pkg.promoFrame %} + free frame{% endif %}</option>{% endfor %}
         <option value="Not sure yet">Not sure yet</option>
       </select>
-
+    </div>
+    <div class="hx-field hx-field--full">
       <label for="rw-notes">Anything else? (optional)</label>
       <textarea id="rw-notes" name="notes" rows="3" placeholder="Ceremony time, number of guests, extra portraits..."></textarea>
-
-      <button type="submit" class="btn rw-btn-gold btn-block"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Send enquiry on WhatsApp</button>
-    </form>
-  </div>
+    </div>
+    <button type="submit" class="hx-btn hx-btn--black">{{ icon("whatsapp") }} Send enquiry on WhatsApp</button>
+  </form>
 </section>
 
-<section class="rw-section" aria-labelledby="rw-faq-heading">
-  <div class="container rw-narrow">
-    <span class="rw-eyebrow">FAQs</span>
-    <h2 id="rw-faq-heading">Questions couples ask</h2>
-    <div class="rw-faqs">
+<section class="hx-alt" aria-labelledby="rw-faq-heading">
+  <div class="hx-container hx-section hx-narrow hx-stack hx-gap-16">
+    <p class="hx-eyebrow">FAQs</p>
+    <h2 id="rw-faq-heading" class="hx-h2">Questions couples ask</h2>
+    <div class="hx-faqs">
       {%- for f in pageFaqs %}
-      <details class="rw-faq">
+      <details class="hx-faq">
         <summary>{{ f.q }}</summary>
         <p>{{ f.a }}{% if loop.last %} <a href="/weddings/">See full wedding packages</a>.{% endif %}</p>
       </details>
       {%- endfor %}
     </div>
-    <div class="rw-related">
-      <a href="/blog/planning-a-court-wedding-in-ibadan/" class="rw-related-card">
-        <span class="rw-eyebrow">Planning guide</span>
+    <div class="hx-related" style="margin-top:16px">
+      <a href="/blog/planning-a-court-wedding-in-ibadan/">
+        <span class="hx-eyebrow">Planning guide</span>
         <strong>Planning a court wedding in Ibadan</strong>
         <span>What to confirm with the registry and what to ask your photographer &rarr;</span>
       </a>
-      <a href="/weddings/" class="rw-related-card">
-        <span class="rw-eyebrow">Full weddings</span>
+      <a href="/weddings/">
+        <span class="hx-eyebrow">Full weddings</span>
         <strong>Traditional &amp; white wedding packages</strong>
         <span>One-day photo and film coverage for bigger celebrations &rarr;</span>
       </a>
@@ -303,15 +313,31 @@ pageFaqs:
   </div>
 </section>
 
-<section class="rw-cta" aria-label="Book your registry wedding photographer">
-  <div class="container rw-cta-inner">
-    <div>
-      <h2>Ready to book your registry wedding photographer?</h2>
-      <p>Packages from {{ registry.startingPrice | naira }}. {{ site.deposit }}.</p>
+<section class="hx-container hx-section hx-narrow hx-stack hx-gap-16" aria-labelledby="rw-registries-heading">
+  <p class="hx-eyebrow">Registries across Ibadan</p>
+  <h2 id="rw-registries-heading" class="hx-h2">Registry wedding photography across Ibadan</h2>
+  <p class="hx-body">We&rsquo;re based in Yemetu and photograph court and registry weddings across Ibadan&rsquo;s local government areas, including:</p>
+  <ul class="hx-areas">
+    {%- for area in registry.areas %}<li>{{ area }}</li>{% endfor %}
+  </ul>
+  <h3 class="hx-h3">Ibadan North Marriage Registry photography</h3>
+  <p class="hx-body">At Ibadan North Marriage Registry, couples can bring their own photographer. Tell us your date and ceremony time so we can plan your coverage.</p>
+  <h3 class="hx-h3">Marrying at another registry?</h3>
+  <p class="hx-body">Each registry sets its own rules about photos during the ceremony, and they can change. Ask your registry what it allows on your date and share the answer with us. We&rsquo;ll plan around it, with portraits outside or at a nearby location if needed.</p>
+  <p class="hx-small"><small>DPlanner Weddings is an independent photography business and is not affiliated with any marriage registry. The relevant authority handles marriage registration, official fees and ceremony rules.</small></p>
+</section>
+
+<section class="hx-dark" aria-label="Book your registry wedding photographer">
+  <div class="hx-container hx-cta-inner">
+    <div class="hx-stack hx-gap-8">
+      <h2 class="hx-h2" style="font-size:clamp(24px,2.6vw,34px)">Ready to book your registry wedding photographer?</h2>
+      <p>Packages from {{ registry.startingPrice | naira }}. {{ site.deposit }}. Planning a full traditional or white wedding? <a href="/weddings/">See wedding packages &rarr;</a></p>
     </div>
-    <a href="{{ registryWa | wa }}" class="btn rw-btn-gold btn-lg" target="_blank" rel="noopener noreferrer" data-source-page="registry_footer_cta"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Check my date on WhatsApp</a>
+    <a href="{{ registryWa | wa }}" class="hx-btn hx-btn--gold" target="_blank" rel="noopener noreferrer" data-source-page="registry_footer_cta">{{ icon("whatsapp") }} Check my date on WhatsApp</a>
   </div>
 </section>
+
+</div>
 
 <script type="application/ld+json">
 {{ {
