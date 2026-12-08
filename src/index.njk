@@ -58,10 +58,13 @@ legacyHashRedirect: true
       <span class="rw-home-kicker">DPlanner Weddings &middot; Court &amp; Registry</span>
       <h2 id="rw-home-heading">Court &amp; registry wedding photography in Ibadan</h2>
       <p>Four registry packages from <strong>{{ registry.startingPrice | naira }}</strong>. {{ rwFeatured.name }}, our featured package, is {{ rwFeatured.price | naira }}.</p>
+      {%- if registry.promo.active %}
+      <p class="rw-home-promo"><a href="/registry-weddings/#frame-offer"><i class="fa-solid fa-gift" aria-hidden="true"></i> {{ registry.promo.label }}</a> <span>with Registry Express and Registry Luxury, for a limited time.</span></p>
+      {%- endif %}
     </div>
     <div class="rw-home-actions">
       <a href="/registry-weddings/#packages" class="btn rw-btn-gold">See registry packages</a>
-      <a href="{{ "Hello DPlanner Weddings. I’m planning a registry wedding on [date] at [registry or venue]. Are you available for photography?" | wa }}" class="btn rw-btn-wa" target="_blank" rel="noopener noreferrer" data-source-page="home_registry_band"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Check my date</a>
+      <a href="{{ ("Hello DPlanner Weddings. I’m planning a registry wedding on [date] at [registry or venue]. Are you available for photography?" + (" I’m interested in the free 16 × 20-inch frame promo." if registry.promo.active else "")) | wa }}" class="btn rw-btn-wa" target="_blank" rel="noopener noreferrer" data-source-page="home_registry_band"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Check my date</a>
     </div>
   </div>
 </section>

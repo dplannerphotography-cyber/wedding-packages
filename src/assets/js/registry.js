@@ -39,6 +39,7 @@
     msg += " Wedding date: " + (date || "not fixed yet") + ".";
     msg += " Registry: " + (registry || "not sure yet") + ".";
     msg += " Preferred package: " + (pkg || "not sure yet") + ".";
+    if (/Registry (Express|Luxury)/.test(pkg) && form.hasAttribute("data-promo")) msg += " I'd like the free 16 x 20-inch frame promo bonus.";
     if (notes) msg += " Notes: " + notes;
 
     if (window.dpTrack) {

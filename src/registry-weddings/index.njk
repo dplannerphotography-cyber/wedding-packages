@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 title: "Court & Registry Wedding Photography in Ibadan | DPlanner Weddings"
-description: "Court and registry wedding photographer in Ibadan. Four packages from ₦50,000, Ibadan North and registries across Ibadan, WhatsApp booking. DPlanner Weddings, Yemetu."
+description: "Court and registry wedding photographer in Ibadan. Four packages from ₦50,000 with 40–120 edited pictures, delivered within 72 hours to 5 days. Book on WhatsApp."
 ogTitle: "Court & Registry Wedding Photography in Ibadan, from ₦50,000"
 ogImage: /assets/og/weddings-standard.png
 extraCss: /assets/css/registry.css
@@ -18,8 +18,16 @@ pageFaqs:
     a: "Yes. At Ibadan North Marriage Registry, couples can bring their own photographer. Tell us your date and ceremony time so we can plan your coverage."
   - q: "What if my registry doesn't allow photos inside?"
     a: "Rules differ between registries and can change. Ask your registry what it allows on your date. If photos aren't allowed inside, we photograph you outside the registry or at an outdoor location, or you can book a studio session in Yemetu."
+  - q: "What does each registry package include?"
+    a: "Registry Essential (₦50,000): 90 minutes, 40 edited pictures, ceremony coverage, couple and family portraits. Registry Express (₦65,000): 2 hours, 60 edited pictures, all usable JPEG pictures, ceremony and certificate signing coverage, couple and family portraits. Registry Classic (₦80,000): 3 hours, 80 edited pictures, all usable JPEG pictures, ceremony coverage and outdoor couple portraits. Registry Luxury (₦120,000): 4 hours, 120 edited pictures, all usable JPEG pictures, a one-minute cinematic highlight video and a private online gallery."
+  - q: "When will I receive my pictures?"
+    a: "Registry Essential and Registry Classic are delivered within 72 hours. Registry Express includes 10 priority pictures within 24 hours, with complete delivery within 72 hours. Registry Luxury is delivered in full within 5 days."
+  - q: "Are printed photos included?"
+    a: "No. All registry packages are delivered digitally. Printed photos or a photo album can be added; ask us for a quote on WhatsApp."
+  - q: "Which packages come with the free frame?"
+    a: "For a limited time, Registry Express (₦65,000) and Registry Luxury (₦120,000) each come with one free 16 × 20-inch picture frame as a promotional bonus. It is not a permanent package inclusion and may end without notice, so confirm it when you book. Package prices do not change."
   - q: "How do I book?"
-    a: "Message us on WhatsApp with your wedding date, registry and preferred package. We confirm availability and what's included. A 50% non-refundable deposit secures your date, and the balance is due before final delivery."
+    a: "Message us on WhatsApp with your wedding date, registry and preferred package. We confirm your date and package. A 50% non-refundable deposit secures your date, and the balance is due before final delivery."
   - q: "Do you cover registries outside Ibadan North?"
     a: "Yes. We're based in Yemetu and cover registry weddings across Ibadan. Tell us your registry when you enquire."
   - q: "Do you also photograph full weddings?"
@@ -40,6 +48,9 @@ pageFaqs:
     <h1 id="rw-title" class="rw-title">Court &amp; Registry Wedding Photography in Ibadan</h1>
     <p class="rw-lead">Beautiful photos of a short ceremony: the signing where photos are allowed, your first portraits as a married couple, and pictures with the family and friends who came to celebrate with you.</p>
     <p class="rw-price">Packages from <strong>{{ registry.startingPrice | naira }}</strong><span class="rw-dot" aria-hidden="true">&middot;</span><span>{{ featured.name }} {{ featured.price | naira }}</span></p>
+    {%- if registry.promo.active %}
+    <p class="rw-hero-promo"><a class="rw-promo-tag" href="#frame-offer"><i class="fa-solid fa-gift" aria-hidden="true"></i> {{ registry.promo.label }}</a><span>with Registry Express &amp; Registry Luxury, for a limited time</span></p>
+    {%- endif %}
     <div class="rw-actions">
       <a href="{{ registryWa | wa }}" class="btn rw-btn-wa btn-lg" target="_blank" rel="noopener noreferrer" data-source-page="registry_landing"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Check my wedding date</a>
       <a href="#packages" class="btn rw-btn-ghost btn-lg">Compare packages</a>
@@ -57,17 +68,21 @@ pageFaqs:
     </div>
     <div class="rw-packages">
       {%- for pkg in registry.packages %}
-      {%- set bookMsg = "Hello DPlanner Weddings. I’d like to book " + pkg.name + " (" + (pkg.price | naira) + ") for my registry wedding on [date] at [registry]." %}
+      {%- set hasPromo = registry.promo.active and pkg.promoFrame %}
+      {%- set bookMsg = "Hello DPlanner Weddings. I’d like to book " + pkg.name + " (" + (pkg.price | naira) + ")" + (" with the free 16 × 20-inch frame promo bonus" if hasPromo else "") + " for my registry wedding on [date] at [registry]." %}
       <article class="rw-card{% if pkg.featured %} is-featured{% endif %}" id="{{ pkg.slug }}">
         {%- if pkg.badge %}<span class="rw-badge">{{ pkg.badge }}</span>{% endif %}
         <h3>{{ pkg.name }}</h3>
         <p class="rw-card-price">{{ pkg.price | naira }}</p>
+        {%- if hasPromo %}<a class="rw-promo-tag" href="#frame-offer"><i class="fa-solid fa-gift" aria-hidden="true"></i> {{ registry.promo.label }}</a>{% endif %}
+        <p class="rw-card-meta">{{ pkg.duration }} &middot; {{ pkg.edited }} edited pictures</p>
         <p class="rw-card-tag">{{ pkg.tagline }}</p>
         {%- if registry.showInclusions %}
         {%- if not registry.inclusionsConfirmed %}<span class="rw-draft">Draft inclusions: owner to confirm</span>{% endif %}
         <ul class="rw-list">
           {%- for f in pkg.features %}<li>{{ f }}</li>{% endfor %}
           <li><strong>{{ pkg.delivery }}</strong></li>
+          {%- if hasPromo %}<li class="rw-promo-item"><strong>Promo bonus:</strong> one {{ registry.promo.short }} (limited time)</li>{% endif %}
         </ul>
         {%- else %}
         <p class="rw-card-ask">Message us on WhatsApp for what&rsquo;s included and delivery times.</p>
@@ -76,9 +91,63 @@ pageFaqs:
       </article>
       {%- endfor %}
     </div>
-    <p class="rw-note"><i class="fa-solid fa-lock" aria-hidden="true"></i> {{ site.depositLong }}</p>
+    <div class="rw-terms">
+      <div class="rw-terms-box">
+        <h3>Booking &amp; delivery terms</h3>
+        <ul class="rw-ticks">
+          <li><strong>50% deposit:</strong> {{ site.depositLong }}</li>
+          <li><strong>Digital delivery only:</strong> all packages are delivered digitally. Printed photos and albums are not included{% if registry.promo.active %}, apart from the limited-time promotional frame on Registry Express and Registry Luxury{% endif %}.</li>
+          <li><strong>Delivery times</strong> start from your wedding day: 72 hours for Essential, Express and Classic; 5 days for Luxury.</li>
+        </ul>
+      </div>
+      <div class="rw-terms-box">
+        <h3>Optional additional services</h3>
+        <ul class="rw-extras">
+          {%- for x in registry.extras %}
+          <li><span>{% if x.link %}<a href="{{ x.link }}">{{ x.name }}</a>{% else %}{{ x.name }}{% endif %}</span><strong>{{ x.price }}</strong></li>
+          {%- endfor %}
+        </ul>
+      </div>
+    </div>
   </div>
 </section>
+
+{%- if registry.promo.active %}
+{%- set promoPkgs = registry.packages | selectattr("promoFrame") %}
+{%- set expressPkg = promoPkgs[0] %}
+{%- set luxuryPkg = promoPkgs[1] %}
+<section class="rw-promo" id="frame-offer" aria-labelledby="rw-promo-heading">
+  <div class="container rw-promo-inner">
+    <div class="rw-promo-copy">
+      <span class="rw-promo-kicker"><i class="fa-solid fa-gift" aria-hidden="true"></i> Limited-time promotional bonus</span>
+      <h2 id="rw-promo-heading">{{ registry.promo.headline }}</h2>
+      <p>Book <strong>{{ expressPkg.name }}</strong> ({{ expressPkg.price | naira }}) or <strong>{{ luxuryPkg.name }}</strong> ({{ luxuryPkg.price | naira }}) and receive one <strong>{{ registry.promo.short }}</strong> at no extra cost. Your package price and everything else in it stay the same.</p>
+      <ul class="rw-ticks rw-ticks-light">
+        <li>One free 16 &times; 20-inch picture frame per eligible booking</li>
+        <li>Available on Registry Express and Registry Luxury only</li>
+        <li>A limited-time promotional bonus, not a permanent package inclusion. It may end without notice, so confirm it when you book.</li>
+      </ul>
+      <div class="rw-promo-actions">
+        <a href="{{ ("Hello DPlanner Weddings. I’d like to book " + expressPkg.name + " (" + (expressPkg.price | naira) + ") with the free 16 × 20-inch frame promo bonus for my registry wedding on [date] at [registry].") | wa }}" class="btn rw-btn-gold" target="_blank" rel="noopener noreferrer" data-source-page="registry_frame_promo"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Book {{ expressPkg.name }} + free frame</a>
+        <a href="{{ ("Hello DPlanner Weddings. I’d like to book " + luxuryPkg.name + " (" + (luxuryPkg.price | naira) + ") with the free 16 × 20-inch frame promo bonus for my registry wedding on [date] at [registry].") | wa }}" class="btn rw-btn-ghost" target="_blank" rel="noopener noreferrer" data-source-page="registry_frame_promo"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Book {{ luxuryPkg.name }} + free frame</a>
+      </div>
+    </div>
+    {%- if registry.promo.images.length %}
+    <div class="rw-promo-media">
+      {%- for img in registry.promo.images %}
+      <figure class="{% if loop.first %}rw-promo-main{% else %}rw-promo-side{% endif %}">
+        <img src="{{ img.src }}" alt="{{ img.alt }}" width="{{ img.width }}" height="{{ img.height }}" loading="lazy" decoding="async">
+        <figcaption>{{ img.caption }}</figcaption>
+      </figure>
+      {%- endfor %}
+      <p class="rw-promo-note">Real frame samples from DPlanner Photography.</p>
+    </div>
+    {%- elif registry.preview %}
+    <div class="rw-promo-media"><p class="rw-draft">Preview only: frame sample photos go here once supplied.</p></div>
+    {%- endif %}
+  </div>
+</section>
+{%- endif %}
 
 <section class="rw-section rw-alt" aria-labelledby="rw-coverage-heading">
   <div class="container rw-two">
@@ -89,8 +158,8 @@ pageFaqs:
         <li>The ceremony and the signing, wherever your registry allows photos</li>
         <li>Your first portraits as a married couple</li>
         <li>Group photos with family, witnesses and friends</li>
-        <li>Edited high-resolution photos delivered online (Google Drive)</li>
-        <li>Optional add-on: a studio portrait session at our Yemetu studio</li>
+        <li>40 to 120 edited pictures, depending on your package</li>
+        <li>Digital delivery within 72 hours (Registry Luxury: within 5 days)</li>
       </ul>
     </div>
     <div>
@@ -177,7 +246,7 @@ pageFaqs:
       <p>Tell us your wedding date, registry and preferred package. The form opens WhatsApp with your details filled in, ready to send.</p>
       <a href="{{ registryWa | wa }}" class="btn rw-btn-wa" target="_blank" rel="noopener noreferrer" data-source-page="registry_enquire"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Or chat on WhatsApp now</a>
     </div>
-    <form class="rw-form" id="registry-form" novalidate data-wa="{{ site.whatsapp }}">
+    <form class="rw-form" id="registry-form" novalidate data-wa="{{ site.whatsapp }}"{% if registry.promo.active %} data-promo{% endif %}>
       <label for="rw-name">Your first name</label>
       <input id="rw-name" name="name" type="text" autocomplete="given-name" required aria-describedby="rw-name-error">
       <p class="rw-error" id="rw-name-error" hidden>Please add your first name.</p>
@@ -195,7 +264,7 @@ pageFaqs:
 
       <label for="rw-package">Preferred package</label>
       <select id="rw-package" name="package">
-        {%- for pkg in registry.packages %}<option value="{{ pkg.name }}"{% if pkg.featured %} selected{% endif %}>{{ pkg.name }} ({{ pkg.price | naira }})</option>{% endfor %}
+        {%- for pkg in registry.packages %}<option value="{{ pkg.name }}"{% if pkg.featured %} selected{% endif %}>{{ pkg.name }} ({{ pkg.price | naira }}){% if registry.promo.active and pkg.promoFrame %} + free frame{% endif %}</option>{% endfor %}
         <option value="Not sure yet">Not sure yet</option>
       </select>
 

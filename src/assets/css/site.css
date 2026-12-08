@@ -2743,6 +2743,9 @@ section[id] { scroll-margin-top: 90px; }
 .rw-btn-dark { background: #111; color: #fff; border-color: #111; }
 .rw-btn-dark:hover, .rw-btn-dark:focus-visible { background: #2a2a2a; color: #fff; }
 .rw-btn-ghost { background: transparent; color: #F2DE9C; border-color: rgba(242, 222, 156, 0.6); }
+.rw-home-promo { margin-top: 10px; }
+.rw-home-promo a { display: inline-flex; gap: 7px; align-items: center; padding: 6px 12px; border-radius: 999px; background: linear-gradient(135deg, #F2DE9C, #C5A059); color: #111; font-size: 0.74rem; font-weight: 800; letter-spacing: 0.06em; text-decoration: none; }
+.rw-home-promo span { color: #e9e2d4; font-size: 0.9rem; }
 .rw-btn-ghost:hover, .rw-btn-ghost:focus-visible { background: rgba(242, 222, 156, 0.1); color: #fff; }
 
 .rw-home-band { background: #0d0d0e; color: #e9e6df; padding: 34px 0; border-top: 3px solid #C5A059; border-bottom: 1px solid #2a2a2a; }

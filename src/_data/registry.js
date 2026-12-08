@@ -3,15 +3,14 @@
 // Prices: approved by the owner on 8 Dec 2026 (starting price ₦50,000 and the
 // four package prices below).
 //
-// Package inclusions and delivery times are DRAFTS until the owner confirms them.
-// While inclusionsConfirmed is false, the live build shows each package's name and
-// price only ("Message us for what's included"). To review the drafts locally:
-//   SHOW_DRAFTS=1 npx @11ty/eleventy --serve
+// Package inclusions and delivery times: confirmed by the owner on 8 Dec 2026.
+// (If they are ever set back to unconfirmed, the live build shows name and price only;
+// SHOW_DRAFTS=1 previews drafts locally.)
 //
 // Photos and testimonials: only authentic DPlanner registry work and genuine client
 // words, with the couple's permission. Sections stay hidden while the lists are empty.
 const preview = process.env.SHOW_DRAFTS === "1";
-const inclusionsConfirmed = false;
+const inclusionsConfirmed = true;
 
 module.exports = {
   startingPrice: 50000,
@@ -27,53 +26,102 @@ module.exports = {
       slug: "registry-essential",
       name: "Registry Essential",
       price: 50000,
-      tagline: "The signing and your first portraits as a married couple.",
+      duration: "90 minutes",
+      edited: 40,
+      tagline: "Your ceremony and your first portraits as a married couple.",
       features: [
-        "Registry ceremony coverage, including the signing where photos are allowed",
-        "Couple and family portraits at the registry",
-        "Edited high-resolution photos",
-        "Digital delivery (Google Drive)"
+        "90 minutes of coverage",
+        "40 edited pictures",
+        "Ceremony coverage",
+        "Couple and family portraits"
       ],
-      delivery: "Edited photos within 7 days"
+      delivery: "Digital delivery within 72 hours"
     },
     {
       slug: "registry-express",
       name: "Registry Express",
       price: 65000,
+      duration: "2 hours",
+      edited: 60,
       featured: true,
       badge: "Featured package",
-      tagline: "Everything in Essential, with your photos back fast.",
+      promoFrame: true,
+      tagline: "More pictures, every usable shot, and 10 favourites within 24 hours.",
       features: [
-        "Everything in Registry Essential",
-        "Sneak-peek photos on the wedding day",
-        "Priority editing"
+        "2 hours of coverage",
+        "60 edited pictures",
+        "All usable JPEG pictures",
+        "Ceremony and certificate signing coverage",
+        "Couple and family portraits",
+        "10 priority pictures within 24 hours"
       ],
-      delivery: "Full gallery within 72 hours"
+      delivery: "Complete delivery within 72 hours"
     },
     {
       slug: "registry-classic",
       name: "Registry Classic",
       price: 80000,
-      tagline: "More time for portraits after the ceremony.",
+      duration: "3 hours",
+      edited: 80,
+      tagline: "More time, with outdoor couple portraits after the ceremony.",
       features: [
-        "Everything in Registry Express",
-        "Extended couple portrait session after the ceremony",
-        "Portraits at an outdoor location in Ibadan"
+        "3 hours of coverage",
+        "80 edited pictures",
+        "All usable JPEG pictures",
+        "Ceremony coverage",
+        "Outdoor couple portraits"
       ],
-      delivery: "Full gallery within 72 hours"
+      delivery: "Delivery within 72 hours"
     },
     {
       slug: "registry-luxury",
       name: "Registry Luxury",
       price: 120000,
-      tagline: "Your registry day, fully told in photos and film.",
+      duration: "4 hours",
+      edited: 120,
+      promoFrame: true,
+      tagline: "Your registry day in pictures and a cinematic highlight video.",
       features: [
-        "Everything in Registry Classic",
-        "Getting-ready photos before the ceremony",
-        "Short highlight video of the day"
+        "4 hours of coverage",
+        "120 edited pictures",
+        "All usable JPEG pictures",
+        "One-minute cinematic highlight video",
+        "Private online gallery"
       ],
-      delivery: "Photos within 72 hours, video within 7 days"
+      delivery: "Complete delivery within 5 days"
     }
+  ],
+
+  // Limited-time promotional bonus (owner-approved 8 Dec 2026). Not a permanent
+  // package inclusion and has no end date: set active to false to end it.
+  // images: owner-supplied photos of real frame samples only (wedding sample first).
+  promo: {
+    active: true,
+    label: "PROMO BONUS: FREE 16 × 20-INCH FRAME",
+    short: "FREE 16 × 20-inch picture frame",
+    headline: "Your Wedding Memories, Beautifully Framed — At No Extra Cost.",
+    images: [
+      {
+        src: "/assets/images/registry/free-frame-sample-white-wedding.webp",
+        width: 720, height: 902,
+        alt: "A real DPlanner 16 × 20-inch frame sample: a bride and groom's white-wedding portrait printed and framed",
+        caption: "Wedding frame sample"
+      },
+      {
+        src: "/assets/images/registry/free-frame-sample-traditional-wedding.webp",
+        width: 736, height: 978,
+        alt: "A real DPlanner frame sample on an easel: a couple's traditional-wedding portrait with a white-wedding inset",
+        caption: "Traditional wedding frame sample"
+      }
+    ]
+  },
+
+  // Optional extras. Only the studio session has a published price; the rest are quoted.
+  extras: [
+    { name: "Studio session at our Yemetu studio", price: "₦20,000", link: "/studio-prices/" },
+    { name: "Extra coverage time", price: "Quoted on WhatsApp" },
+    { name: "Additional edited pictures", price: "Quoted on WhatsApp" },
+    { name: "Printed photos or a photo album", price: "Quoted on WhatsApp" }
   ],
 
   // Ibadan's 11 local government areas. Each has its own marriage registry rules.
