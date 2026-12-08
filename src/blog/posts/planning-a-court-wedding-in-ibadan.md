@@ -24,7 +24,7 @@ Confirm your appointment with the registry you intend to use. Ask what documents
 
 ## Ask about photos before the day
 
-Ask whether you can bring a photographer and whether photos are allowed during the signing, only after the ceremony, or outside. Share the answer with your photographer. If the ceremony runs late, ask one person to update the photographer and gather your family for pictures.
+At Ibadan North Marriage Registry, couples can bring their own photographer. Tell us your date and ceremony time so we can plan your coverage. At any other registry, ask whether you can bring a photographer. Wherever you marry, ask whether photos are allowed during the signing, only after the ceremony, or outside, and share the answer with your photographer. If the ceremony runs late, ask one person to update the photographer and gather your family for pictures.
 
 ## Make a short photo list
 
