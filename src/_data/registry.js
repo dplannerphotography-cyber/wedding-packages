@@ -94,7 +94,8 @@ module.exports = {
 
   // Limited-time promotional bonus (owner-approved 8 Dec 2026). Not a permanent
   // package inclusion and has no end date: set active to false to end it.
-  // images: owner-supplied photos of real frame samples only (wedding sample first).
+  // images: owner-supplied photos of real WEDDING frame samples only, and only where
+  // the owner has confirmed the client's permission for public use.
   promo: {
     active: true,
     label: "PROMO BONUS: FREE 16 × 20-INCH FRAME",
@@ -106,12 +107,6 @@ module.exports = {
         width: 720, height: 902,
         alt: "A real DPlanner 16 × 20-inch frame sample: a bride and groom's white-wedding portrait printed and framed",
         caption: "Wedding frame sample"
-      },
-      {
-        src: "/assets/images/registry/free-frame-sample-traditional-wedding.webp",
-        width: 736, height: 978,
-        alt: "A real DPlanner frame sample on an easel: a couple's traditional-wedding portrait with a white-wedding inset",
-        caption: "Traditional wedding frame sample"
       }
     ]
   },

@@ -133,14 +133,14 @@ pageFaqs:
       </div>
     </div>
     {%- if registry.promo.images.length %}
-    <div class="rw-promo-media">
+    <div class="rw-promo-media{% if registry.promo.images.length == 1 %} rw-promo-media--single{% endif %}">
       {%- for img in registry.promo.images %}
       <figure class="{% if loop.first %}rw-promo-main{% else %}rw-promo-side{% endif %}">
         <img src="{{ img.src }}" alt="{{ img.alt }}" width="{{ img.width }}" height="{{ img.height }}" loading="lazy" decoding="async">
         <figcaption>{{ img.caption }}</figcaption>
       </figure>
       {%- endfor %}
-      <p class="rw-promo-note">Real frame samples from DPlanner Photography.</p>
+      <p class="rw-promo-note">Real frame {{ "sample" if registry.promo.images.length == 1 else "samples" }} from DPlanner Photography.</p>
     </div>
     {%- elif registry.preview %}
     <div class="rw-promo-media"><p class="rw-draft">Preview only: frame sample photos go here once supplied.</p></div>
