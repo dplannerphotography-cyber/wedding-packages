@@ -64,6 +64,14 @@ legacyHashRedirect: true
         <span class="service-price post-promo">{{ site.promo.endedMessage }}</span>
         <span class="service-link">See wedding packages &rarr;</span>
       </a>
+      <a class="service-card" href="/registry-weddings/">
+        <h3>Registry Weddings</h3>
+        <p>Short coverage for court and registry weddings in Ibadan: the signing where photos are allowed, couple and family portraits, digital delivery.</p>
+        {%- if registry.showPrice %}
+        <span class="service-price">From {{ registry.startingPrice | naira }}{% if registry.isProposal %} <span class="proposal-flag">Proposed</span>{% endif %}</span>
+        {%- endif %}
+        <span class="service-link">See registry coverage &rarr;</span>
+      </a>
       <a class="service-card" href="/studio-prices/">
         <h3>Studio &amp; Portraits</h3>
         <p>Creative studio portraits (24h delivery), complete studio sessions at our Yemetu studio, and outdoor night shoots from 7:00 PM (48h delivery).</p>
@@ -95,6 +103,13 @@ legacyHashRedirect: true
         <h3>Wedding Photography &amp; Film in Ibadan</h3>
         <p>Comprehensive photo and cinematic film packages for traditional Yoruba engagements and white weddings across Ibadan and Lagos<span class="promo-only"> from ₦180,000</span>.</p>
         <span class="guide-read-more">View Wedding Packages <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
+      </a>
+
+      <a href="/blog/planning-a-court-wedding-in-ibadan/" class="guide-card">
+        <span class="guide-badge">REGISTRY WEDDINGS</span>
+        <h3>Planning a Court Wedding in Ibadan</h3>
+        <p>What to confirm with the registry, what to ask your photographer, and how to plan portraits around a short civil ceremony.</p>
+        <span class="guide-read-more">Read Court-Wedding Checklist <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
       </a>
 
       <a href="/blog/how-much-does-wedding-photography-cost-in-ibadan-2026/" class="guide-card">

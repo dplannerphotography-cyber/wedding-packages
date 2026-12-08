@@ -19,10 +19,33 @@ permalink: /registry-weddings/
       <h1 class="post-title">Registry Wedding Photography in Ibadan</h1>
       <p class="post-lead">Short photography coverage for your civil wedding, from the signing where photos are allowed to portraits with the people who came to celebrate with you.</p>
       <a href="{{ registryWa | wa }}" class="btn btn-hero-book btn-lg" target="_blank" rel="noopener noreferrer" data-source-page="registry_landing"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Check my wedding date</a>
+      {%- if registry.showPrice %}
+      <p class="registry-price">Registry coverage from <strong>{{ registry.startingPrice | naira }}</strong>{% if registry.isProposal %} <span class="proposal-flag">Proposed price &middot; awaiting approval</span>{% endif %}</p>
+      {%- endif %}
     </header>
     <div class="post-content">
       <h2>What you can book</h2>
       <p>We’re based in Yemetu, Ibadan. Ask about registry ceremony photography, couple and family portraits, and digital delivery. Tell us when and where you’re getting married, and we’ll help plan the photos around your ceremony.</p>
+      {%- if registryPortfolio.length or registry.preview %}
+      <section class="registry-portfolio" aria-labelledby="registry-portfolio-heading">
+        <h2 id="registry-portfolio-heading">Registry weddings we&rsquo;ve photographed</h2>
+        {%- if registryPortfolio.length %}
+        <div class="registry-gallery">
+          {%- for photo in registryPortfolio %}
+          <figure>
+            <img src="{{ photo.image }}" alt="{{ photo.alt }}" width="{{ photo.width }}" height="{{ photo.height }}" loading="lazy" decoding="async">
+            {%- if photo.caption %}<figcaption>{{ photo.caption }}</figcaption>{% endif %}
+          </figure>
+          {%- endfor %}
+        </div>
+        {%- else %}
+        <div class="registry-gallery is-placeholder" aria-hidden="true">
+          <figure></figure><figure></figure><figure></figure><figure></figure><figure></figure><figure></figure>
+        </div>
+        <p class="proposal-flag">Preview only: this section stays hidden until authentic DPlanner registry photos are added.</p>
+        {%- endif %}
+      </section>
+      {%- endif %}
       <h2>Questions couples ask</h2>
       <h3>Can I bring my own photographer?</h3>
       <p>At Ibadan North Marriage Registry, couples can bring their own photographer. Tell us your date and ceremony time so we can plan your coverage. If you’re marrying at another registry, ask what it allows on your date, and we’ll plan around its rules.</p>

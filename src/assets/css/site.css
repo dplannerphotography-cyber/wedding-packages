@@ -1617,7 +1617,7 @@ section[id] { scroll-margin-top: 90px; }
 
 .service-grid {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
+  grid-template-columns: repeat(4, 1fr);
   gap: 22px;
 }
 
@@ -2695,3 +2695,49 @@ section[id] { scroll-margin-top: 90px; }
 
 /* Footer social icons: 44px tap targets */
 .footer-social-strip a { width: 44px; height: 44px; }
+
+/* Home services: four cards need two columns on mid-size screens */
+@media (max-width: 1200px) and (min-width: 993px) {
+  .service-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Registry weddings: price line, proposal flag and photo grid */
+.registry-price { margin-top: 14px; font-size: 1rem; color: var(--text-body); }
+.registry-price strong { color: var(--wine-primary); font-size: 1.15rem; }
+.proposal-flag {
+  display: inline-block;
+  padding: 2px 8px;
+  border: 1px dashed var(--gold-warm);
+  border-radius: 999px;
+  background: #fff8e6;
+  color: #7a5a12;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  vertical-align: middle;
+}
+.registry-portfolio { margin: 8px 0 28px; }
+.registry-gallery {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin: 14px 0 10px;
+}
+.registry-gallery figure { margin: 0; }
+.registry-gallery img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 4 / 5;
+  object-fit: cover;
+  border-radius: var(--radius-sm);
+}
+.registry-gallery figcaption { font-size: 0.8rem; color: var(--text-muted); margin-top: 4px; }
+.registry-gallery.is-placeholder figure {
+  aspect-ratio: 4 / 5;
+  border-radius: var(--radius-sm);
+  background: repeating-linear-gradient(135deg, #f4ede4 0 12px, #efe5d9 12px 24px);
+}
+@media (max-width: 576px) {
+  .registry-gallery { grid-template-columns: repeat(2, 1fr); }
+}
