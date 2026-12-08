@@ -2701,22 +2701,7 @@ section[id] { scroll-margin-top: 90px; }
   .service-grid { grid-template-columns: repeat(2, 1fr); }
 }
 
-/* Registry weddings: price line, proposal flag and photo grid */
-.registry-price { margin-top: 14px; font-size: 1rem; color: var(--text-body); }
-.registry-price strong { color: var(--wine-primary); font-size: 1.15rem; }
-.proposal-flag {
-  display: inline-block;
-  padding: 2px 8px;
-  border: 1px dashed var(--gold-warm);
-  border-radius: 999px;
-  background: #fff8e6;
-  color: #7a5a12;
-  font-size: 0.75rem;
-  font-weight: 700;
-  letter-spacing: 0.02em;
-  vertical-align: middle;
-}
-.registry-portfolio { margin: 8px 0 28px; }
+/* Registry weddings: photo grid (shared) */
 .registry-gallery {
   display: grid;
   grid-template-columns: repeat(3, 1fr);
@@ -2740,4 +2725,54 @@ section[id] { scroll-margin-top: 90px; }
 }
 @media (max-width: 576px) {
   .registry-gallery { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* Court & registry weddings: black, white and gold accents (home band + page buttons) */
+.rw-btn-gold {
+  background: linear-gradient(135deg, #F2DE9C 0%, #D4AF37 55%, #C5A059 100%);
+  color: #111;
+  border-color: #C5A059;
+}
+.rw-btn-gold:hover, .rw-btn-gold:focus-visible { filter: brightness(1.05); transform: translateY(-2px); color: #111; }
+.rw-btn-wa {
+  background: linear-gradient(135deg, #1faa54 0%, #15803d 100%);
+  color: #fff;
+  box-shadow: 0 6px 20px rgba(31, 170, 84, 0.32);
+}
+.rw-btn-wa:hover, .rw-btn-wa:focus-visible { background: linear-gradient(135deg, #25d366 0%, #1faa54 100%); color: #fff; transform: translateY(-2px); }
+.rw-btn-dark { background: #111; color: #fff; border-color: #111; }
+.rw-btn-dark:hover, .rw-btn-dark:focus-visible { background: #2a2a2a; color: #fff; }
+.rw-btn-ghost { background: transparent; color: #F2DE9C; border-color: rgba(242, 222, 156, 0.6); }
+.rw-btn-ghost:hover, .rw-btn-ghost:focus-visible { background: rgba(242, 222, 156, 0.1); color: #fff; }
+
+.rw-home-band { background: #0d0d0e; color: #e9e6df; padding: 34px 0; border-top: 3px solid #C5A059; border-bottom: 1px solid #2a2a2a; }
+.rw-home-inner { display: flex; align-items: center; justify-content: space-between; gap: 28px; }
+.rw-home-band h2 { color: #fff; font-size: clamp(1.4rem, 2.6vw, 1.9rem); margin: 6px 0 8px; }
+.rw-home-band p { margin: 0; color: #d8d3c8; }
+.rw-home-band strong { color: #F2DE9C; }
+.rw-home-kicker { color: #D4AF37; font-size: 0.78rem; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; }
+.rw-home-actions { display: flex; gap: 12px; flex-wrap: wrap; flex-shrink: 0; }
+@media (max-width: 768px) {
+  .rw-home-inner { flex-direction: column; align-items: stretch; }
+  .rw-home-actions .btn { flex: 1 1 100%; white-space: normal; }
+}
+
+/* The nav labels need about 1240px on one line: below that, use the menu button */
+.nav-links a { white-space: nowrap; }
+@media (min-width: 1241px) { .nav-links { gap: 18px; } }
+@media (max-width: 1240px) {
+  .nav-toggle { display: inline-flex; align-items: center; justify-content: center; order: 0; }
+  .nav-container { flex-wrap: wrap; row-gap: 0; }
+  .nav-links {
+    display: none;
+    order: 5;
+    flex-basis: 100%;
+    flex-direction: column;
+    gap: 4px;
+    padding-top: 8px;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a { padding: 10px 4px; border-bottom: 1px solid var(--border-subtle); }
+  .nav-links a:last-child { border-bottom: none; }
 }

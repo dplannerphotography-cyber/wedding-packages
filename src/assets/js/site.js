@@ -117,6 +117,8 @@
     if (/studio session/i.test(t)) return "Studio Session";
     if (/night shoot/i.test(t)) return "Night Shoot";
     if (/birthday/i.test(t)) return "Birthday";
+    var reg = t.match(/registry (essential|express|classic|luxury)/i);
+    if (reg) return "Registry " + reg[1].charAt(0).toUpperCase() + reg[1].slice(1).toLowerCase();
     if (/registry|court[- ]wedding|civil wedding/i.test(t)) return "Registry Wedding";
     if (/wedding|essential|classic|signature|album/i.test(t)) return "Wedding";
     return "General";

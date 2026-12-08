@@ -1,60 +1,264 @@
 ---
 layout: layouts/base.njk
-title: "Registry Wedding Photographer in Ibadan | DPlanner Weddings"
-description: "Planning a court or registry wedding in Ibadan? Ask DPlanner Weddings about ceremony photography, couple portraits and digital delivery."
+title: "Court & Registry Wedding Photography in Ibadan | DPlanner Weddings"
+description: "Court and registry wedding photographer in Ibadan. Four packages from ₦50,000, Ibadan North and registries across Ibadan, WhatsApp booking. DPlanner Weddings, Yemetu."
+ogTitle: "Court & Registry Wedding Photography in Ibadan, from ₦50,000"
 ogImage: /assets/og/weddings-standard.png
-extraCss: /assets/css/blog.css
+extraCss: /assets/css/registry.css
+extraJs: /assets/js/registry.js
 permalink: /registry-weddings/
+breadcrumbs:
+  - { name: "Home", url: "/" }
+  - { name: "Weddings", url: "/weddings/" }
+  - { name: "Court & Registry Weddings", url: "/registry-weddings/" }
+pageFaqs:
+  - q: "How much does court wedding photography cost in Ibadan?"
+    a: "Our court and registry wedding packages start at ₦50,000 (Registry Essential). Registry Express is ₦65,000, Registry Classic ₦80,000 and Registry Luxury ₦120,000. Message us your date and registry to confirm availability."
+  - q: "Can I bring my own photographer to Ibadan North Marriage Registry?"
+    a: "Yes. At Ibadan North Marriage Registry, couples can bring their own photographer. Tell us your date and ceremony time so we can plan your coverage."
+  - q: "What if my registry doesn't allow photos inside?"
+    a: "Rules differ between registries and can change. Ask your registry what it allows on your date. If photos aren't allowed inside, we photograph you outside the registry or at an outdoor location, or you can book a studio session in Yemetu."
+  - q: "How do I book?"
+    a: "Message us on WhatsApp with your wedding date, registry and preferred package. We confirm availability and what's included. A 50% non-refundable deposit secures your date, and the balance is due before final delivery."
+  - q: "Do you cover registries outside Ibadan North?"
+    a: "Yes. We're based in Yemetu and cover registry weddings across Ibadan. Tell us your registry when you enquire."
+  - q: "Do you also photograph full weddings?"
+    a: "Yes. For traditional and white weddings, see our full wedding packages."
 ---
+{%- set waBase = "Hello DPlanner Weddings. I’m planning a court/registry wedding on [date] at [registry]." %}
 {%- set registryWa = "Hello DPlanner Weddings. I’m planning a registry wedding on [date] at [registry or venue]. Are you available for photography?" %}
-<article class="post-article">
-  <div class="container">
-    <nav class="breadcrumb" aria-label="Breadcrumb">
+{%- set featured = registry.packages | selectattr("featured") | first %}
+
+<section class="rw-hero" aria-labelledby="rw-title">
+  <div class="container rw-hero-inner">
+    <nav class="breadcrumb rw-breadcrumb" aria-label="Breadcrumb">
       <a href="/">Home</a> <span aria-hidden="true">/</span>
       <a href="/weddings/">Weddings</a> <span aria-hidden="true">/</span>
-      <span aria-current="page">Registry wedding photography</span>
+      <span aria-current="page">Court &amp; Registry Weddings</span>
     </nav>
-    <header class="post-header">
-      <span class="post-kicker">DPlanner Weddings · Ibadan</span>
-      <h1 class="post-title">Registry Wedding Photography in Ibadan</h1>
-      <p class="post-lead">Short photography coverage for your civil wedding, from the signing where photos are allowed to portraits with the people who came to celebrate with you.</p>
-      <a href="{{ registryWa | wa }}" class="btn btn-hero-book btn-lg" target="_blank" rel="noopener noreferrer" data-source-page="registry_landing"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Check my wedding date</a>
-      {%- if registry.showPrice %}
-      <p class="registry-price">Registry coverage from <strong>{{ registry.startingPrice | naira }}</strong>{% if registry.isProposal %} <span class="proposal-flag">Proposed price &middot; awaiting approval</span>{% endif %}</p>
-      {%- endif %}
-    </header>
-    <div class="post-content">
-      <h2>What you can book</h2>
-      <p>We’re based in Yemetu, Ibadan. Ask about registry ceremony photography, couple and family portraits, and digital delivery. Tell us when and where you’re getting married, and we’ll help plan the photos around your ceremony.</p>
-      {%- if registryPortfolio.length or registry.preview %}
-      <section class="registry-portfolio" aria-labelledby="registry-portfolio-heading">
-        <h2 id="registry-portfolio-heading">Registry weddings we&rsquo;ve photographed</h2>
-        {%- if registryPortfolio.length %}
-        <div class="registry-gallery">
-          {%- for photo in registryPortfolio %}
-          <figure>
-            <img src="{{ photo.image }}" alt="{{ photo.alt }}" width="{{ photo.width }}" height="{{ photo.height }}" loading="lazy" decoding="async">
-            {%- if photo.caption %}<figcaption>{{ photo.caption }}</figcaption>{% endif %}
-          </figure>
-          {%- endfor %}
-        </div>
+    <span class="rw-kicker">DPlanner Weddings &middot; Ibadan</span>
+    <h1 id="rw-title" class="rw-title">Court &amp; Registry Wedding Photography in Ibadan</h1>
+    <p class="rw-lead">Beautiful photos of a short ceremony: the signing where photos are allowed, your first portraits as a married couple, and pictures with the family and friends who came to celebrate with you.</p>
+    <p class="rw-price">Packages from <strong>{{ registry.startingPrice | naira }}</strong><span class="rw-dot" aria-hidden="true">&middot;</span><span>{{ featured.name }} {{ featured.price | naira }}</span></p>
+    <div class="rw-actions">
+      <a href="{{ registryWa | wa }}" class="btn rw-btn-wa btn-lg" target="_blank" rel="noopener noreferrer" data-source-page="registry_landing"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Check my wedding date</a>
+      <a href="#packages" class="btn rw-btn-ghost btn-lg">Compare packages</a>
+    </div>
+    <p class="rw-trust"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> Rated {{ site.rating.value }} from {{ site.rating.count }} Google reviews &middot; Studio in Yemetu, Ibadan</p>
+  </div>
+</section>
+
+<section class="rw-section" id="packages" aria-labelledby="rw-packages-heading">
+  <div class="container">
+    <div class="rw-head">
+      <span class="rw-eyebrow">Packages &amp; prices</span>
+      <h2 id="rw-packages-heading">Court wedding photography prices in Ibadan</h2>
+      <p>Four registry packages, all with edited high-resolution photos delivered online. Pick one now or ask us which suits your ceremony.</p>
+    </div>
+    <div class="rw-packages">
+      {%- for pkg in registry.packages %}
+      {%- set bookMsg = "Hello DPlanner Weddings. I’d like to book " + pkg.name + " (" + (pkg.price | naira) + ") for my registry wedding on [date] at [registry]." %}
+      <article class="rw-card{% if pkg.featured %} is-featured{% endif %}" id="{{ pkg.slug }}">
+        {%- if pkg.badge %}<span class="rw-badge">{{ pkg.badge }}</span>{% endif %}
+        <h3>{{ pkg.name }}</h3>
+        <p class="rw-card-price">{{ pkg.price | naira }}</p>
+        <p class="rw-card-tag">{{ pkg.tagline }}</p>
+        {%- if registry.showInclusions %}
+        {%- if not registry.inclusionsConfirmed %}<span class="rw-draft">Draft inclusions: owner to confirm</span>{% endif %}
+        <ul class="rw-list">
+          {%- for f in pkg.features %}<li>{{ f }}</li>{% endfor %}
+          <li><strong>{{ pkg.delivery }}</strong></li>
+        </ul>
         {%- else %}
-        <div class="registry-gallery is-placeholder" aria-hidden="true">
-          <figure></figure><figure></figure><figure></figure><figure></figure><figure></figure><figure></figure>
-        </div>
-        <p class="proposal-flag">Preview only: this section stays hidden until authentic DPlanner registry photos are added.</p>
+        <p class="rw-card-ask">Message us on WhatsApp for what&rsquo;s included and delivery times.</p>
         {%- endif %}
-      </section>
-      {%- endif %}
-      <h2>Questions couples ask</h2>
-      <h3>Can I bring my own photographer?</h3>
-      <p>At Ibadan North Marriage Registry, couples can bring their own photographer. Tell us your date and ceremony time so we can plan your coverage. If you’re marrying at another registry, ask what it allows on your date, and we’ll plan around its rules.</p>
-      <h3>Can we take portraits if photography isn’t allowed inside?</h3>
-      <p>Yes. Ask us about an allowed outdoor location or a separate studio session in Yemetu.</p>
-      <h3>How much will it cost and when will I get my photos?</h3>
-      <p>Send your date, venue and the coverage you want. We’ll confirm your quote, what it includes and the delivery date before you pay a deposit.</p>
-      <p><a href="/blog/planning-a-court-wedding-in-ibadan/">Read our court-wedding planning checklist</a> or <a href="/weddings/">explore full wedding photography and film</a>.</p>
-      <p><small>DPlanner Weddings is an independent photography business. The relevant authority handles marriage registration, official fees and ceremony rules.</small></p>
+        <a href="{{ bookMsg | wa }}" class="btn {% if pkg.featured %}rw-btn-gold{% else %}rw-btn-dark{% endif %} btn-block" target="_blank" rel="noopener noreferrer" data-source-page="registry_packages"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Book {{ pkg.name }}</a>
+      </article>
+      {%- endfor %}
+    </div>
+    <p class="rw-note"><i class="fa-solid fa-lock" aria-hidden="true"></i> {{ site.depositLong }}</p>
+  </div>
+</section>
+
+<section class="rw-section rw-alt" aria-labelledby="rw-coverage-heading">
+  <div class="container rw-two">
+    <div>
+      <span class="rw-eyebrow">What we cover</span>
+      <h2 id="rw-coverage-heading">Your registry wedding, photographed properly</h2>
+      <ul class="rw-ticks">
+        <li>The ceremony and the signing, wherever your registry allows photos</li>
+        <li>Your first portraits as a married couple</li>
+        <li>Group photos with family, witnesses and friends</li>
+        <li>Edited high-resolution photos delivered online (Google Drive)</li>
+        <li>Optional add-on: a studio portrait session at our Yemetu studio</li>
+      </ul>
+    </div>
+    <div>
+      <span class="rw-eyebrow">How booking works</span>
+      <h2>Four simple steps</h2>
+      <ol class="rw-steps">
+        <li><strong>Send your date and registry</strong> on WhatsApp or with the form below.</li>
+        <li><strong>We confirm availability</strong>, your package and what it includes.</li>
+        <li><strong>Pay a 50% non-refundable deposit</strong> to secure your date.</li>
+        <li><strong>Pay the balance before final delivery</strong> and receive your photos.</li>
+      </ol>
     </div>
   </div>
-</article>
+</section>
+
+{%- if registryPortfolio.length or registry.preview %}
+<section class="rw-section" aria-labelledby="registry-portfolio-heading">
+  <div class="container">
+    <div class="rw-head">
+      <span class="rw-eyebrow">Portfolio</span>
+      <h2 id="registry-portfolio-heading">Registry weddings we&rsquo;ve photographed</h2>
+    </div>
+    {%- if registryPortfolio.length %}
+    <div class="registry-gallery">
+      {%- for photo in registryPortfolio %}
+      <figure>
+        <img src="{{ photo.image }}" alt="{{ photo.alt }}" width="{{ photo.width }}" height="{{ photo.height }}" loading="lazy" decoding="async">
+        {%- if photo.caption %}<figcaption>{{ photo.caption }}</figcaption>{% endif %}
+      </figure>
+      {%- endfor %}
+    </div>
+    {%- else %}
+    <div class="registry-gallery is-placeholder" aria-hidden="true">
+      <figure></figure><figure></figure><figure></figure><figure></figure><figure></figure><figure></figure>
+    </div>
+    <p class="rw-draft">Preview only: this section stays hidden until authentic DPlanner registry photos are added.</p>
+    {%- endif %}
+  </div>
+</section>
+{%- endif %}
+
+<section class="rw-section rw-alt" aria-labelledby="rw-reviews-heading">
+  <div class="container">
+    <div class="rw-head">
+      <span class="rw-eyebrow">Reviews</span>
+      <h2 id="rw-reviews-heading">What our clients say</h2>
+    </div>
+    {%- if registry.testimonials.length %}
+    <div class="rw-quotes">
+      {%- for t in registry.testimonials %}
+      <blockquote class="rw-quote"><p>&ldquo;{{ t.quote }}&rdquo;</p><footer>{{ t.name }}{% if t.month %}, {{ t.month }}{% endif %}</footer></blockquote>
+      {%- endfor %}
+    </div>
+    {%- endif %}
+    <div class="rw-rating">
+      <p class="rw-rating-score"><span class="stars" aria-hidden="true">&#9733;&#9733;&#9733;&#9733;&#9733;</span> {{ site.rating.value }}</p>
+      <p>Rated {{ site.rating.value }} out of 5 from {{ site.rating.count }} reviews on Google.</p>
+      <a href="{{ site.googleUrl }}" target="_blank" rel="noopener noreferrer" class="rw-link">Read our reviews on Google &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<section class="rw-section" aria-labelledby="rw-registries-heading">
+  <div class="container rw-narrow">
+    <span class="rw-eyebrow">Registries across Ibadan</span>
+    <h2 id="rw-registries-heading">Registry wedding photography across Ibadan</h2>
+    <p>We&rsquo;re based in Yemetu and photograph court and registry weddings across Ibadan&rsquo;s local government areas, including:</p>
+    <ul class="rw-areas">
+      {%- for area in registry.areas %}<li>{{ area }}</li>{% endfor %}
+    </ul>
+    <h3>Ibadan North Marriage Registry photography</h3>
+    <p>At Ibadan North Marriage Registry, couples can bring their own photographer. Tell us your date and ceremony time so we can plan your coverage.</p>
+    <h3>Marrying at another registry?</h3>
+    <p>Each registry sets its own rules about photos during the ceremony, and they can change. Ask your registry what it allows on your date and share the answer with us. We&rsquo;ll plan around it, with portraits outside or at a nearby location if needed.</p>
+    <p><small>DPlanner Weddings is an independent photography business and is not affiliated with any marriage registry. The relevant authority handles marriage registration, official fees and ceremony rules.</small></p>
+  </div>
+</section>
+
+<section class="rw-section rw-dark" id="enquire" aria-labelledby="rw-enquire-heading">
+  <div class="container rw-two rw-enquire">
+    <div>
+      <span class="rw-eyebrow">Enquire</span>
+      <h2 id="rw-enquire-heading">Check your date</h2>
+      <p>Tell us your wedding date, registry and preferred package. The form opens WhatsApp with your details filled in, ready to send.</p>
+      <a href="{{ registryWa | wa }}" class="btn rw-btn-wa" target="_blank" rel="noopener noreferrer" data-source-page="registry_enquire"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Or chat on WhatsApp now</a>
+    </div>
+    <form class="rw-form" id="registry-form" novalidate data-wa="{{ site.whatsapp }}">
+      <label for="rw-name">Your first name</label>
+      <input id="rw-name" name="name" type="text" autocomplete="given-name" required aria-describedby="rw-name-error">
+      <p class="rw-error" id="rw-name-error" hidden>Please add your first name.</p>
+
+      <label for="rw-date">Wedding date</label>
+      <input id="rw-date" name="date" type="date">
+
+      <label for="rw-registry">Registry location</label>
+      <select id="rw-registry" name="registry">
+        <option value="">Choose your registry</option>
+        {%- for area in registry.areas %}<option>{{ area }} registry</option>{% endfor %}
+        <option>Another registry</option>
+        <option>Not sure yet</option>
+      </select>
+
+      <label for="rw-package">Preferred package</label>
+      <select id="rw-package" name="package">
+        {%- for pkg in registry.packages %}<option value="{{ pkg.name }}"{% if pkg.featured %} selected{% endif %}>{{ pkg.name }} ({{ pkg.price | naira }})</option>{% endfor %}
+        <option value="Not sure yet">Not sure yet</option>
+      </select>
+
+      <label for="rw-notes">Anything else? (optional)</label>
+      <textarea id="rw-notes" name="notes" rows="3" placeholder="Ceremony time, number of guests, extra portraits..."></textarea>
+
+      <button type="submit" class="btn rw-btn-gold btn-block"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Send enquiry on WhatsApp</button>
+    </form>
+  </div>
+</section>
+
+<section class="rw-section" aria-labelledby="rw-faq-heading">
+  <div class="container rw-narrow">
+    <span class="rw-eyebrow">FAQs</span>
+    <h2 id="rw-faq-heading">Questions couples ask</h2>
+    <div class="rw-faqs">
+      {%- for f in pageFaqs %}
+      <details class="rw-faq">
+        <summary>{{ f.q }}</summary>
+        <p>{{ f.a }}{% if loop.last %} <a href="/weddings/">See full wedding packages</a>.{% endif %}</p>
+      </details>
+      {%- endfor %}
+    </div>
+    <div class="rw-related">
+      <a href="/blog/planning-a-court-wedding-in-ibadan/" class="rw-related-card">
+        <span class="rw-eyebrow">Planning guide</span>
+        <strong>Planning a court wedding in Ibadan</strong>
+        <span>What to confirm with the registry and what to ask your photographer &rarr;</span>
+      </a>
+      <a href="/weddings/" class="rw-related-card">
+        <span class="rw-eyebrow">Full weddings</span>
+        <strong>Traditional &amp; white wedding packages</strong>
+        <span>One-day photo and film coverage for bigger celebrations &rarr;</span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<section class="rw-cta" aria-label="Book your registry wedding photographer">
+  <div class="container rw-cta-inner">
+    <div>
+      <h2>Ready to book your registry wedding photographer?</h2>
+      <p>Packages from {{ registry.startingPrice | naira }}. {{ site.deposit }}.</p>
+    </div>
+    <a href="{{ registryWa | wa }}" class="btn rw-btn-gold btn-lg" target="_blank" rel="noopener noreferrer" data-source-page="registry_footer_cta"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Check my date on WhatsApp</a>
+  </div>
+</section>
+
+<script type="application/ld+json">
+{{ {
+  "@context": "https://schema.org",
+  "@type": "Service",
+  "name": "Court & Registry Wedding Photography in Ibadan",
+  "serviceType": "Registry wedding photography",
+  "provider": { "@type": "LocalBusiness", "name": site.name, "url": site.url },
+  "areaServed": { "@type": "City", "name": "Ibadan" },
+  "url": site.url + "/registry-weddings/",
+  "offers": {
+    "@type": "AggregateOffer",
+    "priceCurrency": "NGN",
+    "lowPrice": registry.startingPrice,
+    "highPrice": (registry.packages | last).price,
+    "offerCount": registry.packages.length
+  }
+} | jsonld | safe }}
+</script>

@@ -51,6 +51,21 @@ legacyHashRedirect: true
   </div>
 </header>
 
+{%- set rwFeatured = registry.packages | selectattr("featured") | first %}
+<section class="rw-home-band" aria-labelledby="rw-home-heading">
+  <div class="container rw-home-inner">
+    <div>
+      <span class="rw-home-kicker">DPlanner Weddings &middot; Court &amp; Registry</span>
+      <h2 id="rw-home-heading">Court &amp; registry wedding photography in Ibadan</h2>
+      <p>Four registry packages from <strong>{{ registry.startingPrice | naira }}</strong>. {{ rwFeatured.name }}, our featured package, is {{ rwFeatured.price | naira }}.</p>
+    </div>
+    <div class="rw-home-actions">
+      <a href="/registry-weddings/#packages" class="btn rw-btn-gold">See registry packages</a>
+      <a href="{{ "Hello DPlanner Weddings. I’m planning a registry wedding on [date] at [registry or venue]. Are you available for photography?" | wa }}" class="btn rw-btn-wa" target="_blank" rel="noopener noreferrer" data-source-page="home_registry_band"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Check my date</a>
+    </div>
+  </div>
+</section>
+
 <section class="home-services">
   <div class="container">
     <div class="section-header">
@@ -65,12 +80,10 @@ legacyHashRedirect: true
         <span class="service-link">See wedding packages &rarr;</span>
       </a>
       <a class="service-card" href="/registry-weddings/">
-        <h3>Registry Weddings</h3>
-        <p>Short coverage for court and registry weddings in Ibadan: the signing where photos are allowed, couple and family portraits, digital delivery.</p>
-        {%- if registry.showPrice %}
-        <span class="service-price">From {{ registry.startingPrice | naira }}{% if registry.isProposal %} <span class="proposal-flag">Proposed</span>{% endif %}</span>
-        {%- endif %}
-        <span class="service-link">See registry coverage &rarr;</span>
+        <h3>Court &amp; Registry Weddings</h3>
+        <p>Coverage for court and registry weddings in Ibadan: the signing where photos are allowed, couple and family portraits, digital delivery.</p>
+        <span class="service-price">From {{ registry.startingPrice | naira }}</span>
+        <span class="service-link">See registry packages &rarr;</span>
       </a>
       <a class="service-card" href="/studio-prices/">
         <h3>Studio &amp; Portraits</h3>
