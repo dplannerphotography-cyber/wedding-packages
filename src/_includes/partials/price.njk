@@ -1,17 +1,11 @@
-{# Price block for one package (expects `pkg`). Promo price until the promo ends, regular price after. #}
+{# Price block for one package (expects `pkg`). The price always shows; the usual price
+   and saving show only while the campaign settings allow them (docs/PROMOTIONS.md). #}
 <div class="pricing-block">
-  <div class="promo-only">
-    <div class="old-price">{{ pkg.was | naira }}</div>
-    <div class="new-price{% if pkg.popular and onCard %} gold-highlight{% endif %}">{{ pkg.price | naira }}</div>
-    <div class="savings-pill{% if pkg.popular %} highlight-pill{% endif %}"><i class="fa-solid fa-tag" aria-hidden="true"></i> SAVE {{ (pkg.was - pkg.price) | naira }}</div>
-  </div>
-  <div class="post-promo">
-    {% if pkg.price2027 %}
-    <div class="new-price{% if pkg.popular and onCard %} gold-highlight{% endif %}">{{ pkg.price2027 | naira }}</div>
-    <div class="savings-pill">2027 Official Rate</div>
-    {% else %}
-    <div class="new-price{% if pkg.popular and onCard %} gold-highlight{% endif %}" style="font-size: 1.35rem; line-height: 1.3;">2027 prices coming soon</div>
-    <div class="savings-pill"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Message us on WhatsApp for a quote</div>
-    {% endif %}
-  </div>
+  {%- if promo.showUsualPrice and pkg.was and pkg.was > pkg.price %}
+  <div class="old-price promo-only">{{ pkg.was | naira }}</div>
+  {%- endif %}
+  <div class="new-price{% if pkg.popular and onCard %} gold-highlight{% endif %}">{{ pkg.price | naira }}</div>
+  {%- if promo.showUsualPrice and pkg.was and pkg.was > pkg.price %}
+  <div class="savings-pill promo-only{% if pkg.popular %} highlight-pill{% endif %}"><i class="fa-solid fa-tag" aria-hidden="true"></i> SAVE {{ (pkg.was - pkg.price) | naira }}</div>
+  {%- endif %}
 </div>

@@ -12,7 +12,17 @@ const preview = process.env.SHOW_DRAFTS === "1";
 const rp = require("../_shared/prices.json").registry; // prices live in src/_shared/prices.json
 const inclusionsConfirmed = true;
 
-module.exports = {
+// Free 16 × 20 frame bonus: switched on/off, and limited to packages, in
+// src/_shared/promotions.json (divisions.registry.bonuses, id "frame-16x20").
+const promoState = require("./promo.js");
+const reg = promoState.divisions.registry;
+const frame = (reg.bonuses || []).find((b) => b.id === "frame-16x20");
+const frameOn = Boolean(
+  reg.showPromo && frame && frame.active &&
+  (!frame.onlyDuring || (promoState.campaign && frame.onlyDuring.includes(promoState.campaign.id)))
+);
+
+const data = {
   startingPrice: Math.min(rp.essential, rp.express, rp.classic, rp.luxury),
   priceApproved: true,
   showPrice: true,
@@ -45,7 +55,6 @@ module.exports = {
       edited: 60,
       featured: true,
       badge: "Featured package",
-      promoFrame: true,
       tagline: "More pictures, every usable shot, and 10 favourites within 24 hours.",
       features: [
         "2 hours of coverage",
@@ -79,7 +88,6 @@ module.exports = {
       price: rp.luxury,
       duration: "4 hours",
       edited: 120,
-      promoFrame: true,
       tagline: "Your registry day in pictures and a cinematic highlight video.",
       features: [
         "4 hours of coverage",
@@ -93,11 +101,11 @@ module.exports = {
   ],
 
   // Limited-time promotional bonus (owner-approved 8 Dec 2026). Not a permanent
-  // package inclusion and has no end date: set active to false to end it.
+  // package inclusion. On/off and which packages get it: src/_shared/promotions.json.
   // images: owner-supplied photos of real WEDDING frame samples only, and only where
   // the owner has confirmed the client's permission for public use.
   promo: {
-    active: true,
+    active: frameOn,
     label: "PROMO BONUS: FREE 16 × 20-INCH FRAME",
     short: "FREE 16 × 20-inch picture frame",
     headline: "Your Wedding Memories, Beautifully Framed — At No Extra Cost.",
@@ -128,3 +136,11 @@ module.exports = {
   // Genuine client words only: { quote, name, month, source }.
   testimonials: []
 };
+
+// Packages that get the frame bonus (from promotions.json appliesTo)
+for (const pkg of data.packages) pkg.promoFrame = Boolean(frame && frame.appliesTo.includes(pkg.slug));
+for (const slug of frame ? frame.appliesTo : []) {
+  if (!data.packages.some((p) => p.slug === slug)) throw new Error('promotions.json: frame bonus names unknown registry package "' + slug + '"');
+}
+
+module.exports = data;

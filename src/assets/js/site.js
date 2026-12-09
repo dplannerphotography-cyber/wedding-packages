@@ -2,33 +2,63 @@
 (function () {
   "use strict";
 
-  var promoEnd = new Date(window.DP_PROMO_END || "2026-12-31T23:59:59+01:00").getTime();
-  var promoRolling = window.DP_PROMO_ROLLING === true;
-
-  /* Rolling promo: the same four-month windows as src/_shared/promoWindow.js
-     (January–April, May–August, September–December, Lagos time). If the page was built
-     in an earlier window, its promo dates are brought up to date here. */
+  /* ---------- Promotional campaigns ----------
+     Browser copy of campaignAt() in src/_shared/campaigns.js (scripts/test-campaigns.js
+     checks that the two agree on every day). Rules come from src/_shared/promotions.json
+     via window.DP_PROMO. If a page was built during an earlier campaign, its campaign
+     name and dates are brought up to date here. Prices never change with a campaign. */
+  var promoCfg = window.DP_PROMO || null;
   var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
-  function promoWindowAt(ms) {
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function ymdText(ymd) {
+    var p = ymd.split("-");
+    return Number(p[2]) + " " + MONTHS[Number(p[1]) - 1] + " " + p[0];
+  }
+  function campaignAt(ms, cfg) {
     var lagos = new Date(ms + 3600000);
-    var y = lagos.getUTCFullYear(), start = Math.floor(lagos.getUTCMonth() / 4) * 4, end = start + 3;
-    var lastDay = new Date(Date.UTC(y, end + 1, 0)).getUTCDate();
+    var y = lagos.getUTCFullYear(), m = lagos.getUTCMonth() + 1;
+    var today = y + "-" + pad2(m) + "-" + pad2(lagos.getUTCDate());
+    var c = null, starts, ends, label, i;
+    if (today < cfg.firstCycleStarts) {
+      for (i = 0; i < cfg.beforeFirstCycle.length; i++) {
+        var p = cfg.beforeFirstCycle[i];
+        if (today >= p.starts && today <= p.ends) { c = p; break; }
+      }
+      if (!c) return null;
+      starts = c.starts; ends = c.ends; label = c.label;
+    } else {
+      for (i = 0; i < cfg.campaigns.length; i++) {
+        if (m >= cfg.campaigns[i].startMonth && m <= cfg.campaigns[i].endMonth) { c = cfg.campaigns[i]; break; }
+      }
+      if (!c) return null;
+      starts = y + "-" + pad2(c.startMonth) + "-01";
+      ends = y + "-" + pad2(c.endMonth) + "-" + pad2(new Date(Date.UTC(y, c.endMonth, 0)).getUTCDate());
+      label = c.name + " " + y;
+    }
     return {
-      endsAt: Date.UTC(y, end, lastDay, 22, 59, 59),
-      endsText: lastDay + " " + MONTHS[end] + " " + y,
-      startsText: "1 " + MONTHS[start] + " " + y,
-      label: MONTHS[start] + " – " + MONTHS[end] + " " + y + " promo"
+      id: c.id,
+      label: label,
+      showCountdown: c.showCountdown === true,
+      endsAt: new Date(ends + "T23:59:59+01:00").getTime(),
+      startsText: ymdText(starts),
+      endsText: ymdText(ends)
     };
   }
+  /* end of campaignAt (scripts/test-campaigns.js reads the code above this line) */
+  var currentCampaign = null;
   function syncPromoWindow() {
-    if (!promoRolling) return;
-    var w = promoWindowAt(Date.now());
-    if (w.endsAt === promoEnd) return;
-    promoEnd = w.endsAt;
-    document.querySelectorAll("[data-promo-endstext]").forEach(function (el) { el.textContent = w.endsText; });
-    document.querySelectorAll("[data-promo-startstext]").forEach(function (el) { el.textContent = w.startsText; });
-    document.querySelectorAll("[data-promo-label]").forEach(function (el) { el.textContent = w.label.toUpperCase(); });
+    if (!promoCfg) return;
+    var c = campaignAt(Date.now(), promoCfg);
+    currentCampaign = c;
+    if (!c || c.label === promoCfg.renderedLabel) return;
+    promoCfg.renderedLabel = c.label;
+    document.querySelectorAll("[data-promo-endstext]").forEach(function (el) { el.textContent = c.endsText; });
+    document.querySelectorAll("[data-promo-startstext]").forEach(function (el) { el.textContent = c.startsText; });
+    document.querySelectorAll("[data-promo-label]").forEach(function (el) {
+      el.textContent = el.getAttribute("data-promo-label") === "upper" ? c.label.toUpperCase() : c.label;
+    });
   }
+  if (promoCfg) promoCfg.renderedLabel = promoCfg.builtLabel;
 
   document.addEventListener("DOMContentLoaded", function () {
     syncPromoWindow();
@@ -185,34 +215,23 @@
     });
   }
 
-  /* ---------- Promo countdown and end-of-promo switch ---------- */
-  function endPromo() {
-    document.documentElement.classList.add("promo-ended");
-    // WhatsApp messages stop quoting the promo price
-    document.querySelectorAll("a[data-wa-post]").forEach(function (a) {
-      a.href = a.getAttribute("data-wa-post");
-    });
-  }
-
+  /* ---------- Campaign countdown ----------
+     Shown only for a campaign whose "showCountdown" is true in promotions.json. Turn that
+     on only when the offer really ends at the deadline (docs/PROMOTIONS.md). At the
+     deadline the page moves to the next campaign; prices do not change. */
   function setupCountdowns() {
     var boxes = document.querySelectorAll("[data-countdown]");
-    var timer = null;
+    if (!boxes.length || !promoCfg) return;
 
     function tick() {
-      var left = promoEnd - Date.now();
-      if (isNaN(promoEnd)) return;
-
-      if (left <= 0 && promoRolling) {
-        syncPromoWindow();
-        return;
-      }
-      if (left <= 0) {
+      syncPromoWindow();
+      var c = currentCampaign;
+      if (!c || !c.showCountdown) {
         boxes.forEach(function (box) { box.hidden = true; });
-        endPromo();
-        if (timer) clearInterval(timer);
         return;
       }
-
+      var left = c.endsAt - Date.now();
+      if (left < 0) left = 0;
       var parts = {
         days: Math.floor(left / 86400000),
         hours: Math.floor((left % 86400000) / 3600000),
@@ -229,7 +248,7 @@
     }
 
     tick();
-    timer = setInterval(tick, 1000);
+    setInterval(tick, 1000);
   }
 
   /* ---------- Analytics events (no-op unless the GA4 tag loaded) ---------- */

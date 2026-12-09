@@ -64,17 +64,11 @@ This document tracks all remaining business inputs needed from Samuel Damilare t
 
 ---
 
-## 5. 2027 Wedding Package Rates
-- **Status**: Fully configured! From 1 January 2027, the site automatically switches to post-promo mode: all strike-throughs, promo countdowns, and promo text disappear cleanly, displaying "2027 prices coming soon — message us on WhatsApp for a quote".
-- **What is needed from Samuel**:
-  - Official 2027 prices in Naira whenever set (e.g., Essential ₦220,000, Classic ₦320,000, Signature ₦550,000, Album Add-on ₦200,000).
-- **Where it goes in the code**:
-  - `src/_shared/packages.json`: Simply replace `null` with the number in each package object:
-    * Essential (line 9): `"price2027": 220000`
-    * Classic (line 39): `"price2027": 320000`
-    * Signature Album (line 69): `"price2027": 550000`
-    * Album Collection Add-on (line 97): `"price2027": 200000`
-  *(No template editing or design changes required—the site handles the rest automatically).*
+## 5. Prices and promotional campaigns
+- **Status**: Replaced (9 December 2026). There is no "2027 prices coming soon" switch any more. Prices never disappear from the site.
+- **How it works now**: three promotional campaigns run back to back every year (New Year Celebration Promo, January–April; Mid-Year Celebration Promo, May–August; End-of-Year Celebration Promo, September–December), starting 1 January 2027. Campaigns change only the campaign name and dates on the site, never the prices.
+- **What is needed from Samuel**: nothing, unless you decide to change a price. Prices stay exactly as approved until you authorise new ones.
+- **Where it goes in the code**: prices in `src/_shared/prices.json` (the only place a price is typed); campaigns, bonuses and per-division promos in `src/_shared/promotions.json`. Full guide: `docs/PROMOTIONS.md`.
 
 ---
 

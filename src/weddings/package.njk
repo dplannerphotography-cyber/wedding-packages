@@ -9,17 +9,15 @@ permalink: "/weddings/{{ pkg.slug }}/"
 eleventyComputed:
   title: "{{ pkg.title | safe }}"
   description: "{{ pkg.description | safe }}"
-  ogTitle: "{{ pkg.fullName | safe }}{% if promo.active %} – {{ pkg.price | naira }}{% endif %} | {{ site.name }}"
+  ogTitle: "{{ pkg.fullName | safe }} – {{ pkg.price | naira }} | {{ site.name }}"
   ogDescription: "{{ pkg.shareText | safe }}"
   ogImage: "/assets/og/{{ pkg.slug }}.png"
 ---
 {%- if pkg.isAddon %}
   {%- set bookMsg = "Hello DPlanner Photography! I'd like to add the Album Collection Add-on (" + (pkg.price | naira) + ") to my wedding package. I'll share my wedding date and venue here." %}
-  {%- set bookMsgPost = "Hello DPlanner Photography! I'd like to add the Album Collection Add-on to my wedding package. I'll share my wedding date and venue here." %}
   {%- set bookLabel = "Add this to my package" %}
 {%- else %}
   {%- set bookMsg = "Hello DPlanner Photography! I'd like to book the " + pkg.fullName + " (" + (pkg.price | naira) + "). I'll share my wedding date and venue here." %}
-  {%- set bookMsgPost = "Hello DPlanner Photography! I'd like to book the " + pkg.fullName + ". I'll share my wedding date and venue here." %}
   {%- set bookLabel = "Book this package" %}
 {%- endif %}
 
@@ -36,16 +34,16 @@ eleventyComputed:
         {%- if pkg.popular %}
         <span class="package-flag"><i class="fa-solid fa-star" aria-hidden="true"></i> Most Popular</span>
         {%- endif %}
-        <span class="season-badge promo-only"><span data-promo-label>{{ promo.label | upper }}</span></span>
+        <span class="season-badge promo-only"><span data-promo-label="upper">{{ promo.label | upper }}</span></span>
         <h1 class="page-title">{{ pkg.fullName }}</h1>
         <p class="page-lead">{{ pkg.tagline }}</p>
       </header>
 
       <div class="package-buy">
         {% include "partials/price.njk" %}
-        <p class="promo-deadline promo-only">Promo price for bookings secured by <span data-promo-endstext>{{ promo.endsText }}</span>.</p>
+        <p class="promo-deadline promo-only"><span data-promo-label>{{ promo.label }}</span>: <span data-promo-startstext>{{ promo.startsText }}</span> to <span data-promo-endstext>{{ promo.endsText }}</span>.</p>
 
-        <a href="{{ bookMsg | wa }}" data-wa-post="{{ bookMsgPost | wa }}" target="_blank" rel="noopener noreferrer" class="btn btn-hero-book btn-lg btn-block">
+        <a href="{{ bookMsg | wa }}" target="_blank" rel="noopener noreferrer" class="btn btn-hero-book btn-lg btn-block">
           <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> {{ bookLabel }}
         </a>
         <p class="deposit-note"><i class="fa-solid fa-lock" aria-hidden="true"></i> {{ site.deposit }}</p>
@@ -68,7 +66,7 @@ eleventyComputed:
         {%- if pkg.isAddon %}
         <p class="package-note">Already booking <a href="/weddings/signature/">Signature Album</a>? The Album Collection is included, so you don't need this add-on.</p>
         {%- elif pkg.slug != "signature" %}
-        <p class="package-note">Want an album? The <a href="/weddings/album-addon/">Album Collection</a> is included in Signature. Add it to {{ pkg.name }} for <span class="promo-only">[[weddings.albumAddon.price]]</span><span class="post-promo">{% if packages[3].price2027 %}{{ packages[3].price2027 | naira }}{% else %}our add-on rate{% endif %}</span>.</p>
+        <p class="package-note">Want an album? The <a href="/weddings/album-addon/">Album Collection</a> is included in Signature. Add it to {{ pkg.name }} for [[weddings.albumAddon.price]].</p>
         {%- endif %}
       </section>
 
@@ -89,7 +87,7 @@ eleventyComputed:
           {%- if faq.a %}
           <details class="faq-item">
             <summary>{{ faq.q }}</summary>
-            <p>{% if faq.aPost %}<span class="promo-only">{{ faq.a }}</span><span class="post-promo">{{ faq.aPost }}</span>{% else %}{{ faq.a }}{% endif %}</p>
+            <p>{{ faq.a }}</p>
           </details>
           {%- endif %}
           {%- endfor %}
@@ -103,8 +101,7 @@ eleventyComputed:
           <li>
             <a href="/weddings/{{ other.slug }}/">
               <strong>{{ other.name }}</strong>
-              <span class="promo-only">{{ other.price | naira }}</span>
-              <span class="post-promo">{% if other.price2027 %}{{ other.price2027 | naira }}{% else %}2027 rates coming soon{% endif %}</span>
+              <span>{{ other.price | naira }}</span>
             </a>
           </li>
           {%- endif %}{% endfor %}

@@ -2,7 +2,7 @@
 layout: layouts/base.njk
 title: "Wedding Photographer in Ibadan — Photography & Film | DPlanner Photography"
 eleventyComputed:
-  description: "Looking for a wedding photographer in Ibadan? DPlanner Photography captures traditional Yoruba engagements and white weddings across Ibadan and Lagos.{% if promo.active %} Packages from [[weddings.essential.price]].{% endif %}"
+  description: "Looking for a wedding photographer in Ibadan? DPlanner Photography captures traditional Yoruba engagements and white weddings across Ibadan and Lagos. Packages from [[weddings.essential.price]]."
 ogImage: /assets/og/weddings.png
 permalink: /weddings/
 ---
@@ -11,7 +11,7 @@ permalink: /weddings/
 
 <header class="page-hero">
   <div class="container">
-    <span class="season-badge promo-only"><span data-promo-label>{{ promo.label | upper }}</span></span>
+    <span class="season-badge promo-only"><span data-promo-label="upper">{{ promo.label | upper }}</span></span>
     <h1 class="page-title">Wedding Photographer in Ibadan — Photography &amp; Film</h1>
     <p class="page-lead">
       Specialized photography and cinematic film coverage for Yoruba traditional engagements and white weddings across Ibadan and Lagos. From our studio in Yemetu, Ibadan.
@@ -28,13 +28,12 @@ permalink: /weddings/
     <div class="urgency-box promo-only">
       <div class="urgency-message">
         <div>
-          <strong>Promo prices for bookings secured by <span data-promo-endstext>{{ promo.endsText }}</span></strong>
+          <strong><span data-promo-label>{{ promo.label }}</span>: <span data-promo-startstext>{{ promo.startsText }}</span> to <span data-promo-endstext>{{ promo.endsText }}</span></strong>
           <p>Dates are held first come, first served once the deposit is confirmed.</p>
         </div>
       </div>
       {% include "partials/countdown.njk" %}
     </div>
-    <p class="promo-ended-note post-promo">{{ promo.endedMessage }}</p>
   </div>
 </header>
 
@@ -257,7 +256,6 @@ permalink: /weddings/
 
         <div class="card-cta">
           <a href="{{ ("Hello DPlanner Photography! I'd like to book the " + pkg.fullName + " (" + (pkg.price | naira) + "). I'll share my wedding date and venue here.") | wa }}"
-             data-wa-post="{{ ("Hello DPlanner Photography! I'd like to book the " + pkg.fullName + ". I'll share my wedding date and venue here.") | wa }}"
              target="_blank" rel="noopener noreferrer" class="btn {% if pkg.popular %}btn-card-featured{% else %}btn-card-primary{% endif %}">
             <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Book {{ pkg.name }}
           </a>
@@ -296,20 +294,13 @@ permalink: /weddings/
 
         <div class="addon-pricing-box">
           <span class="addon-action-note">ADD TO ESSENTIAL OR CLASSIC</span>
-          <div class="promo-only">
-            <div class="addon-old-price">{{ addon.was | naira }}</div>
+          <div>
+            {%- if promo.showUsualPrice and addon.was > addon.price %}
+            <div class="addon-old-price promo-only">{{ addon.was | naira }}</div>
+            {%- endif %}
             <div class="addon-new-price">{{ addon.price | naira }}</div>
           </div>
-          <div class="post-promo">
-            {% if addon.price2027 %}
-            <div class="addon-new-price">{{ addon.price2027 | naira }}</div>
-            {% else %}
-            <div class="addon-new-price" style="font-size: 1.35rem; line-height: 1.3;">2027 rates coming soon</div>
-            <p class="deposit-note" style="margin-top: 4px;">Message us on WhatsApp for a quote</p>
-            {% endif %}
-          </div>
           <a href="{{ ("Hello DPlanner Photography! I'd like to add the Album Collection Add-on (" + (addon.price | naira) + ") to my wedding package. I'll share my wedding date and venue here.") | wa }}"
-             data-wa-post="{{ "Hello DPlanner Photography! I'd like to add the Album Collection Add-on to my wedding package. I'll share my wedding date and venue here." | wa }}"
              target="_blank" rel="noopener noreferrer" class="btn btn-hero-book btn-block">
             <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> Add the Album Collection
           </a>
@@ -358,7 +349,7 @@ permalink: /weddings/
             ["Framed portrait", no, "<strong>12 x 16</strong>", "<strong>16 x 20</strong>"],
             ["Social wedding reel", no, yes, yes],
             ["Pre-wedding studio session", no, no, yes],
-            ["Album Collection", '<a href="/weddings/album-addon/" class="addon-cell"><span class="promo-only">Add for [[weddings.albumAddon.price]]</span><span class="post-promo">Add to package</span></a>', '<a href="/weddings/album-addon/" class="addon-cell"><span class="promo-only">Add for [[weddings.albumAddon.price]]</span><span class="post-promo">Add to package</span></a>', "<strong>Included</strong>"]
+            ["Album Collection", '<a href="/weddings/album-addon/" class="addon-cell">Add for [[weddings.albumAddon.price]]</a>', '<a href="/weddings/album-addon/" class="addon-cell">Add for [[weddings.albumAddon.price]]</a>', "<strong>Included</strong>"]
           ] %}
           {%- for row in rows %}
           <tr>
@@ -372,8 +363,7 @@ permalink: /weddings/
             <th scope="row">Price</th>
             {%- for pkg in packages %}{% if not pkg.isAddon %}
             <td{% if pkg.popular %} class="col-featured"{% endif %}>
-              <strong class="promo-only">{{ pkg.price | naira }}</strong>
-              <strong class="post-promo">{% if pkg.price2027 %}{{ pkg.price2027 | naira }}{% else %}Quote on request{% endif %}</strong>
+              <strong>{{ pkg.price | naira }}</strong>
             </td>
             {%- endif %}{% endfor %}
           </tr>
@@ -466,8 +456,8 @@ permalink: /weddings/
             <p>The 50% deposit is non-refundable upon client cancellation, as that date is reserved exclusively and other inquiries are turned down.</p>
           </div>
           <div class="terms-item">
-            <h3><span class="promo-only">Promotional Rates &amp; </span>Extras</h3>
-            <p><span class="promo-only">Promo prices apply to bookings secured from <span data-promo-startstext>{{ promo.startsText }}</span> to <span data-promo-endstext>{{ promo.endsText }}</span>, subject to calendar availability. </span>Additional event days, express album turnaround, or extra framed portraits are quoted upon request.</p>
+            <h3><span class="promo-only">Current Campaign &amp; </span>Extras</h3>
+            <p><span class="promo-only">The <span data-promo-label>{{ promo.label }}</span> runs from <span data-promo-startstext>{{ promo.startsText }}</span> to <span data-promo-endstext>{{ promo.endsText }}</span>. Bookings are subject to calendar availability. </span>Additional event days, express album turnaround, or extra framed portraits are quoted upon request.</p>
           </div>
         </div>
       </div>
@@ -564,7 +554,7 @@ permalink: /weddings/
           <span class="faq-icon-chevron" aria-hidden="true"><i class="fa-solid fa-chevron-down"></i></span>
         </summary>
         <div class="faq-answer">
-          <p>{% if faq.aPost %}<span class="promo-only">{{ faq.a }}</span><span class="post-promo">{{ faq.aPost }}</span>{% else %}{{ faq.a }}{% endif %}</p>
+          <p>{{ faq.a }}</p>
         </div>
       </details>
       {%- endfor %}

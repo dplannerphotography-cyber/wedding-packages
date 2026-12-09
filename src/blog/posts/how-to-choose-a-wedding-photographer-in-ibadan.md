@@ -115,7 +115,7 @@ Not all photo albums are created equal. Many studios supply press-printed books 
 - What are the dimensions? (Our standard is a generous **12×24 inches**).
 - Does it include a protective storage case?
 
-At DPlanner, our **Signature Album Package{% promo %} ([[weddings.signature.price]]){% endpromo %}** and our standalone **Album Collection Add-on{% promo %} ([[weddings.albumAddon.price]]){% endpromo %}** include a **12×24 flush-mount synthetic photobook (50 designed pages)** housed in a **leather presentation briefcase** designed to protect your album against moisture and dust.
+At DPlanner, our **Signature Album Package ([[weddings.signature.price]])** and our standalone **Album Collection Add-on ([[weddings.albumAddon.price]])** include a **12×24 flush-mount synthetic photobook (50 designed pages)** housed in a **leather presentation briefcase** designed to protect your album against moisture and dust.
 
 ---
 
@@ -155,4 +155,4 @@ Before confirming your booking, verify that your photographer has:
 9. Fair 50/50 payment terms.
 10. Dual-card recording and redundant backup cameras.
 
-If you are planning your wedding in Ibadan or Lagos and value punctuality, cultural reverence, and verified turnaround, explore our transparent [wedding photography packages in Ibadan](/weddings/) (Essential{% promo %} [[weddings.essential.price]]{% endpromo %}, Classic{% promo %} [[weddings.classic.price]]{% endpromo %}, and Signature Album{% promo %} [[weddings.signature.price]]{% endpromo %}) or message our team on WhatsApp to check availability for your date. Having a smaller civil ceremony? See our [registry wedding photography in Ibadan](/registry-weddings/).
+If you are planning your wedding in Ibadan or Lagos and value punctuality, cultural reverence, and verified turnaround, explore our transparent [wedding photography packages in Ibadan](/weddings/) (Essential [[weddings.essential.price]], Classic [[weddings.classic.price]], and Signature Album [[weddings.signature.price]]) or message our team on WhatsApp to check availability for your date. Having a smaller civil ceremony? See our [registry wedding photography in Ibadan](/registry-weddings/).

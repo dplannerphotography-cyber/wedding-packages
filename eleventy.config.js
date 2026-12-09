@@ -27,10 +27,6 @@ module.exports = function (eleventyConfig) {
   const studioPackages = require("./src/_data/studio_packages.js");
   const promo = require("./src/_data/promo.js");
 
-  // After the promo ends, strip promo-only markup from every page at build time, so no
-  // promo or "was" price survives in the HTML (not just hidden by CSS), mark <html> as
-  // promo-ended so post-promo text shows without JavaScript, and point WhatsApp links at
-  // their promo-free messages.
   // Prices: every [[studio.session]]-style token in any output (pages, front matter, blog
   // posts, llms.txt, feeds) becomes the approved price from src/_shared/prices.json.
   // An unknown token stops the build, so a typo can never publish a wrong price.
@@ -42,10 +38,12 @@ module.exports = function (eleventyConfig) {
     return pricing.fill(content);
   });
 
-  eleventyConfig.addTransform("promoEnded", function (content) {
+  // When the wedding promo is switched off (src/_shared/promotions.json), strip the
+  // promotional framing (campaign name, dates, "was" prices) from every page at build
+  // time. Prices are never inside promo-only markup, so they always stay on the page.
+  eleventyConfig.addTransform("promoHidden", function (content) {
     if (promo.active || !(this.page.outputPath || "").endsWith(".html")) return content;
-    let html = content.replace(/<html lang="en">/, '<html lang="en" class="promo-ended">');
-    html = html.replace(/href="[^"]*"(\s+)data-wa-post="([^"]*)"/g, 'href="$2"');
+    let html = content;
     const open = /<([a-z][a-z0-9]*)\b[^>]*\bclass="[^"]*\bpromo-only\b[^"]*"[^>]*>/i;
     let m;
     while ((m = open.exec(html))) {
@@ -63,20 +61,17 @@ module.exports = function (eleventyConfig) {
     return html;
   });
 
-  // Inline promo text in content: {% promo %}…{% endpromo %} shows only while the promo runs,
-  // {% postpromo %}…{% endpostpromo %} only after it. Both switch in the browser at midnight
-  // (promo-only / post-promo classes) and are resolved at build time on the next rebuild.
+  // Inline promotional wording in content: {% promo %}…{% endpromo %} appears only while
+  // the wedding promo is shown. Never put a price only inside it.
   eleventyConfig.addPairedShortcode("promo", (content) => (promo.active ? `<span class="promo-only">${content}</span>` : ""));
-  eleventyConfig.addPairedShortcode("postpromo", (content) => (promo.active ? `<span class="post-promo">${content}</span>` : content));
 
-  // Wedding share images print promo prices; after the promo, use the price-free versions
-  // that `npm run og` writes next to them (e.g. essential-standard.png).
+  // Wedding share images print the current price and usual price; when usual prices are
+  // hidden, use the versions without them that `npm run og` writes (e.g. essential-standard.png).
   eleventyConfig.addFilter("ogForPromo", (imgPath) =>
-    promo.active ? imgPath : imgPath.replace(/\/assets\/og\/(weddings|essential|classic|signature|album-addon)\.png$/, "/assets/og/$1-standard.png")
+    promo.showUsualPrice ? imgPath : imgPath.replace(/\/assets\/og\/(weddings|essential|classic|signature|album-addon)\.png$/, "/assets/og/$1-standard.png")
   );
 
   eleventyConfig.addFilter("businessSchema", (site) => {
-    const isPromoActive = promo.active;
     const offers = studioPackages.map((pkg) => ({
       "@type": "Offer",
       itemOffered: {
@@ -90,21 +85,19 @@ module.exports = function (eleventyConfig) {
       url: `${site.url}/studio-prices/#${pkg.anchor}`
     }));
 
-    if (isPromoActive) {
-      offers.push({
-        "@type": "Offer",
-        itemOffered: {
-          "@type": "Service",
-          name: "Wedding Photography & Film Coverage",
-          description: "Full-day photography and cinematic film coverage for traditional and white weddings."
-        },
-        price: String(require("./src/_shared/prices.json").weddings.essential.price),
-        priceCurrency: "NGN",
-        priceValidUntil: promo.ends.slice(0, 10),
-        availability: "https://schema.org/InStock",
-        url: `${site.url}/weddings/`
-      });
-    }
+    // Prices stay on the site whatever the campaign, so the offer is always listed.
+    offers.push({
+      "@type": "Offer",
+      itemOffered: {
+        "@type": "Service",
+        name: "Wedding Photography & Film Coverage",
+        description: "Full-day photography and cinematic film coverage for traditional and white weddings."
+      },
+      price: String(require("./src/_shared/prices.json").weddings.essential.price),
+      priceCurrency: "NGN",
+      availability: "https://schema.org/InStock",
+      url: `${site.url}/weddings/`
+    });
 
     return {
       "@context": "https://schema.org",
@@ -158,7 +151,6 @@ module.exports = function (eleventyConfig) {
   });
 
   eleventyConfig.addFilter("packageSchema", (pkg, site) => {
-    const isPromoActive = promo.active;
     const schema = {
       "@context": "https://schema.org",
       "@type": "Service",
@@ -170,24 +162,13 @@ module.exports = function (eleventyConfig) {
       areaServed: site.areaServed.map((name) => ({ "@type": "City", name }))
     };
 
-    if (isPromoActive) {
-      schema.offers = {
-        "@type": "Offer",
-        price: String(pkg.price),
-        priceCurrency: "NGN",
-        priceValidUntil: promo.ends.slice(0, 10),
-        availability: "https://schema.org/InStock",
-        url: `${site.url}/weddings/${pkg.slug}/`
-      };
-    } else if (pkg.price2027) {
-      schema.offers = {
-        "@type": "Offer",
-        price: String(pkg.price2027),
-        priceCurrency: "NGN",
-        availability: "https://schema.org/InStock",
-        url: `${site.url}/weddings/${pkg.slug}/`
-      };
-    }
+    schema.offers = {
+      "@type": "Offer",
+      price: String(pkg.price),
+      priceCurrency: "NGN",
+      availability: "https://schema.org/InStock",
+      url: `${site.url}/weddings/${pkg.slug}/`
+    };
     return schema;
   });
 

@@ -38,7 +38,7 @@ bookBar:
     <p class="hx-house-badge">DPlanner Weddings</p>
     <div class="hx-house-txt">
       <h2 id="house-wd-title" class="hx-house-name">Weddings, court and registry</h2>
-      <p class="hx-house-what"><span class="promo-only">Traditional and white weddings from {{ (packages | first).price | naira }} until <span data-promo-endstext>{{ promo.endsText }}</span>. </span><span class="post-promo">Traditional and white weddings, pre-wedding shoots and wedding films. </span>Court and registry ceremonies from {{ registry.startingPrice | naira }}.</p>
+      <p class="hx-house-what">Traditional and white weddings from {{ (packages | first).price | naira }}. Court and registry ceremonies from {{ registry.startingPrice | naira }}.</p>
       <div class="hx-house-go">
         <a href="{{ weddingDateMsg | wa }}" class="hx-btn hx-btn--gold" target="_blank" rel="noopener noreferrer" data-source-page="home_hero_weddings" data-bookbar-trigger>{{ icon("whatsapp") }} Check my wedding date</a>
         <a href="#prices" class="hx-btn hx-btn--ghost-gold">Wedding prices</a>
@@ -71,18 +71,21 @@ bookBar:
       <a href="/photography/" class="hx-division-media" tabindex="-1" aria-hidden="true"><img src="/assets/portfolio/children-05.webp" srcset="/assets/portfolio/children-05.webp 800w, /assets/portfolio/children-05-lg.webp 1280w" sizes="(max-width: 767px) 92vw, 30vw" width="800" height="1000" alt="" loading="lazy" decoding="async"></a>
       <h3 class="hx-division-name"><a href="/photography/">DPlanner Studio</a></h3>
       <p class="hx-division-what">Studio portraits, birthdays, children, families, lifestyle and passport photographs, at our Yemetu studio.</p>
+      {%- set division = "studio" %}{% include "partials/division-offer.njk" %}
       <p class="hx-division-links"><a href="/photography/" class="hx-link">Studio &amp; portraits</a><a href="/studio-prices/" class="hx-link">Studio prices</a></p>
     </article>
     <article class="hx-division">
       <a href="/weddings/" class="hx-division-media" tabindex="-1" aria-hidden="true"><img src="/assets/photos/white-wedding-couple-portrait-800.webp" srcset="/assets/photos/white-wedding-couple-portrait-800.webp 800w, /assets/photos/white-wedding-couple-portrait-1600.webp 1600w" sizes="(max-width: 767px) 92vw, 30vw" width="800" height="1200" style="object-position:50% 30%" alt="" loading="lazy" decoding="async"></a>
       <h3 class="hx-division-name"><a href="/weddings/">DPlanner Weddings</a></h3>
       <p class="hx-division-what">Traditional and white weddings, pre-wedding shoots, court and registry weddings, and wedding films.</p>
+      {%- set division = "weddings" %}{% include "partials/division-offer.njk" %}
       <p class="hx-division-links"><a href="/weddings/" class="hx-link">Wedding packages</a><a href="/registry-weddings/" class="hx-link">Court &amp; Registry Weddings</a></p>
     </article>
     <article class="hx-division" id="events">
       <a href="{{ eventMsg | wa }}" class="hx-division-media" tabindex="-1" aria-hidden="true" target="_blank" rel="noopener noreferrer" data-source-page="home_events_photo"><img src="/assets/portfolio/birthdays-milestones-02.webp" srcset="/assets/portfolio/birthdays-milestones-02.webp 800w, /assets/portfolio/birthdays-milestones-02-lg.webp 1280w" sizes="(max-width: 767px) 92vw, 30vw" width="800" height="1000" alt="" loading="lazy" decoding="async"></a>
       <h3 class="hx-division-name">DPlanner Events</h3>
       <p class="hx-division-what">Birthdays, naming ceremonies, burial ceremonies, anniversaries, corporate events and event videography. Quoted for your date and venue.</p>
+      {%- set division = "events" %}{% include "partials/division-offer.njk" %}
       <p class="hx-division-links"><a href="{{ eventMsg | wa }}" class="hx-link" target="_blank" rel="noopener noreferrer" data-source-page="home_events">Ask for an event quote</a></p>
     </article>
   </div>
@@ -145,14 +148,14 @@ bookBar:
 
     <div class="hx-panel" id="panel-weddings" role="tabpanel" aria-labelledby="tab-weddings">
       <h4 class="hx-panel-title">Traditional &amp; white weddings</h4>
-      <p class="hx-wd-note"><span class="promo-only">Promo prices for bookings made by <span data-promo-endstext>{{ promo.endsText }}</span>. </span>One-day photo and film coverage.</p>
+      <p class="hx-wd-note"><span class="promo-only"><span data-promo-label>{{ promo.label }}</span> runs to <span data-promo-endstext>{{ promo.endsText }}</span>. </span>One-day photo and film coverage.</p>
       <div class="hx-wd-grid hx-wd-grid--3">
         {%- for pkg in packages %}{% if not pkg.isAddon %}
         <div class="hx-wd-card{% if pkg.popular %} is-featured{% endif %}">
           <p class="hx-wd-name">{{ pkg.name }}{% if pkg.popular %}<small>Most popular</small>{% endif %}</p>
-          <p class="hx-wd-price"><span class="promo-only">{{ pkg.price | naira }} <s aria-label="was {{ pkg.was | naira }}">{{ pkg.was | naira }}</s></span><span class="post-promo hx-wd-soon">2027 prices coming soon</span></p>
+          <p class="hx-wd-price">{{ pkg.price | naira }}{% if promo.showUsualPrice and pkg.was > pkg.price %} <s class="promo-only" aria-label="was {{ pkg.was | naira }}">{{ pkg.was | naira }}</s>{% endif %}</p>
           <p class="hx-wd-in">{{ pkg.tagline }}</p>
-          <a href="{{ ("Hello DPlanner Photography! I'd like to book the " + pkg.fullName + " (" + (pkg.price | naira) + "). I'll share my wedding date and venue here.") | wa }}" data-wa-post="{{ ("Hello DPlanner Photography! I'd like to book the " + pkg.fullName + ". I'll share my wedding date and venue here.") | wa }}" class="hx-wd-book" target="_blank" rel="noopener noreferrer" data-source-page="home_price_switcher">Book {{ pkg.name }}</a>
+          <a href="{{ ("Hello DPlanner Photography! I'd like to book the " + pkg.fullName + " (" + (pkg.price | naira) + "). I'll share my wedding date and venue here.") | wa }}" class="hx-wd-book" target="_blank" rel="noopener noreferrer" data-source-page="home_price_switcher">Book {{ pkg.name }}</a>
         </div>
         {%- endif %}{% endfor %}
       </div>

@@ -37,24 +37,24 @@ Based on typical market ranges across Oyo State, wedding photography and film pr
 ### Tier 2: Established Professional Studio (Typical range: ₦180,000 – ₦350,000)
 - **What is typically included**: Professional crew coverage sized to the celebration, dedicated cinema coverage for highlight films, professional lighting for evening receptions, color-graded high-resolution galleries, and framed wall portraits.
 - **Why it is the sweet spot**: This tier represents the best balance of artistic excellence, verified equipment redundancy, and reliable contractual delivery timelines.
-- **DPlanner Packages**: Our **Essential Package** (one-day photo and film coverage, ceremony and reception, couple and family portraits, and digital delivery){% promo %} is **[[weddings.essential.price]]** (promotional rate, was [[weddings.essential.usual]]){% endpromo %}. Our most popular **Classic Package** (everything in Essential plus prep coverage, cinematic highlight film, 12×16 framed portrait, and social reel){% promo %} is **[[weddings.classic.price]]** (was [[weddings.classic.usual]]){% endpromo %}.{% promo %}{% endpromo %}{% postpromo %} {{ promo.endedMessage }}{% endpostpromo %}
+- **DPlanner Packages**: Our **Essential Package** (one-day photo and film coverage, ceremony and reception, couple and family portraits, and digital delivery) is **[[weddings.essential.price]]**{% if promo.showUsualPrice %} (promotional rate, was [[weddings.essential.usual]]){% endif %}. Our most popular **Classic Package** (everything in Essential plus prep coverage, cinematic highlight film, 12×16 framed portrait, and social reel) is **[[weddings.classic.price]]**{% if promo.showUsualPrice %} (was [[weddings.classic.usual]]){% endif %}.
 
 ### Tier 3: Luxury Heirloom Collections (Typical range: ₦450,000 – ₦1,200,000+)
 - **What is typically included**: Expanded crew coverage, handcrafted flush-mount photobook albums presented in customized briefcases, pre-wedding studio sessions, and expedited priority turnaround.
-- **DPlanner Packages**: Our **Signature Album Package**{% promo %} is **[[weddings.signature.price]]** (promotional rate, was [[weddings.signature.usual]]) and{% endpromo %} includes everything in Classic plus a pre-wedding studio session, a 16×20 framed portrait, priority delivery, and the full Album Collection (12×24 flush-mount synthetic photobook, 50 designed pages, in a leather presentation briefcase, mini book, and calendar).
+- **DPlanner Packages**: Our **Signature Album Package** is **[[weddings.signature.price]]**{% if promo.showUsualPrice %} (promotional rate, was [[weddings.signature.usual]]){% endif %} and includes everything in Classic plus a pre-wedding studio session, a 16×20 framed portrait, priority delivery, and the full Album Collection (12×24 flush-mount synthetic photobook, 50 designed pages, in a leather presentation briefcase, mini book, and calendar).
 
 ---
 
 ## 2. DPlanner Photography Package Comparison
 
-To give you an exact, transparent benchmark, here is how our packages compare—built directly from our official packages data{% promo %} (current promo rates, valid for bookings secured by <span data-promo-endstext>{{ promo.endsText }}</span>){% endpromo %}{% postpromo %}. {{ promo.endedMessage }}{% endpostpromo %}:
+To give you an exact, transparent benchmark, here is how our packages compare—built directly from our official packages data{% promo %} (current prices during our <span data-promo-label>{{ promo.label }}</span>, which runs to <span data-promo-endstext>{{ promo.endsText }}</span>){% endpromo %}:
 
 <div class="table-responsive">
   <table class="package-table">
     <thead>
       <tr>
         <th scope="col" style="min-width: 140px;">Package</th>
-        <th scope="col" style="min-width: 130px;">{% promo %}Promo Rate{% endpromo %}{% postpromo %}2027 Rate{% endpostpromo %}</th>
+        <th scope="col" style="min-width: 130px;">{% if promo.active %}Promo Rate{% else %}Price{% endif %}</th>
         <th scope="col">Inclusions (Official Package Features)</th>
       </tr>
     </thead>
@@ -70,8 +70,7 @@ To give you an exact, transparent benchmark, here is how our packages compare—
           {% endif %}
         </td>
         <td>
-          {% promo %}<strong style="color: var(--wine-primary); font-size: 1.05rem;">{{ pkg.price | naira }}</strong>{% if pkg.was %}<br><small style="color: #595959;"><s>was {{ pkg.was | naira }}</s></small>{% endif %}{% endpromo %}
-          {% postpromo %}{% if pkg.price2027 %}<strong style="color: var(--wine-primary); font-size: 1.05rem;">{{ pkg.price2027 | naira }}</strong>{% else %}<strong style="color: var(--wine-primary); font-size: 0.95rem;">Quote on WhatsApp</strong>{% endif %}{% endpostpromo %}
+          <strong style="color: var(--wine-primary); font-size: 1.05rem;">{{ pkg.price | naira }}</strong>{% if promo.showUsualPrice and pkg.was > pkg.price %}{% promo %}<br><small style="color: #595959;"><s>was {{ pkg.was | naira }}</s></small>{% endpromo %}{% endif %}
         </td>
         <td>
           {% if pkg.includesFrom %}
@@ -152,4 +151,4 @@ For most couples having a traditional and white wedding in Ibadan, budgeting **�
 3. Complete high-resolution edited photo gallery within 3–4 weeks.
 4. An heirloom 12×24 flush-mount synthetic photobook (50 designed pages) in a leather presentation briefcase to pass down to your children.
 
-{% promo %}Our current promo rates are valid for bookings secured by **<span data-promo-endstext>{{ promo.endsText }}</span>**.{% endpromo %}
+{% promo %}Our <span data-promo-label>{{ promo.label }}</span> runs from <span data-promo-startstext>{{ promo.startsText }}</span> to **<span data-promo-endstext>{{ promo.endsText }}</span>**.{% endpromo %}

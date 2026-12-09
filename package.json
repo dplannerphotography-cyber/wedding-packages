@@ -3,6 +3,7 @@
   "private": true,
   "scripts": {
     "build": "eleventy",
+    "test": "node scripts/test-campaigns.js && node scripts/check-prices.js",
     "start": "eleventy --serve --port 8812",
     "og": "node scripts/make-og.js && node scripts/make-rate-card.js",
     "favicon": "node scripts/make-favicon.js",

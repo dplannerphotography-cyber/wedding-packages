@@ -1,0 +1,8 @@
+{#- A division's current campaign offer (set `division` to weddings, registry, studio or events).
+    Renders only when promotions.json switches the division's promo on AND gives it an offer
+    text or an active bonus. Bonuses with their own section on the page ("hasOwnSection")
+    are left to that section. Guide: docs/PROMOTIONS.md. -#}
+{%- set d = promo.divisions[division] %}
+{%- if promo.campaign and d.showPromo and (d.offer or d.listedBonuses.length) %}
+<p class="division-offer"><span class="division-offer-name">{{ promo.label }}</span>{% if d.offer %} {{ d.offer }}{% endif %}{% for label in d.listedBonuses %} {{ label }}.{% endfor %}</p>
+{%- endif %}

@@ -8,21 +8,18 @@ const bySlug = Object.fromEntries(packages.map((p) => [p.slug, p]));
 const { essential, classic, signature } = bySlug;
 const addon = bySlug["album-addon"];
 
-const costAnswer = (withPrices) => {
-  const describe = (p) => `${p.name}${withPrices ? ` at ${naira(p.price)}` : ""} (${p.summary})`;
+// Prices always appear; the campaign sentence only while the wedding promo is shown.
+const costAnswer = () => {
+  const describe = (p) => `${p.name} at ${naira(p.price)} (${p.summary})`;
   return (
     `DPlanner Photography offers three wedding packages: ${describe(essential)}, ${describe(classic)}, and ${describe(signature)}. ` +
-    (withPrices
-      ? `The Album Collection can also be added to Essential or Classic for ${naira(addon.price)}. These promo prices apply to bookings secured by ${promo.endsText}.`
-      : `The Album Collection can also be added to Essential or Classic. ${promo.endedMessage}`)
+    `The Album Collection can also be added to Essential or Classic for ${naira(addon.price)}.` +
+    (promo.active ? ` Our ${promo.label} runs from ${promo.startsText} to ${promo.endsText}.` : "")
   );
 };
 
 const data = require("../_shared/pricing.js").fillDeep([
-  // aPost: shown by the browser from midnight until the next rebuild drops the promo answer
-  promo.active
-    ? { q: "How much does wedding photography cost in Ibadan with DPlanner Photography?", a: costAnswer(true), aPost: costAnswer(false) }
-    : { q: "How much does wedding photography cost in Ibadan with DPlanner Photography?", a: costAnswer(false) },
+  { q: "How much does wedding photography cost in Ibadan with DPlanner Photography?", a: costAnswer() },
   {
     q: "What is the turnaround time for wedding photos and videos?",
     a: "Cinematic highlight films are delivered within 1 week after the wedding. Edited high-resolution wedding photos are delivered within 3–4 weeks. Studio portraits are delivered within 24 hours (with same-day express delivery available at +[[studio.expressPerPicture]] per picture)."

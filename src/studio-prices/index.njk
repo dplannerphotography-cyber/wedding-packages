@@ -43,6 +43,8 @@ pageFaqs:
       Transparent rates for in-studio portraits, complete studio sessions, and after-dark outdoor night shoots in Ibadan. Studio located at {{ site.address.street }}, {{ site.address.landmark }}, {{ site.address.city }}.
     </p>
 
+    {%- set division = "studio" %}{% include "partials/division-offer.njk" %}
+
     <div class="studio-quick-jumps" aria-label="Jump to package">
       {%- for pkg in studio_packages %}
       <a href="#{{ pkg.anchor }}" class="quick-pill{% if pkg.popular %} popular-pill{% endif %}">
@@ -302,8 +304,8 @@ pageFaqs:
 
       <a href="/weddings/" class="guide-card">
         <span class="guide-badge">WEDDING PACKAGES</span>
-        <h3>Wedding Photography &amp; Film<span class="promo-only"> (From [[weddings.essential.price]])</span></h3>
-        <p>Compare Essential<span class="promo-only"> ([[weddings.essential.price]])</span>, Classic<span class="promo-only"> ([[weddings.classic.price]])</span>, and Signature Album<span class="promo-only"> ([[weddings.signature.price]])</span> packages for traditional engagements and white weddings in Ibadan and Lagos.</p>
+        <h3>Wedding Photography &amp; Film (From [[weddings.essential.price]])</h3>
+        <p>Compare Essential ([[weddings.essential.price]]), Classic ([[weddings.classic.price]]), and Signature Album ([[weddings.signature.price]]) packages for traditional engagements and white weddings in Ibadan and Lagos.</p>
         <span class="guide-read-more">Compare Wedding Packages <i class="fa-solid fa-arrow-right" aria-hidden="true"></i></span>
       </a>
 

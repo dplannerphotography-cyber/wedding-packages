@@ -49,15 +49,6 @@
   "studioDelivery": "Studio photos delivered within 24 hours",
   "googleSiteVerification": "GNhd6TdC0hGKcocZM1d3khWfFkQnAgLLOqgl-1Ayqdw",
   "bingSiteVerification": "014850FA57EFD70B1FC17D6E6E6C42C7",
-  "promo": {
-    "rolling": true,
-    "windowMonths": 4,
-    "label": "September – December 2026 promo",
-    "startsText": "1 September 2026",
-    "ends": "2026-12-31T23:59:59+01:00",
-    "endsText": "31 December 2026",
-    "endedMessage": "2027 prices coming soon — message us on WhatsApp for a quote."
-  },
   "nav": [
     {
       "label": "Home",

@@ -36,7 +36,6 @@
   <meta name="twitter:description" content="{{ ogDescription or description }}">
   <meta name="twitter:image" content="{{ shareImage }}">
 
-  {# Hide promo content straight away once the promo is over, before the page paints #}
   {%- if site.ga4MeasurementId %}
   {# Google Analytics 4: loads only on the live domain, never on localhost or previews #}
   <script>
@@ -57,9 +56,8 @@
   {%- endif %}
   <script>
     document.documentElement.classList.add("js");
-    window.DP_PROMO_END = "{{ promo.ends }}";
-    window.DP_PROMO_ROLLING = {{ "true" if promo.rolling else "false" }};
-    if (!window.DP_PROMO_ROLLING && Date.now() > new Date(window.DP_PROMO_END).getTime()) document.documentElement.classList.add("promo-ended");
+    {# Campaign rules for site.js, so campaign names and dates roll over on time (docs/PROMOTIONS.md) #}
+    window.DP_PROMO = {{ promo.client | dump | safe }};
   </script>
   {%- if legacyHashRedirect %}
   {# Old flyer, brochure and WhatsApp links pointed at sections of the old one-page site #}

@@ -1,0 +1,84 @@
+{
+  "_readme": "Promotional campaigns. How to change anything here: docs/PROMOTIONS.md. Dates are Lagos time (WAT, UTC+1). Campaigns never change prices: prices live in src/_shared/prices.json.",
+
+  "firstCycleStarts": "2027-01-01",
+
+  "campaigns": [
+    {
+      "id": "new-year",
+      "name": "New Year Celebration Promo",
+      "startMonth": 1,
+      "endMonth": 4,
+      "headline": null,
+      "showCountdown": false,
+      "divisions": {}
+    },
+    {
+      "id": "mid-year",
+      "name": "Mid-Year Celebration Promo",
+      "startMonth": 5,
+      "endMonth": 8,
+      "headline": null,
+      "showCountdown": false,
+      "divisions": {}
+    },
+    {
+      "id": "end-of-year",
+      "name": "End-of-Year Celebration Promo",
+      "startMonth": 9,
+      "endMonth": 12,
+      "headline": null,
+      "showCountdown": false,
+      "divisions": {}
+    }
+  ],
+
+  "beforeFirstCycle": [
+    {
+      "id": "sep-dec-2026",
+      "label": "September – December 2026 promo",
+      "starts": "2026-09-01",
+      "ends": "2026-12-31",
+      "headline": null,
+      "showCountdown": false,
+      "brochure": false,
+      "divisions": {}
+    }
+  ],
+
+  "divisions": {
+    "weddings": {
+      "showPromo": true,
+      "showUsualPrice": true,
+      "offer": null,
+      "bonuses": []
+    },
+    "registry": {
+      "showPromo": true,
+      "showUsualPrice": false,
+      "offer": null,
+      "bonuses": [
+        {
+          "id": "frame-16x20",
+          "label": "Free 16 × 20-inch picture frame",
+          "appliesTo": ["registry-express", "registry-luxury"],
+          "active": true,
+          "onlyDuring": null,
+          "hasOwnSection": true
+        }
+      ]
+    },
+    "studio": {
+      "showPromo": false,
+      "showUsualPrice": false,
+      "offer": null,
+      "bonuses": []
+    },
+    "events": {
+      "showPromo": false,
+      "showUsualPrice": false,
+      "offer": null,
+      "bonuses": []
+    }
+  }
+}

@@ -8,10 +8,10 @@ on:
     branches: [main]
   workflow_dispatch:
   schedule:
-    # 00:15 Africa/Lagos (WAT, UTC+1) on 1 January 2027 is 23:15 UTC on 31 December 2026.
-    # Rebuilds and deploys shortly after the 2026 wedding promo concludes at midnight Lagos time.
-    - cron: '15 23 31 12 *'
-    # Daily rebuild at 23:15 UTC (00:15 WAT) to maintain metadata freshness and IndexNow updates
+    # Daily rebuild at 23:15 UTC (00:15 WAT). This also starts each promotional campaign
+    # (1 January, 1 May, 1 September) in the HTML, 15 minutes after midnight in Lagos.
+    # Before that rebuild, site.js already shows the new campaign in visitors' browsers,
+    # so the campaign switch never depends on this schedule (docs/PROMOTIONS.md).
     - cron: '15 23 * * *'
 
 permissions:
@@ -33,12 +33,17 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
+      # Stop before publishing if campaigns overlap or leave a gap, or a price was typed
+      # outside src/_shared/prices.json (docs/PROMOTIONS.md).
+      - run: npm test
       # Re-render the studio rate card so its "RATE CARD · <year>" and prices follow the
       # current year and src/_data. If Chrome or fonts fail here, the committed images are used.
       - name: Render studio rate card
         continue-on-error: true
         run: npm run rate-card
       - run: npm run build
+      - name: Check built pages for unfilled prices
+        run: node scripts/check-prices.js
       - uses: actions/upload-pages-artifact@v3
         with:
           path: _site
