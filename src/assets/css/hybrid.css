@@ -51,7 +51,8 @@
 .hx-page.hx-weddings { background: #fff; color: #111; }
 .hx-container { max-width: 1280px; margin: 0 auto; padding-left: var(--hx-gutter); padding-right: var(--hx-gutter); }
 .hx-section { padding-top: var(--hx-section); padding-bottom: var(--hx-section); }
-.hx-page h1, .hx-page h2, .hx-page h3 { color: inherit; letter-spacing: 0; }
+.hx-page :where(h1, h2, h3, h4) { color: inherit; letter-spacing: 0; font-family: var(--hx-serif); font-weight: 400; }
+body:has(> main > .hx-page) { font-family: var(--hx-sans); }
 .hx-page p { margin: 0; }
 .hx-page a { color: var(--hx-wine); }
 .hx-weddings a { color: var(--hx-bronze); }

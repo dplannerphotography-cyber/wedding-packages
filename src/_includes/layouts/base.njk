@@ -57,8 +57,9 @@
   {%- endif %}
   <script>
     document.documentElement.classList.add("js");
-    window.DP_PROMO_END = "{{ site.promo.ends }}";
-    if (Date.now() > new Date(window.DP_PROMO_END).getTime()) document.documentElement.classList.add("promo-ended");
+    window.DP_PROMO_END = "{{ promo.ends }}";
+    window.DP_PROMO_ROLLING = {{ "true" if promo.rolling else "false" }};
+    if (!window.DP_PROMO_ROLLING && Date.now() > new Date(window.DP_PROMO_END).getTime()) document.documentElement.classList.add("promo-ended");
   </script>
   {%- if legacyHashRedirect %}
   {# Old flyer, brochure and WhatsApp links pointed at sections of the old one-page site #}
@@ -91,7 +92,12 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  {%- if noIconFont %}
+  {# Redesigned pages use only the Two Houses fonts #}
+  <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+  {%- else %}
   <link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Manrope:wght@400..800&family=Playfair+Display:ital,wght@0,500..800;1,400..500&family=Plus+Jakarta+Sans:ital,wght@0,400..800;1,400&display=swap" rel="stylesheet">
+  {%- endif %}
   {%- if not noIconFont %}
   {# Redesigned pages use inline SVG icons; the icon font stays for pages not yet redesigned #}
   <link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>

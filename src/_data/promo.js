@@ -1,13 +1,22 @@
-// Is the wedding promo still running at build time?
-// The deploy workflow rebuilds daily (and at 00:15 WAT on 1 January 2027), so every
-// build after the promo ends drops promo prices from the HTML, meta tags, JSON-LD and
-// llms files. The browser-side switch in base.njk/site.js covers the minutes between
-// midnight and that rebuild.
+// Wedding promo state at build time. With "rolling": true in site.json (the default),
+// a promo always runs: the current four-month window from src/_shared/promoWindow.js.
+// With "rolling": false, the fixed dates in site.json apply and the promo ends at
+// site.promo.ends (every later build then drops promo prices from the HTML).
 const site = require("./site.json");
+const { windowAt } = require("../_shared/promoWindow.js");
 
-const endsAt = new Date(site.promo.ends).getTime();
+const cfg = site.promo;
+const now = Date.now();
 
-module.exports = {
-  active: Date.now() <= endsAt,
-  endsAt
-};
+module.exports = cfg.rolling
+  ? { rolling: true, active: true, endedMessage: cfg.endedMessage, ...windowAt(now, cfg.windowMonths || 4) }
+  : {
+      rolling: false,
+      active: now <= new Date(cfg.ends).getTime(),
+      endsAt: new Date(cfg.ends).getTime(),
+      ends: cfg.ends,
+      endsText: cfg.endsText,
+      startsText: cfg.startsText,
+      label: cfg.label,
+      endedMessage: cfg.endedMessage
+    };

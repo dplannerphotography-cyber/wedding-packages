@@ -11,7 +11,7 @@ permalink: /weddings/
 
 <header class="page-hero">
   <div class="container">
-    <span class="season-badge promo-only">{{ site.promo.label | upper }}</span>
+    <span class="season-badge promo-only"><span data-promo-label>{{ promo.label | upper }}</span></span>
     <h1 class="page-title">Wedding Photographer in Ibadan — Photography &amp; Film</h1>
     <p class="page-lead">
       Specialized photography and cinematic film coverage for Yoruba traditional engagements and white weddings across Ibadan and Lagos. From our studio in Yemetu, Ibadan.
@@ -28,13 +28,13 @@ permalink: /weddings/
     <div class="urgency-box promo-only">
       <div class="urgency-message">
         <div>
-          <strong>Promo prices for bookings secured by {{ site.promo.endsText }}</strong>
+          <strong>Promo prices for bookings secured by <span data-promo-endstext>{{ promo.endsText }}</span></strong>
           <p>Dates are held first come, first served once the deposit is confirmed.</p>
         </div>
       </div>
       {% include "partials/countdown.njk" %}
     </div>
-    <p class="promo-ended-note post-promo">{{ site.promo.endedMessage }}</p>
+    <p class="promo-ended-note post-promo">{{ promo.endedMessage }}</p>
   </div>
 </header>
 
@@ -467,7 +467,7 @@ permalink: /weddings/
           </div>
           <div class="terms-item">
             <h3><span class="promo-only">Promotional Rates &amp; </span>Extras</h3>
-            <p><span class="promo-only">Promo prices apply to bookings secured from 1 September to 31 December 2026, subject to calendar availability. </span>Additional event days, express album turnaround, or extra framed portraits are quoted upon request.</p>
+            <p><span class="promo-only">Promo prices apply to bookings secured from <span data-promo-startstext>{{ promo.startsText }}</span> to <span data-promo-endstext>{{ promo.endsText }}</span>, subject to calendar availability. </span>Additional event days, express album turnaround, or extra framed portraits are quoted upon request.</p>
           </div>
         </div>
       </div>

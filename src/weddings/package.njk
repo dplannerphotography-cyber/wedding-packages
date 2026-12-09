@@ -36,14 +36,14 @@ eleventyComputed:
         {%- if pkg.popular %}
         <span class="package-flag"><i class="fa-solid fa-star" aria-hidden="true"></i> Most Popular</span>
         {%- endif %}
-        <span class="season-badge promo-only">{{ site.promo.label | upper }}</span>
+        <span class="season-badge promo-only"><span data-promo-label>{{ promo.label | upper }}</span></span>
         <h1 class="page-title">{{ pkg.fullName }}</h1>
         <p class="page-lead">{{ pkg.tagline }}</p>
       </header>
 
       <div class="package-buy">
         {% include "partials/price.njk" %}
-        <p class="promo-deadline promo-only">Promo price for bookings secured by {{ site.promo.endsText }}.</p>
+        <p class="promo-deadline promo-only">Promo price for bookings secured by <span data-promo-endstext>{{ promo.endsText }}</span>.</p>
 
         <a href="{{ bookMsg | wa }}" data-wa-post="{{ bookMsgPost | wa }}" target="_blank" rel="noopener noreferrer" class="btn btn-hero-book btn-lg btn-block">
           <i class="fa-brands fa-whatsapp" aria-hidden="true"></i> {{ bookLabel }}

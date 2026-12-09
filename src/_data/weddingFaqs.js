@@ -1,6 +1,5 @@
 // FAQs on /weddings/. Rendered as the visible accordion and as FAQPage JSON-LD, so the
 // two can never disagree. Package wording comes from src/_shared/packages.json.
-const site = require("./site.json");
 const promo = require("./promo.js");
 const packages = require("./packages.js");
 
@@ -14,8 +13,8 @@ const costAnswer = (withPrices) => {
   return (
     `DPlanner Photography offers three wedding packages: ${describe(essential)}, ${describe(classic)}, and ${describe(signature)}. ` +
     (withPrices
-      ? `The Album Collection can also be added to Essential or Classic for ${naira(addon.price)}. These promo prices apply to bookings secured by ${site.promo.endsText}.`
-      : `The Album Collection can also be added to Essential or Classic. ${site.promo.endedMessage}`)
+      ? `The Album Collection can also be added to Essential or Classic for ${naira(addon.price)}. These promo prices apply to bookings secured by ${promo.endsText}.`
+      : `The Album Collection can also be added to Essential or Classic. ${promo.endedMessage}`)
   );
 };
 

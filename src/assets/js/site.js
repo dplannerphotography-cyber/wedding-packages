@@ -3,8 +3,35 @@
   "use strict";
 
   var promoEnd = new Date(window.DP_PROMO_END || "2026-12-31T23:59:59+01:00").getTime();
+  var promoRolling = window.DP_PROMO_ROLLING === true;
+
+  /* Rolling promo: the same four-month windows as src/_shared/promoWindow.js
+     (January–April, May–August, September–December, Lagos time). If the page was built
+     in an earlier window, its promo dates are brought up to date here. */
+  var MONTHS = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+  function promoWindowAt(ms) {
+    var lagos = new Date(ms + 3600000);
+    var y = lagos.getUTCFullYear(), start = Math.floor(lagos.getUTCMonth() / 4) * 4, end = start + 3;
+    var lastDay = new Date(Date.UTC(y, end + 1, 0)).getUTCDate();
+    return {
+      endsAt: Date.UTC(y, end, lastDay, 22, 59, 59),
+      endsText: lastDay + " " + MONTHS[end] + " " + y,
+      startsText: "1 " + MONTHS[start] + " " + y,
+      label: MONTHS[start] + " – " + MONTHS[end] + " " + y + " promo"
+    };
+  }
+  function syncPromoWindow() {
+    if (!promoRolling) return;
+    var w = promoWindowAt(Date.now());
+    if (w.endsAt === promoEnd) return;
+    promoEnd = w.endsAt;
+    document.querySelectorAll("[data-promo-endstext]").forEach(function (el) { el.textContent = w.endsText; });
+    document.querySelectorAll("[data-promo-startstext]").forEach(function (el) { el.textContent = w.startsText; });
+    document.querySelectorAll("[data-promo-label]").forEach(function (el) { el.textContent = w.label.toUpperCase(); });
+  }
 
   document.addEventListener("DOMContentLoaded", function () {
+    syncPromoWindow();
     setupMobileNav();
     setupCountdowns();
     setupShareButtons();
@@ -175,6 +202,10 @@
       var left = promoEnd - Date.now();
       if (isNaN(promoEnd)) return;
 
+      if (left <= 0 && promoRolling) {
+        syncPromoWindow();
+        return;
+      }
       if (left <= 0) {
         boxes.forEach(function (box) { box.hidden = true; });
         endPromo();
