@@ -13,6 +13,7 @@
     setupAnalytics();
     setupTabs();
     setupBookBar();
+    setupStrips();
   });
 
   /* ---------- Price switcher tabs (ARIA tabs; without JS every panel shows) ---------- */
@@ -84,6 +85,28 @@
       if (e.target.matches && e.target.matches("input, select, textarea")) { typing = false; update(); }
     });
     update();
+  }
+
+  /* ---------- Selected-work filmstrip: previous/next buttons (swipe and scroll work without JS) ---------- */
+  function setupStrips() {
+    document.querySelectorAll("[data-strip]").forEach(function (strip) {
+      var section = strip.closest("section");
+      var nav = section && section.querySelector("[data-strip-nav]");
+      if (!nav) return;
+      var prev = nav.querySelector("[data-strip-prev]"), next = nav.querySelector("[data-strip-next]");
+      var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      function step(dir) { strip.scrollBy({ left: dir * strip.clientWidth * 0.8, behavior: reduce ? "auto" : "smooth" }); }
+      function update() {
+        prev.disabled = strip.scrollLeft <= 2;
+        next.disabled = strip.scrollLeft + strip.clientWidth >= strip.scrollWidth - 2;
+      }
+      prev.addEventListener("click", function () { step(-1); });
+      next.addEventListener("click", function () { step(1); });
+      strip.addEventListener("scroll", update, { passive: true });
+      window.addEventListener("resize", update);
+      nav.hidden = false;
+      update();
+    });
   }
 
   /* ---------- Google Maps embed: load only when scrolled near (all screen sizes) ---------- */
@@ -189,6 +212,7 @@
     if (/creative portrait/i.test(t)) return "Creative Portrait";
     if (/studio session/i.test(t)) return "Studio Session";
     if (/night shoot/i.test(t)) return "Night Shoot";
+    if (/dplanner events/i.test(t)) return "Event";
     if (/birthday/i.test(t)) return "Birthday";
     var reg = t.match(/registry (essential|express|classic|luxury)/i);
     if (reg) return "Registry " + reg[1].charAt(0).toUpperCase() + reg[1].slice(1).toLowerCase();

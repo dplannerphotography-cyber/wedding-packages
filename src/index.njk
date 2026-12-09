@@ -7,9 +7,9 @@ permalink: /
 legacyHashRedirect: true
 noIconFont: true
 preloadImage:
-  src: /assets/photos/white-wedding-bride-full-length-800.webp
-  srcset: "/assets/photos/white-wedding-bride-full-length-800.webp 800w, /assets/photos/white-wedding-bride-full-length-1600.webp 1600w"
-  sizes: "(max-width: 1023px) 58vw, 400px"
+  src: /assets/photos/traditional-wedding-couple-full-length-800.webp
+  srcset: "/assets/photos/traditional-wedding-couple-full-length-800.webp 800w, /assets/photos/traditional-wedding-couple-full-length-1600.webp 1600w"
+  sizes: "(max-width: 767px) 96vw, 50vw"
 bookBar:
   label: "Check my date on WhatsApp"
   message: "Hello DPlanner Photography! I'd like to check availability. I'll share my date and venue here."
@@ -18,160 +18,170 @@ bookBar:
 ---
 {%- from "partials/icons.njk" import icon -%}
 {%- set checkDateMsg = "Hello DPlanner Photography! I'd like to check availability. I'll share my date and venue here." %}
-{%- set rwFeatured = registry.packages | selectattr("featured") | first %}
-{%- set registryWa = "Hello DPlanner Weddings. I’m planning a registry wedding on [date] at [registry or venue]. Are you available for photography?" %}
+{%- set weddingDateMsg = "Hello DPlanner Weddings! I'd like to check if my wedding date is available. I'll share the date and venue here." %}
+{%- set studioMsg = "Hello DPlanner Photography! I'd like to book a studio session at your Yemetu studio. My preferred date is: " %}
+{%- set eventMsg = "Hello DPlanner Events! I'd like a quote for event photography or video. The event, date and venue are: " %}
 <div class="hx-page">
 
-<section class="hx-container hx-hero" aria-labelledby="home-title">
-  <figure class="hx-hero-photos">
-    <img class="hx-hero-main" src="/assets/photos/white-wedding-bride-full-length-800.webp" srcset="/assets/photos/white-wedding-bride-full-length-800.webp 800w, /assets/photos/white-wedding-bride-full-length-1600.webp 1600w" sizes="(max-width: 1023px) 58vw, 400px" width="800" height="1200" alt="Bride in a lace wedding gown holding a white bouquet, photographed by DPlanner Photography" fetchpriority="high" decoding="async">
-    <div class="hx-hero-side">
-      <img src="/assets/photos/traditional-wedding-couple-800.webp" srcset="/assets/photos/traditional-wedding-couple-800.webp 800w, /assets/photos/traditional-wedding-couple-1600.webp 1600w" sizes="(max-width: 1023px) 38vw, 270px" width="800" height="1200" alt="Traditional wedding couple in brown aso-oke with coral beads" decoding="async">
-      <img src="/assets/photos/white-wedding-couple-portrait-800.webp" srcset="/assets/photos/white-wedding-couple-portrait-800.webp 800w, /assets/photos/white-wedding-couple-portrait-1600.webp 1600w" sizes="(max-width: 1023px) 38vw, 270px" width="800" height="1200" alt="Bride and groom standing together at their white wedding" decoding="async">
-    </div>
-  </figure>
-
-  <div class="hx-hero-copy">
-    <p class="hx-eyebrow">DPlanner Photography &middot; Yemetu studio</p>
-    <h1 id="home-title" class="hx-h1">Professional Photography in Ibadan</h1>
+<section class="hx-intro hx-container" aria-labelledby="home-title">
+  <h1 id="home-title" class="hx-h1">Professional Photography in Ibadan</h1>
+  <div class="hx-intro-copy">
     <p class="hx-tagline">Photographs your family will frame.</p>
-    <p class="hx-lead">Weddings, court and registry ceremonies, and studio portraits, shot from our studio in Yemetu, across Ibadan and Lagos, and nationwide on request.</p>
-    <div class="hx-hero-actions">
-      <a href="{{ checkDateMsg | wa }}" class="hx-btn hx-btn--wine" target="_blank" rel="noopener noreferrer" data-source-page="home_hero" data-bookbar-trigger>{{ icon("whatsapp") }} Check my date on WhatsApp</a>
-      <a href="#prices" class="hx-link">Compare prices &rarr;</a>
-    </div>
-    <p class="hx-trust">Rated <a href="{{ site.googleUrl }}" target="_blank" rel="noopener noreferrer"><b>{{ site.rating.value }} on Google</b></a> &middot; 50% deposit secures your date &middot; Studio open daily</p>
+    <p class="hx-body">Photography and film from our Yemetu studio, for weddings, portraits and events across Ibadan and Lagos, and nationwide on request.</p>
   </div>
 </section>
 
-{%- if registry.promo.active %}
-<div class="hx-container" style="padding-bottom:56px">
-  <a class="hx-promo-line" href="/registry-weddings/#frame-offer">
-    <span class="hx-promo-label">DPLANNER WEDDINGS</span>
-    <span>Court &amp; Registry: a <b>free 16 &times; 20-inch frame</b> with Registry Express and Registry Luxury, for a limited time</span>
-    <span class="hx-promo-go">See registry packages &rarr;</span>
-  </a>
+{#- The two houses: DPlanner Weddings and DPlanner Studio -#}
+<div class="hx-houses">
+  <section class="hx-house hx-house--wd" aria-labelledby="house-wd-title">
+    <img src="/assets/photos/traditional-wedding-couple-full-length-800.webp" srcset="/assets/photos/traditional-wedding-couple-full-length-800.webp 800w, /assets/photos/traditional-wedding-couple-full-length-1600.webp 1600w" sizes="(max-width: 767px) 96vw, 50vw" width="800" height="1200" style="object-position:50% 28%" alt="Traditional wedding couple in matching brown aso-oke and coral beads, photographed by DPlanner Weddings" fetchpriority="high" decoding="async">
+    <p class="hx-house-badge">DPlanner Weddings</p>
+    <div class="hx-house-txt">
+      <h2 id="house-wd-title" class="hx-house-name">Weddings, court and registry</h2>
+      <p class="hx-house-what"><span class="promo-only">Traditional and white weddings from {{ (packages | first).price | naira }} until {{ site.promo.endsText }}. </span><span class="post-promo">Traditional and white weddings, pre-wedding shoots and wedding films. </span>Court and registry ceremonies from {{ registry.startingPrice | naira }}.</p>
+      <div class="hx-house-go">
+        <a href="{{ weddingDateMsg | wa }}" class="hx-btn hx-btn--gold" target="_blank" rel="noopener noreferrer" data-source-page="home_hero_weddings" data-bookbar-trigger>{{ icon("whatsapp") }} Check my wedding date</a>
+        <a href="#prices" class="hx-btn hx-btn--ghost-gold">Wedding prices</a>
+      </div>
+    </div>
+  </section>
+  <section class="hx-house hx-house--st" aria-labelledby="house-st-title">
+    <img src="/assets/portfolio/studio-portrait-03.webp" srcset="/assets/portfolio/studio-portrait-03.webp 800w, /assets/portfolio/studio-portrait-03-lg.webp 1280w" sizes="(max-width: 767px) 96vw, 50vw" width="800" height="1000" style="object-position:50% 30%" alt="Studio portrait of a smiling woman seated in an armchair at the DPlanner studio in Yemetu" decoding="async">
+    <p class="hx-house-badge">DPlanner Studio</p>
+    <div class="hx-house-txt">
+      <h2 id="house-st-title" class="hx-house-name">Studio, portraits and family</h2>
+      <p class="hx-house-what">Creative portraits from {{ 3000 | naira }} a picture and studio sessions from {{ 20000 | naira }}, delivered within 24 hours.</p>
+      <div class="hx-house-go">
+        <a href="{{ studioMsg | wa }}" class="hx-btn hx-btn--white" target="_blank" rel="noopener noreferrer" data-source-page="home_hero_studio">{{ icon("whatsapp") }} Book the studio</a>
+        <a href="/studio-prices/" class="hx-btn hx-btn--ghost-light">Studio prices</a>
+      </div>
+    </div>
+  </section>
 </div>
-{%- endif %}
+<p class="hx-trustline hx-container"><a href="{{ site.googleUrl }}" target="_blank" rel="noopener noreferrer"><b>Rated {{ site.rating.value }} on Google</b></a><span>Studio open every day in Yemetu</span><span>A 50% deposit secures your date</span></p>
 
-<section class="hx-container hx-stack hx-gap-28" style="padding-bottom:var(--hx-section)" aria-labelledby="home-services-heading">
-  <h2 id="home-services-heading" class="hx-h2">What would you like photographed?</h2>
-  <div class="hx-tiles">
-    <a class="hx-tile" href="/weddings/">
-      <span class="hx-tile-media">
-        <img src="/assets/photos/traditional-wedding-couple-full-length-800.webp" srcset="/assets/photos/traditional-wedding-couple-full-length-800.webp 800w, /assets/photos/traditional-wedding-couple-full-length-1600.webp 1600w" sizes="(max-width: 1023px) 46vw, 300px" width="800" height="1200" alt="Traditional wedding couple in matching brown aso-oke, full length" loading="lazy" decoding="async">
-        <span class="hx-badge-weddings">DPLANNER WEDDINGS</span>
-      </span>
-      <b>Weddings</b>
-      <span class="hx-tile-meta"><span class="promo-only">Traditional and white &middot; from {{ (packages | first).price | naira }} until {{ site.promo.endsText }}</span><span class="post-promo">Traditional and white &middot; {{ site.promo.endedMessage }}</span></span>
-    </a>
-    <a class="hx-tile" href="/registry-weddings/">
-      <span class="hx-tile-media">
-        <img src="/assets/photos/signing-marriage-register-800.webp" srcset="/assets/photos/signing-marriage-register-800.webp 800w, /assets/photos/signing-marriage-register-1600.webp 1600w" sizes="(max-width: 1023px) 46vw, 300px" width="800" height="534" style="object-position:62% 50%" alt="Bride signing the marriage register at a church wedding, with the groom beside her" loading="lazy" decoding="async">
-        <span class="hx-badge-weddings">DPLANNER WEDDINGS</span>
-      </span>
-      <b>Court &amp; Registry Weddings</b>
-      <span class="hx-tile-meta">Four packages &middot; from {{ registry.startingPrice | naira }}</span>
-    </a>
-    <a class="hx-tile" href="/studio-prices/">
-      <span class="hx-tile-media">
-        <img src="/assets/portfolio/studio-portrait-01.webp" srcset="/assets/portfolio/studio-portrait-01.webp 800w, /assets/portfolio/studio-portrait-01-lg.webp 1280w" sizes="(max-width: 1023px) 46vw, 300px" width="800" height="1000" alt="Studio portrait of a woman in a white draped dress at the Yemetu studio" loading="lazy" decoding="async">
-      </span>
-      <b>Studio &amp; Portraits</b>
-      <span class="hx-tile-meta">From {{ 3000 | naira }} per picture &middot; 24h delivery</span>
-    </a>
-    <a class="hx-tile" href="/photography/#services">
-      <span class="hx-tile-media">
-        <img src="/assets/portfolio/family-01.webp" srcset="/assets/portfolio/family-01.webp 800w, /assets/portfolio/family-01-lg.webp 1280w" sizes="(max-width: 1023px) 46vw, 300px" width="800" height="1000" alt="Mother and two children in matching blue print outfits, family studio portrait" loading="lazy" decoding="async">
-      </span>
-      <b>Birthdays, Family &amp; Events</b>
-      <span class="hx-tile-meta">Message us for a quote</span>
-    </a>
+{#- The three divisions -#}
+<section class="hx-container hx-section" aria-labelledby="home-divisions-heading">
+  <div class="hx-head-row">
+    <h2 id="home-divisions-heading" class="hx-h2">Studio, weddings and events</h2>
+    <p class="hx-body hx-head-note">Three teams under one roof, from a passport photo to a full wedding film.</p>
   </div>
-  <p class="hx-small">Court &amp; Registry photo: a couple signing the marriage register at a church wedding we photographed.</p>
+  <div class="hx-divisions">
+    <article class="hx-division">
+      <a href="/photography/" class="hx-division-media" tabindex="-1" aria-hidden="true"><img src="/assets/portfolio/children-05.webp" srcset="/assets/portfolio/children-05.webp 800w, /assets/portfolio/children-05-lg.webp 1280w" sizes="(max-width: 767px) 92vw, 30vw" width="800" height="1000" alt="" loading="lazy" decoding="async"></a>
+      <h3 class="hx-division-name"><a href="/photography/">DPlanner Studio</a></h3>
+      <p class="hx-division-what">Studio portraits, birthdays, children, families, lifestyle and passport photographs, at our Yemetu studio.</p>
+      <p class="hx-division-links"><a href="/photography/" class="hx-link">Studio &amp; portraits</a><a href="/studio-prices/" class="hx-link">Studio prices</a></p>
+    </article>
+    <article class="hx-division">
+      <a href="/weddings/" class="hx-division-media" tabindex="-1" aria-hidden="true"><img src="/assets/photos/white-wedding-couple-portrait-800.webp" srcset="/assets/photos/white-wedding-couple-portrait-800.webp 800w, /assets/photos/white-wedding-couple-portrait-1600.webp 1600w" sizes="(max-width: 767px) 92vw, 30vw" width="800" height="1200" style="object-position:50% 30%" alt="" loading="lazy" decoding="async"></a>
+      <h3 class="hx-division-name"><a href="/weddings/">DPlanner Weddings</a></h3>
+      <p class="hx-division-what">Traditional and white weddings, pre-wedding shoots, court and registry weddings, and wedding films.</p>
+      <p class="hx-division-links"><a href="/weddings/" class="hx-link">Wedding packages</a><a href="/registry-weddings/" class="hx-link">Court &amp; Registry Weddings</a></p>
+    </article>
+    <article class="hx-division" id="events">
+      <a href="{{ eventMsg | wa }}" class="hx-division-media" tabindex="-1" aria-hidden="true" target="_blank" rel="noopener noreferrer" data-source-page="home_events_photo"><img src="/assets/portfolio/birthdays-milestones-02.webp" srcset="/assets/portfolio/birthdays-milestones-02.webp 800w, /assets/portfolio/birthdays-milestones-02-lg.webp 1280w" sizes="(max-width: 767px) 92vw, 30vw" width="800" height="1000" alt="" loading="lazy" decoding="async"></a>
+      <h3 class="hx-division-name">DPlanner Events</h3>
+      <p class="hx-division-what">Birthdays, naming ceremonies, burial ceremonies, anniversaries, corporate events and event videography. Quoted for your date and venue.</p>
+      <p class="hx-division-links"><a href="{{ eventMsg | wa }}" class="hx-link" target="_blank" rel="noopener noreferrer" data-source-page="home_events">Ask for an event quote</a></p>
+    </article>
+  </div>
 </section>
 
-{#- Price switcher: every panel is in the HTML, so prices are readable without JavaScript -#}
-<section class="hx-band" id="prices" aria-labelledby="home-prices-heading">
-  <div class="hx-container hx-section hx-stack hx-gap-24" data-tabs>
-    <div class="hx-head-row">
-      <div class="hx-stack hx-gap-8">
-        <p class="hx-eyebrow">Clear prices</p>
-        <h2 id="home-prices-heading" class="hx-h2">Find your package</h2>
-      </div>
-      <div class="hx-tabs" role="tablist" aria-label="Choose a service">
-        <button type="button" role="tab" class="hx-tab" id="tab-weddings" aria-controls="panel-weddings" aria-selected="true">Weddings</button>
-        <button type="button" role="tab" class="hx-tab" id="tab-registry" aria-controls="panel-registry" aria-selected="false" tabindex="-1">Court &amp; Registry</button>
-        <button type="button" role="tab" class="hx-tab" id="tab-studio" aria-controls="panel-studio" aria-selected="false" tabindex="-1">Studio</button>
-      </div>
+{#- Selected work: a swipeable filmstrip (scroll-snap; arrow buttons added by site.js) -#}
+<section class="hx-work" aria-labelledby="home-work-heading">
+  <div class="hx-container hx-head-row">
+    <h2 id="home-work-heading" class="hx-h2">Selected work</h2>
+    <div class="hx-work-tools">
+      <a href="/photography/#portfolio" class="hx-link">View the portfolio</a>
+      <span class="hx-strip-nav" data-strip-nav hidden>
+        <button type="button" class="hx-strip-btn" data-strip-prev aria-label="Previous photos">{{ icon("prev") }}</button>
+        <button type="button" class="hx-strip-btn" data-strip-next aria-label="More photos">{{ icon("next") }}</button>
+      </span>
+    </div>
+  </div>
+  <div class="hx-strip" data-strip tabindex="0" role="region" aria-label="Selected work, scroll sideways for more photos">
+    <figure><img src="/assets/photos/white-wedding-bride-full-length-800.webp" srcset="/assets/photos/white-wedding-bride-full-length-800.webp 800w, /assets/photos/white-wedding-bride-full-length-1600.webp 1600w" sizes="340px" width="800" height="1200" alt="Bride in a lace wedding gown holding a white bouquet" loading="lazy" decoding="async"><figcaption>White wedding, bridal portrait</figcaption></figure>
+    <figure><img src="/assets/photos/signing-marriage-register-smiling-800.webp" srcset="/assets/photos/signing-marriage-register-smiling-800.webp 800w, /assets/photos/signing-marriage-register-smiling-1600.webp 1600w" sizes="760px" width="800" height="534" alt="Couple smiling while signing the marriage register at a church wedding" loading="lazy" decoding="async"><figcaption>Signing the marriage register at a church wedding</figcaption></figure>
+    <figure><img src="/assets/portfolio/children-03.webp" srcset="/assets/portfolio/children-03.webp 800w, /assets/portfolio/children-03-lg.webp 1280w" sizes="410px" width="800" height="1000" alt="Child posing beside a large number four with balloons and teddy bears, birthday studio portrait" loading="lazy" decoding="async"><figcaption>Fourth birthday, in the studio</figcaption></figure>
+    <figure><img src="/assets/photos/traditional-wedding-bride-hand-fan-800.webp" srcset="/assets/photos/traditional-wedding-bride-hand-fan-800.webp 800w, /assets/photos/traditional-wedding-bride-hand-fan-1600.webp 1600w" sizes="340px" width="800" height="1200" alt="Bride in brown aso-oke and gele holding a hand fan" loading="lazy" decoding="async"><figcaption>Traditional wedding</figcaption></figure>
+    <figure><img src="/assets/portfolio/couples-01.webp" srcset="/assets/portfolio/couples-01.webp 800w, /assets/portfolio/couples-01-lg.webp 1280w" sizes="410px" width="800" height="1000" alt="Couple in formal navy and black outfits, studio portrait" loading="lazy" decoding="async"><figcaption>Couple portrait, in the studio</figcaption></figure>
+    <figure><img src="/assets/photos/white-wedding-couple-forehead-kiss-800.webp" srcset="/assets/photos/white-wedding-couple-forehead-kiss-800.webp 800w, /assets/photos/white-wedding-couple-forehead-kiss-1600.webp 1600w" sizes="340px" width="800" height="1200" alt="Groom kissing the bride's forehead at their white wedding" loading="lazy" decoding="async"><figcaption>White wedding</figcaption></figure>
+    <figure><img src="/assets/portfolio/family-01.webp" srcset="/assets/portfolio/family-01.webp 800w, /assets/portfolio/family-01-lg.webp 1280w" sizes="410px" width="800" height="1000" alt="Mother and two children in matching blue print outfits, family studio portrait" loading="lazy" decoding="async"><figcaption>Family portrait, in the studio</figcaption></figure>
+    <figure><img src="/assets/photos/traditional-wedding-groom-portrait-800.webp" srcset="/assets/photos/traditional-wedding-groom-portrait-800.webp 800w, /assets/photos/traditional-wedding-groom-portrait-1600.webp 1600w" sizes="340px" width="800" height="1200" alt="Smiling groom in rust aso-oke and fila" loading="lazy" decoding="async"><figcaption>Traditional wedding, the groom</figcaption></figure>
+    <figure><img src="/assets/portfolio/birthdays-milestones-01.webp" srcset="/assets/portfolio/birthdays-milestones-01.webp 800w, /assets/portfolio/birthdays-milestones-01-lg.webp 1280w" sizes="410px" width="800" height="1000" alt="Young woman holding a birthday cake beside a large number 20, studio portrait" loading="lazy" decoding="async"><figcaption>Twentieth birthday, in the studio</figcaption></figure>
+    <figure><img src="/assets/portfolio/studio-portrait-02.webp" srcset="/assets/portfolio/studio-portrait-02.webp 800w, /assets/portfolio/studio-portrait-02-lg.webp 1280w" sizes="410px" width="800" height="1000" alt="Man in a green outfit seated on a stool, studio portrait with coloured light" loading="lazy" decoding="async"><figcaption>Studio portrait</figcaption></figure>
+  </div>
+</section>
+
+{#- Prices: DPlanner Weddings (wine) beside DPlanner Studio (porcelain). Every tab panel is in
+    the HTML, so prices are readable without JavaScript. -#}
+<section class="hx-pk" id="prices" aria-labelledby="home-prices-heading">
+  <h2 id="home-prices-heading" class="hx-visually-hidden">Prices</h2>
+  <div class="hx-wd" data-tabs>
+    <h3 class="hx-pk-title">DPlanner Weddings prices</h3>
+    <p class="hx-pk-sub">{{ site.deposit }}. Digital delivery with every package.</p>
+    <div class="hx-wd-tabs" role="tablist" aria-label="Wedding prices">
+      <button type="button" role="tab" class="hx-wd-tab" id="tab-registry" aria-controls="panel-registry" aria-selected="true">Court &amp; Registry</button>
+      <button type="button" role="tab" class="hx-wd-tab" id="tab-weddings" aria-controls="panel-weddings" aria-selected="false" tabindex="-1">Traditional &amp; white weddings</button>
     </div>
 
-    <div class="hx-panel" id="panel-weddings" role="tabpanel" aria-labelledby="tab-weddings">
-      <h3 class="hx-panel-title">Weddings</h3>
-      <p class="hx-small"><span class="promo-only">Promo prices for bookings made by {{ site.promo.endsText }}. </span>One-day photo and film coverage for traditional and white weddings. {{ site.deposit }}.</p>
-      <div class="hx-price-grid hx-price-grid--3">
-        {%- for pkg in packages %}{% if not pkg.isAddon %}
-        <div class="hx-price-card{% if pkg.popular %} is-featured{% endif %}">
-          <p class="hx-price-flag">{% if pkg.popular %}Most popular{% endif %}</p>
-          <h4 class="hx-price-name">{{ pkg.name }}</h4>
-          <p class="hx-price"><span class="promo-only">{{ pkg.price | naira }} <s aria-label="was {{ pkg.was | naira }}">{{ pkg.was | naira }}</s></span><span class="post-promo" style="font-size:20px">2027 prices coming soon</span></p>
-          <p class="hx-price-line">{{ pkg.tagline }}</p>
-          <a href="{{ ("Hello DPlanner Photography! I'd like to book the " + pkg.fullName + " (" + (pkg.price | naira) + "). I'll share my wedding date and venue here.") | wa }}" data-wa-post="{{ ("Hello DPlanner Photography! I'd like to book the " + pkg.fullName + ". I'll share my wedding date and venue here.") | wa }}" class="hx-btn hx-btn--wine" target="_blank" rel="noopener noreferrer" data-source-page="home_price_switcher">Book {{ pkg.name }}</a>
-        </div>
-        {%- endif %}{% endfor %}
-      </div>
-      <a href="/weddings/" class="hx-link">See full wedding packages &rarr;</a>
-    </div>
-
-    <div class="hx-panel hx-panel--dark" id="panel-registry" role="tabpanel" aria-labelledby="tab-registry">
-      <h3 class="hx-panel-title">Court &amp; Registry</h3>
-      <p class="hx-small">DPlanner Weddings &middot; court and registry coverage in Ibadan, digital delivery, 50% deposit.</p>
-      <div class="hx-price-grid">
+    <div class="hx-panel" id="panel-registry" role="tabpanel" aria-labelledby="tab-registry">
+      <h4 class="hx-panel-title">Court &amp; Registry</h4>
+      <div class="hx-wd-grid">
         {%- for pkg in registry.packages %}
         {%- set hasPromo = registry.promo.active and pkg.promoFrame %}
         {%- set bookMsg = "Hello DPlanner Weddings. I’d like to book " + pkg.name + " (" + (pkg.price | naira) + ")" + (" with the free 16 × 20-inch frame promo bonus" if hasPromo else "") + " for my registry wedding on [date] at [registry]." %}
-        <div class="hx-price-card{% if pkg.featured %} is-featured{% endif %}">
-          <p class="hx-price-flag">{% if pkg.featured %}Featured{% if hasPromo %} &middot; free frame{% endif %}{% elif hasPromo %}Free frame{% endif %}</p>
-          <h4 class="hx-price-name">{{ pkg.name }}</h4>
-          <p class="hx-price">{{ pkg.price | naira }}</p>
-          <p class="hx-price-line">{{ pkg.duration }} &middot; {{ pkg.edited }} edited pictures</p>
-          <a href="{{ bookMsg | wa }}" class="hx-btn hx-btn--gold" target="_blank" rel="noopener noreferrer" data-source-page="home_registry_band">Book {{ pkg.name }}</a>
+        <div class="hx-wd-card{% if pkg.featured %} is-featured{% endif %}">
+          <p class="hx-wd-name">{{ pkg.name }}{% if pkg.featured %}<small>Featured</small>{% endif %}</p>
+          <p class="hx-wd-price">{{ pkg.price | naira }}</p>
+          <p class="hx-wd-in">{{ pkg.duration }}, {{ pkg.edited }} edited pictures{% if hasPromo %}, free frame{% endif %}</p>
+          <a href="{{ bookMsg | wa }}" class="hx-wd-book" target="_blank" rel="noopener noreferrer" data-source-page="home_registry_band">Book {{ pkg.name }}</a>
         </div>
         {%- endfor %}
       </div>
-      <a href="/registry-weddings/#packages" class="hx-link">Compare everything each registry package includes &rarr;</a>
+      <a href="/registry-weddings/#packages" class="hx-btn hx-btn--gold">Compare registry packages</a>
     </div>
 
-    <div class="hx-panel" id="panel-studio" role="tabpanel" aria-labelledby="tab-studio">
-      <h3 class="hx-panel-title">Studio</h3>
-      <p class="hx-small">At our Yemetu studio. {{ site.studioDeposit }}.</p>
-      <div class="hx-price-grid hx-price-grid--3">
-        {%- for pkg in studio_packages %}
-        <div class="hx-price-card">
-          <p class="hx-price-flag">{{ pkg.priceUnit }}</p>
-          <h4 class="hx-price-name">{{ pkg.name }}</h4>
-          <p class="hx-price">{{ pkg.price | naira }}</p>
-          <p class="hx-price-line">{{ pkg.tagline }} Delivered {{ pkg.turnaround | lower }}.</p>
-          <a href="{{ pkg.waMessage | wa }}" class="hx-btn hx-btn--wine" target="_blank" rel="noopener noreferrer" data-source-page="home_price_switcher">Book {{ pkg.name }}</a>
+    <div class="hx-panel" id="panel-weddings" role="tabpanel" aria-labelledby="tab-weddings">
+      <h4 class="hx-panel-title">Traditional &amp; white weddings</h4>
+      <p class="hx-wd-note"><span class="promo-only">Promo prices for bookings made by {{ site.promo.endsText }}. </span>One-day photo and film coverage.</p>
+      <div class="hx-wd-grid hx-wd-grid--3">
+        {%- for pkg in packages %}{% if not pkg.isAddon %}
+        <div class="hx-wd-card{% if pkg.popular %} is-featured{% endif %}">
+          <p class="hx-wd-name">{{ pkg.name }}{% if pkg.popular %}<small>Most popular</small>{% endif %}</p>
+          <p class="hx-wd-price"><span class="promo-only">{{ pkg.price | naira }} <s aria-label="was {{ pkg.was | naira }}">{{ pkg.was | naira }}</s></span><span class="post-promo hx-wd-soon">2027 prices coming soon</span></p>
+          <p class="hx-wd-in">{{ pkg.tagline }}</p>
+          <a href="{{ ("Hello DPlanner Photography! I'd like to book the " + pkg.fullName + " (" + (pkg.price | naira) + "). I'll share my wedding date and venue here.") | wa }}" data-wa-post="{{ ("Hello DPlanner Photography! I'd like to book the " + pkg.fullName + ". I'll share my wedding date and venue here.") | wa }}" class="hx-wd-book" target="_blank" rel="noopener noreferrer" data-source-page="home_price_switcher">Book {{ pkg.name }}</a>
         </div>
-        {%- endfor %}
+        {%- endif %}{% endfor %}
       </div>
-      <a href="/studio-prices/" class="hx-link">See the full studio price list &rarr;</a>
+      <a href="/weddings/" class="hx-btn hx-btn--gold">See full wedding packages</a>
     </div>
-  </div>
-</section>
 
-<section class="hx-container hx-section hx-stack hx-gap-28" aria-labelledby="home-work-heading">
-  <div class="hx-head-row">
-    <h2 id="home-work-heading" class="hx-h2">Recent work</h2>
-    <a href="/photography/#portfolio" class="hx-link">See the portfolio &rarr;</a>
+    {%- if registry.promo.active %}
+    {%- set frameImg = registry.promo.images | first %}
+    <a class="hx-wd-frame" href="/registry-weddings/#frame-offer">
+      <img src="{{ frameImg.src }}" width="{{ frameImg.width }}" height="{{ frameImg.height }}" alt="" loading="lazy" decoding="async">
+      <span><b>A free 16 &times; 20-inch frame</b> with Registry Express and Registry Luxury, for a limited time. <u>About the offer</u></span>
+    </a>
+    {%- endif %}
   </div>
-  <div class="hx-gallery">
-    <img class="g-tall" src="/assets/photos/white-wedding-couple-forehead-kiss-800.webp" srcset="/assets/photos/white-wedding-couple-forehead-kiss-800.webp 800w, /assets/photos/white-wedding-couple-forehead-kiss-1600.webp 1600w" sizes="(max-width: 1023px) 46vw, 300px" width="800" height="1200" alt="Groom kissing the bride's forehead at their white wedding" loading="lazy" decoding="async">
-    <img class="g-wide" src="/assets/photos/signing-marriage-register-smiling-800.webp" srcset="/assets/photos/signing-marriage-register-smiling-800.webp 800w, /assets/photos/signing-marriage-register-smiling-1600.webp 1600w" sizes="(max-width: 1023px) 92vw, 600px" width="800" height="534" alt="Couple smiling while signing the marriage register at a church wedding" loading="lazy" decoding="async">
-    <img class="g-tall" src="/assets/photos/traditional-wedding-bride-hand-fan-800.webp" srcset="/assets/photos/traditional-wedding-bride-hand-fan-800.webp 800w, /assets/photos/traditional-wedding-bride-hand-fan-1600.webp 1600w" sizes="(max-width: 1023px) 46vw, 300px" width="800" height="1200" alt="Bride in brown aso-oke and gele holding a hand fan" loading="lazy" decoding="async">
-    <img src="/assets/photos/white-wedding-couple-seated-800.webp" srcset="/assets/photos/white-wedding-couple-seated-800.webp 800w, /assets/photos/white-wedding-couple-seated-1600.webp 1600w" sizes="(max-width: 1023px) 46vw, 300px" width="800" height="1200" style="object-position:50% 30%" alt="Groom seated in a burgundy suit with the bride standing beside him" loading="lazy" decoding="async">
-    <img src="/assets/photos/traditional-wedding-groom-portrait-800.webp" srcset="/assets/photos/traditional-wedding-groom-portrait-800.webp 800w, /assets/photos/traditional-wedding-groom-portrait-1600.webp 1600w" sizes="(max-width: 1023px) 46vw, 300px" width="800" height="1200" style="object-position:50% 25%" alt="Smiling groom in rust aso-oke and fila" loading="lazy" decoding="async">
+
+  <div class="hx-st">
+    <h3 class="hx-pk-title">DPlanner Studio prices</h3>
+    <p class="hx-pk-sub">At our Yemetu studio. {{ site.studioDeposit }}.</p>
+    <ul class="hx-st-list">
+      {%- for pkg in studio_packages %}
+      <li>
+        <span class="hx-st-name"><b>{{ pkg.name }}</b><small>{{ pkg.priceUnit | capitalize }}, delivered {{ pkg.turnaround | lower }}</small></span>
+        <span class="hx-st-price">{{ pkg.price | naira }}</span>
+        <a href="{{ pkg.waMessage | wa }}" class="hx-st-book" target="_blank" rel="noopener noreferrer" data-source-page="home_price_switcher">Book<span class="hx-visually-hidden"> {{ pkg.name }}</span></a>
+      </li>
+      {%- endfor %}
+    </ul>
+    <p class="hx-st-links"><a href="/studio-prices/" class="hx-link">Full studio price list</a><a href="/assets/studio-prices.jpg" download="DPlanner-Studio-Prices.jpg" class="hx-link">Download the price list</a></p>
+    <img class="hx-st-photo" src="/assets/portfolio/studio-portrait-01.webp" srcset="/assets/portfolio/studio-portrait-01.webp 800w, /assets/portfolio/studio-portrait-01-lg.webp 1280w" sizes="(max-width: 1023px) 92vw, 36vw" width="800" height="1000" alt="Studio portrait of a woman in a white draped dress at the Yemetu studio" loading="lazy" decoding="async">
   </div>
 </section>
 
@@ -179,12 +189,12 @@ bookBar:
 <section class="hx-dark" aria-labelledby="home-reviews-heading">
   <div class="hx-container hx-section hx-stack hx-gap-28">
     <div class="hx-head-row">
-      <div class="hx-stack hx-gap-8"><p class="hx-eyebrow">Client reviews</p><h2 id="home-reviews-heading" class="hx-h2">{{ site.rating.value }} on Google</h2></div>
-      <a href="{{ site.googleUrl }}" class="hx-link" target="_blank" rel="noopener noreferrer">Read every review on Google &rarr;</a>
+      <h2 id="home-reviews-heading" class="hx-h2">{{ site.rating.value }} on Google</h2>
+      <a href="{{ site.googleUrl }}" class="hx-link" target="_blank" rel="noopener noreferrer">Read every review on Google</a>
     </div>
     <div class="hx-price-grid hx-price-grid--3">
       {%- for t in testimonials %}
-      <blockquote class="hx-stack hx-gap-16" style="margin:0;border:1px solid #3A332B;padding:26px"><p class="hx-tagline" style="color:inherit;font-size:20px">&ldquo;{{ t.quote }}&rdquo;</p><footer class="hx-small" style="color:#BFB3A3">{{ t.name }}{% if t.service %} &middot; {{ t.service }}{% endif %}{% if t.month %} &middot; {{ t.month }}{% endif %}</footer></blockquote>
+      <blockquote class="hx-stack hx-gap-16" style="margin:0;border:1px solid rgba(220,195,148,.3);padding:26px"><p class="hx-tagline" style="color:inherit">&ldquo;{{ t.quote }}&rdquo;</p><footer class="hx-small" style="color:var(--hx-on-dark-quiet)">{{ t.name }}{% if t.service %}, {{ t.service }}{% endif %}{% if t.month %}, {{ t.month }}{% endif %}</footer></blockquote>
       {%- endfor %}
     </div>
   </div>
@@ -193,38 +203,41 @@ bookBar:
 
 {%- if team.photos.length and team.intro %}
 <section class="hx-container hx-section hx-visit" aria-labelledby="home-team-heading">
-  <div class="hx-gallery">
-    {%- for p in team.photos %}<img{% if loop.first %} class="g-tall"{% endif %} src="{{ p.src }}" width="{{ p.width }}" height="{{ p.height }}" alt="{{ p.alt }}" loading="lazy" decoding="async">{% endfor %}
+  <div class="hx-divisions">
+    {%- for p in team.photos %}<img src="{{ p.src }}" width="{{ p.width }}" height="{{ p.height }}" alt="{{ p.alt }}" loading="lazy" decoding="async">{% endfor %}
   </div>
   <div class="hx-stack hx-gap-16">
-    <p class="hx-eyebrow">Behind the camera</p>
     <h2 id="home-team-heading" class="hx-h2">Meet the photographer, the team and the studio</h2>
     <p class="hx-body">{{ team.intro }}</p>
   </div>
 </section>
 {%- endif %}
 
-<section class="hx-sand" aria-labelledby="home-steps-heading">
-  <div class="hx-container hx-section hx-stack hx-gap-28">
-    <h2 id="home-steps-heading" class="hx-h2" style="text-align:center">Booking takes three steps</h2>
-    <ol class="hx-steps">
-      <li><span class="hx-step-num" aria-hidden="true">1</span><h3 class="hx-h3">Message us on WhatsApp</h3><p>Send your date and package. We confirm availability.</p></li>
-      <li><span class="hx-step-num" aria-hidden="true">2</span><h3 class="hx-h3">Pay a 50% deposit</h3><p>The non-refundable deposit secures your date. The balance is due before final delivery.</p></li>
-      <li><span class="hx-step-num" aria-hidden="true">3</span><h3 class="hx-h3">We shoot and deliver</h3><p>Edited pictures arrive within your package's delivery time.</p></li>
-    </ol>
-    <a href="{{ site.enquiryMessage | wa }}" class="hx-btn hx-btn--wine" style="align-self:center" target="_blank" rel="noopener noreferrer" data-source-page="home_booking_steps">{{ icon("whatsapp") }} Chat on WhatsApp</a>
+<section class="hx-container hx-book" aria-labelledby="home-book-heading">
+  <div>
+    <h2 id="home-book-heading" class="hx-h2">Book in one message</h2>
+    <p class="hx-body">Tell us the date and what you'd like photographed. We confirm availability and your package on WhatsApp.</p>
+    <div class="hx-book-ctas">
+      <a href="{{ weddingDateMsg | wa }}" class="hx-btn hx-btn--wine" target="_blank" rel="noopener noreferrer" data-source-page="home_booking_weddings">{{ icon("whatsapp") }} Check my wedding date</a>
+      <a href="{{ studioMsg | wa }}" class="hx-btn hx-btn--ink" target="_blank" rel="noopener noreferrer" data-source-page="home_booking_studio">{{ icon("whatsapp") }} Book the studio</a>
+      <a href="{{ eventMsg | wa }}" class="hx-btn hx-btn--outline" target="_blank" rel="noopener noreferrer" data-source-page="home_booking_events">{{ icon("whatsapp") }} Ask about an event</a>
+    </div>
   </div>
+  <ol class="hx-book-steps">
+    <li><b>Send your date and what you need</b><span>One WhatsApp message is enough. We confirm availability.</span></li>
+    <li><b>Pay a 50% deposit</b><span>The non-refundable deposit secures your date. The balance is due before final delivery.</span></li>
+    <li><b>We photograph and deliver</b><span>Edited pictures arrive within your package's delivery time.</span></li>
+  </ol>
 </section>
 
-<section class="hx-container hx-section" id="contact" aria-labelledby="home-contact-heading">
-  <div class="hx-visit">
+<section class="hx-sand" id="contact" aria-labelledby="home-contact-heading">
+  <div class="hx-container hx-section hx-visit">
     <div class="hx-stack hx-gap-16">
-      <p class="hx-eyebrow">Directions &amp; location</p>
       <h2 id="home-contact-heading" class="hx-h2">Visit our Yemetu studio</h2>
-      <p class="hx-body">Conveniently located in Yemetu, central Ibadan, for studio portraits and portrait sessions.</p>
+      <p class="hx-body">In Yemetu, central Ibadan, for studio portraits, family sessions and consultations.</p>
       <div class="hx-visit-links">
-        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=DPLANNER+PHOTOGRAPHY,+82+De+ACE+HALL,+beside+Turaya+Food+Canteen,+Yemetu,+Ibadan,+Oyo+State" class="hx-link" target="_blank" rel="noopener noreferrer">Get driving directions &rarr;</a>
-        <a href="{{ site.googleUrl }}" class="hx-link" target="_blank" rel="noopener noreferrer">Open in Google Maps &rarr;</a>
+        <a href="https://www.google.com/maps/dir/?api=1&amp;destination=DPLANNER+PHOTOGRAPHY,+82+De+ACE+HALL,+beside+Turaya+Food+Canteen,+Yemetu,+Ibadan,+Oyo+State" class="hx-link" target="_blank" rel="noopener noreferrer">Get driving directions</a>
+        <a href="{{ site.googleUrl }}" class="hx-link" target="_blank" rel="noopener noreferrer">Open in Google Maps</a>
       </div>
     </div>
     <dl>
@@ -237,12 +250,12 @@ bookBar:
   </div>
 </section>
 
-<section class="hx-container hx-guides" aria-labelledby="home-guides-heading" style="border-top:1px solid var(--hx-line)">
+<section class="hx-container hx-guides" aria-labelledby="home-guides-heading">
   <h2 id="home-guides-heading">Planning guides</h2>
   <a href="/blog/planning-a-court-wedding-in-ibadan/">Planning a court wedding in Ibadan</a>
   <a href="/blog/how-much-does-wedding-photography-cost-in-ibadan-2026/">How much does wedding photography cost in Ibadan?</a>
   <a href="/blog/traditional-engagement-photography-oyo-state/">Traditional engagement photography in Oyo State</a>
-  <a href="/blog/" class="hx-link">All guides &rarr;</a>
+  <a href="/blog/" class="hx-link">All guides</a>
 </section>
 
 </div>
