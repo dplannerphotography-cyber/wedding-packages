@@ -37,11 +37,11 @@ Based on typical market ranges across Oyo State, wedding photography and film pr
 ### Tier 2: Established Professional Studio (Typical range: ₦180,000 – ₦350,000)
 - **What is typically included**: Professional crew coverage sized to the celebration, dedicated cinema coverage for highlight films, professional lighting for evening receptions, color-graded high-resolution galleries, and framed wall portraits.
 - **Why it is the sweet spot**: This tier represents the best balance of artistic excellence, verified equipment redundancy, and reliable contractual delivery timelines.
-- **DPlanner Packages**: Our **Essential Package** (one-day photo and film coverage, ceremony and reception, couple and family portraits, and digital delivery){% promo %} is **₦180,000** (promotional rate, was ₦200,000){% endpromo %}. Our most popular **Classic Package** (everything in Essential plus prep coverage, cinematic highlight film, 12×16 framed portrait, and social reel){% promo %} is **₦250,000** (was ₦300,000){% endpromo %}.{% promo %}{% endpromo %}{% postpromo %} {{ promo.endedMessage }}{% endpostpromo %}
+- **DPlanner Packages**: Our **Essential Package** (one-day photo and film coverage, ceremony and reception, couple and family portraits, and digital delivery){% promo %} is **[[weddings.essential.price]]** (promotional rate, was [[weddings.essential.usual]]){% endpromo %}. Our most popular **Classic Package** (everything in Essential plus prep coverage, cinematic highlight film, 12×16 framed portrait, and social reel){% promo %} is **[[weddings.classic.price]]** (was [[weddings.classic.usual]]){% endpromo %}.{% promo %}{% endpromo %}{% postpromo %} {{ promo.endedMessage }}{% endpostpromo %}
 
 ### Tier 3: Luxury Heirloom Collections (Typical range: ₦450,000 – ₦1,200,000+)
 - **What is typically included**: Expanded crew coverage, handcrafted flush-mount photobook albums presented in customized briefcases, pre-wedding studio sessions, and expedited priority turnaround.
-- **DPlanner Packages**: Our **Signature Album Package**{% promo %} is **₦450,000** (promotional rate, was ₦550,000) and{% endpromo %} includes everything in Classic plus a pre-wedding studio session, a 16×20 framed portrait, priority delivery, and the full Album Collection (12×24 flush-mount synthetic photobook, 50 designed pages, in a leather presentation briefcase, mini book, and calendar).
+- **DPlanner Packages**: Our **Signature Album Package**{% promo %} is **[[weddings.signature.price]]** (promotional rate, was [[weddings.signature.usual]]) and{% endpromo %} includes everything in Classic plus a pre-wedding studio session, a 16×20 framed portrait, priority delivery, and the full Album Collection (12×24 flush-mount synthetic photobook, 50 designed pages, in a leather presentation briefcase, mini book, and calendar).
 
 ---
 
@@ -130,7 +130,7 @@ Before signing any contract or paying a deposit, **ask for the delivery turnarou
 At DPlanner Photography, our delivery timelines are:
 - **Cinematic Highlight Films**: Delivered within **1 week** after the wedding.
 - **Complete Edited Photo Galleries**: Delivered within **3–4 weeks** after the wedding.
-- **Studio Portrait Sessions**: Delivered within **24 hours** (Same-day express delivery: +₦500 per picture).
+- **Studio Portrait Sessions**: Delivered within **24 hours** (Same-day express delivery: +[[studio.expressPerPicture]] per picture).
 
 Because our studio has a dedicated editing workflow based at our physical studio in Yemetu, Ibadan, we never leave couples waiting for months.
 

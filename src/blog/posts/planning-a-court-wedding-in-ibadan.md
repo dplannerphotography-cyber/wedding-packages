@@ -30,6 +30,6 @@ At Ibadan North Marriage Registry, couples can bring their own photographer. Tel
 
 Start with four groups: the two of you, both witnesses, immediate family, and everyone together. Put any irreplaceable photo first. Agree on where to meet if the ceremony room is off limits, and make a rain plan. Before paying a photography deposit, get the coverage window, number of edited photos, and delivery date in writing.
 
-If you’re comparing photographers, see our [questions to ask an Ibadan wedding photographer](/blog/how-to-choose-a-wedding-photographer-in-ibadan/). For a civil ceremony or a separate portrait session, see our [court & registry wedding photography packages in Ibadan](/registry-weddings/), from ₦50,000.
+If you’re comparing photographers, see our [questions to ask an Ibadan wedding photographer](/blog/how-to-choose-a-wedding-photographer-in-ibadan/). For a civil ceremony or a separate portrait session, see our [court & registry wedding photography packages in Ibadan](/registry-weddings/), from [[registry.essential]].
 
 DPlanner Weddings is an independent photography business, not a marriage registration authority.

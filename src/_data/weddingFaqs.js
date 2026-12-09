@@ -18,14 +18,14 @@ const costAnswer = (withPrices) => {
   );
 };
 
-module.exports = [
+const data = require("../_shared/pricing.js").fillDeep([
   // aPost: shown by the browser from midnight until the next rebuild drops the promo answer
   promo.active
     ? { q: "How much does wedding photography cost in Ibadan with DPlanner Photography?", a: costAnswer(true), aPost: costAnswer(false) }
     : { q: "How much does wedding photography cost in Ibadan with DPlanner Photography?", a: costAnswer(false) },
   {
     q: "What is the turnaround time for wedding photos and videos?",
-    a: "Cinematic highlight films are delivered within 1 week after the wedding. Edited high-resolution wedding photos are delivered within 3–4 weeks. Studio portraits are delivered within 24 hours (with same-day express delivery available at +₦500 per picture)."
+    a: "Cinematic highlight films are delivered within 1 week after the wedding. Edited high-resolution wedding photos are delivered within 3–4 weeks. Studio portraits are delivered within 24 hours (with same-day express delivery available at +[[studio.expressPerPicture]] per picture)."
   },
   {
     q: "How do we secure our wedding date with DPlanner Photography?",
@@ -39,4 +39,6 @@ module.exports = [
     q: "Which wedding venues do you cover in Ibadan?",
     a: "We cover weddings across all parts of Ibadan and Oyo State, from major event spaces like Jogor Centre (Ring Road), Manhattan Hall (Jericho), and The Civic Centre (Idi-Ape) to church auditoriums, hotel banquet halls, and family compounds."
   }
-];
+]);
+// Assigned via a const so Node's CJS lexer doesn't treat this as a re-export of pricing.js.
+module.exports = data;

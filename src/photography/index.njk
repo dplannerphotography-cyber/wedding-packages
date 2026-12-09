@@ -1,7 +1,7 @@
 ---
 layout: layouts/base.njk
 title: "Photo Studio in Ibadan — Portraits, Birthdays & Events | DPlanner Photography"
-description: "Professional photo studio in Yemetu, Ibadan for portraits, birthdays, children and event coverage. Creative portraits ₦3,000/picture (24h delivery), studio sessions ₦20,000, outdoor night shoots ₦20,000."
+description: "Professional photo studio in Yemetu, Ibadan for portraits, birthdays, children and event coverage. Creative portraits [[studio.creative]]/picture (24h delivery), studio sessions [[studio.session]], outdoor night shoots [[studio.nightShoot]]."
 ogImage: /assets/og/home.png
 permalink: /photography/
 extraCss: /assets/css/photography.css
@@ -15,19 +15,19 @@ pageFaqs:
   - q: "How do I book a studio session, night shoot or wedding?"
     a: "A 50% deposit secures your studio session or night shoot. For weddings and major events, a 50% non-refundable deposit secures your date on our calendar. The remaining balance is due before final delivery. Bookings are confirmed directly on WhatsApp (+234 816 820 4080)."
   - q: "How quickly will I receive my edited pictures?"
-    a: "In-studio Creative Portraits and Studio Sessions are edited and delivered within 24 hours of your picture selection (same-day express delivery: +₦500 per picture). Outdoor Night Shoot pictures are delivered within 48 hours. For weddings, highlight films are delivered within 1 week, and edited wedding photos are delivered within 3–4 weeks after the wedding."
+    a: "In-studio Creative Portraits and Studio Sessions are edited and delivered within 24 hours of your picture selection (same-day express delivery: +[[studio.expressPerPicture]] per picture). Outdoor Night Shoot pictures are delivered within 48 hours. For weddings, highlight films are delivered within 1 week, and edited wedding photos are delivered within 3–4 weeks after the wedding."
   - q: "Where is your studio located and what are your opening hours?"
     a: "Our studio is located at 82 De ACE HALL, beside Turaya Food Canteen, Yemetu, Ibadan, Oyo State. We are open Monday to Saturday from 9:00 AM to 7:00 PM, and every Sunday from 3:00 PM to 7:00 PM."
   - q: "What are your rates for studio portraits and night shoots?"
-    a: "Creative portraits are ₦3,000 per edited picture (minimum 2 pictures per session; delivered within 24 hours; same-day express delivery: +₦500 per picture). Studio sessions are ₦20,000 per session (5 creatively edited photos, a 1-minute video, all unedited pictures, and 2–3 outfits per session; delivered within 24 hours). Outdoor Night Shoots are ₦20,000 for 5 edited pictures (shot outdoors or on location from 7:00 PM, delivered within 48 hours, extra pictures ₦4,000 each; location/transport fees, if any, confirmed on WhatsApp)."
+    a: "Creative portraits are [[studio.creative]] per edited picture (minimum 2 pictures per session; delivered within 24 hours; same-day express delivery: +[[studio.expressPerPicture]] per picture). Studio sessions are [[studio.session]] per session (5 creatively edited photos, a 1-minute video, all unedited pictures, and 2–3 outfits per session; delivered within 24 hours). Outdoor Night Shoots are [[studio.nightShoot]] for 5 edited pictures (shot outdoors or on location from 7:00 PM, delivered within 48 hours, extra pictures [[studio.nightExtraPicture]] each; location/transport fees, if any, confirmed on WhatsApp)."
   - q: "How does the Night Shoot package work?"
-    a: "The Night Shoot is ₦20,000 for 5 edited pictures, shot outdoors or on location (not in the studio) starting from 7:00 PM. Edited pictures are delivered within 48 hours, and extra pictures are ₦4,000 each. A 50% deposit secures the session, and location or transport fees, if any, are confirmed on WhatsApp (+234 816 820 4080)."
+    a: "The Night Shoot is [[studio.nightShoot]] for 5 edited pictures, shot outdoors or on location (not in the studio) starting from 7:00 PM. Edited pictures are delivered within 48 hours, and extra pictures are [[studio.nightExtraPicture]] each. A 50% deposit secures the session, and location or transport fees, if any, are confirmed on WhatsApp (+234 816 820 4080)."
   - q: "Do you travel outside Ibadan for weddings and events?"
     a: "Yes. While our physical studio base is in Yemetu, Ibadan, we regularly shoot in both Ibadan and Lagos, and are available for travel nationwide on request."
   - q: "What wedding packages do you offer?"
     a: "We offer three full-coverage wedding packages: Essential (one-day photo + film), Classic (our most popular package with photo and highlight video), and Signature Album (with 12×24 flush-mount synthetic photobook, 50 designed pages, in a leather presentation briefcase included). An album collection can also be added to the Essential or Classic package. Current prices are on our Wedding Packages page."
   - q: "Can I do outfit changes during my studio session?"
-    a: "Yes. Our Studio Session (₦20,000) includes 2–3 outfits per session, allowing you to capture different styles and looks."
+    a: "Yes. Our Studio Session ([[studio.session]]) includes 2–3 outfits per session, allowing you to capture different styles and looks."
 ---
 
 <!-- ==========================================================================
@@ -80,7 +80,7 @@ pageFaqs:
         <div>
           <a href="/weddings/" class="hero-wedding-banner" title="Explore Seasonal Wedding Packages">
             <i class="fa-solid fa-ring" aria-hidden="true"></i>
-            <span>Planning a wedding? <strong>Explore Wedding Packages<span class="promo-only"> (From ₦180,000)</span> &rarr;</strong></span>
+            <span>Planning a wedding? <strong>Explore Wedding Packages<span class="promo-only"> (From [[weddings.essential.price]])</span> &rarr;</strong></span>
           </a>
         </div>
       </div>
@@ -373,7 +373,7 @@ pageFaqs:
         <i class="fa-solid fa-download" aria-hidden="true"></i> Download Studio Price List
       </a>
       <a href="/weddings/" class="btn btn-outline">
-        <i class="fa-solid fa-ring" aria-hidden="true"></i> Compare Wedding Packages<span class="promo-only"> (From ₦180,000)</span> &rarr;
+        <i class="fa-solid fa-ring" aria-hidden="true"></i> Compare Wedding Packages<span class="promo-only"> (From [[weddings.essential.price]])</span> &rarr;
       </a>
     </div>
   </div>
@@ -601,9 +601,9 @@ pageFaqs:
         <div class="form-group">
           <label for="service_type">Session / Service Type *</label>
           <select id="service_type" name="service_type" class="form-control">
-            <option value="Creative Portrait (₦3,000/picture, min. 2 pictures)">Creative Portrait (₦3,000/picture, min. 2 pictures)</option>
-            <option value="Studio Session (₦20,000/session)">Studio Session (₦20,000/session)</option>
-            <option value="Night Shoot (₦20,000 — 5 outdoor pictures from 7 PM)">Night Shoot (₦20,000 — 5 outdoor pictures from 7 PM)</option>
+            <option value="Creative Portrait ([[studio.creative]]/picture, min. 2 pictures)">Creative Portrait ([[studio.creative]]/picture, min. 2 pictures)</option>
+            <option value="Studio Session ([[studio.session]]/session)">Studio Session ([[studio.session]]/session)</option>
+            <option value="Night Shoot ([[studio.nightShoot]] — 5 outdoor pictures from 7 PM)">Night Shoot ([[studio.nightShoot]] — 5 outdoor pictures from 7 PM)</option>
             <option value="Wedding Photography Coverage">Wedding Photography Coverage</option>
             <option value="Birthday & Milestone Shoot">Birthday &amp; Milestone Shoot</option>
             <option value="Corporate / Event Coverage">Corporate / Event Coverage</option>

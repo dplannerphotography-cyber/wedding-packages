@@ -11,7 +11,7 @@ heroImage: /assets/portfolio/couples-02.webp
 heroAlt: "Smiling couple in coordinating outfits during a pre-wedding portrait session by DPlanner Photography Ibadan"
 heroCaption: "A relaxed couple portrait session by DPlanner Photography, Ibadan."
 ctaTitle: "Planning Your Pre-Wedding Session in Ibadan?"
-ctaText: "Creative concept portrait sessions start from ₦3,000 per picture with styling consultation and bespoke lighting. Studio or on-location in Ibadan."
+ctaText: "Creative concept portrait sessions start from [[studio.creative]] per picture with styling consultation and bespoke lighting. Studio or on-location in Ibadan."
 ctaBtnText: "Inquire on WhatsApp"
 ctaPackageLink: "/photography/#pricing"
 ctaPackageLabel: "View Studio & Concept Rates"
@@ -94,8 +94,8 @@ This is why many couples choose our dedicated photography studio at **82 De ACE 
   * **Complete Climate Control**: Air-conditioned studio comfort preserves your makeup, hair styling, and ironed clothing.
   * **Distraction-Free Environment**: Focused studio setting for comfortable couple portrait sessions.
   * **Predictable Results**: Consistent, magazine-grade strobe illumination regardless of outdoor weather or time of day.
-  * **Swift Turnaround**: Studio portraits are edited and delivered within **24 hours** of picture selection, with **same-day express delivery available for +₦500 per picture**.
-- **Pricing**: Creative portraits start from **₦3,000 per photo**, while full studio sessions are **₦20,000 per session** (includes 5 creatively edited photos, a 1-minute video, all unedited pictures, and 2–3 outfits per session; same-day express delivery: +₦500 per photo).
+  * **Swift Turnaround**: Studio portraits are edited and delivered within **24 hours** of picture selection, with **same-day express delivery available for +[[studio.expressPerPicture]] per picture**.
+- **Pricing**: Creative portraits start from **[[studio.creative]] per photo**, while full studio sessions are **[[studio.session]] per session** (includes 5 creatively edited photos, a 1-minute video, all unedited pictures, and 2–3 outfits per session; same-day express delivery: +[[studio.expressPerPicture]] per photo).
 
 ---
 

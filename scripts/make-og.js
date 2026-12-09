@@ -8,7 +8,7 @@ const { execFileSync } = require("child_process");
 
 const root = path.join(__dirname, "..");
 const site = require(path.join(root, "src/_data/site.json"));
-const packages = require(path.join(root, "src/_shared/packages.json"));
+const packages = require(path.join(root, "src/_data/packages.js"));
 const outDir = path.join(root, "src/assets/og");
 const naira = (n) => "₦" + Number(n).toLocaleString("en-NG");
 
@@ -68,7 +68,7 @@ const cards = {
     line: "Studio in Yemetu, Ibadan. Shooting in Ibadan and Lagos."
   }),
   weddings: card({
-    kicker: "Wedding packages · book by " + site.promo.endsText,
+    kicker: "Wedding packages · promo prices",
     title: "Wedding Photography & Film",
     price: "From " + naira(packages[0].price),
     line: "Essential · Classic · Signature Album"
@@ -90,7 +90,7 @@ for (const pkg of packages) {
 }
 for (const pkg of packages) {
   cards[pkg.slug] = card({
-    kicker: pkg.isAddon ? "Add to Essential or Classic" : "Wedding package · book by " + site.promo.endsText,
+    kicker: pkg.isAddon ? "Add to Essential or Classic" : "Wedding package · promo price",
     title: pkg.fullName,
     price: naira(pkg.price),
     was: naira(pkg.was),

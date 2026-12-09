@@ -1,7 +1,6 @@
 // Court & registry wedding service (/registry-weddings/).
 //
-// Prices: approved by the owner on 8 Dec 2026 (starting price ₦50,000 and the
-// four package prices below).
+// Prices: approved by the owner on 8 Dec 2026; the numbers live in src/_shared/prices.json.
 //
 // Package inclusions and delivery times: confirmed by the owner on 8 Dec 2026.
 // (If they are ever set back to unconfirmed, the live build shows name and price only;
@@ -10,10 +9,11 @@
 // Photos and testimonials: only authentic DPlanner registry work and genuine client
 // words, with the couple's permission. Sections stay hidden while the lists are empty.
 const preview = process.env.SHOW_DRAFTS === "1";
+const rp = require("../_shared/prices.json").registry; // prices live in src/_shared/prices.json
 const inclusionsConfirmed = true;
 
 module.exports = {
-  startingPrice: 50000,
+  startingPrice: Math.min(rp.essential, rp.express, rp.classic, rp.luxury),
   priceApproved: true,
   showPrice: true,
   isProposal: false,
@@ -25,7 +25,7 @@ module.exports = {
     {
       slug: "registry-essential",
       name: "Registry Essential",
-      price: 50000,
+      price: rp.essential,
       duration: "90 minutes",
       edited: 40,
       tagline: "Your ceremony and your first portraits as a married couple.",
@@ -40,7 +40,7 @@ module.exports = {
     {
       slug: "registry-express",
       name: "Registry Express",
-      price: 65000,
+      price: rp.express,
       duration: "2 hours",
       edited: 60,
       featured: true,
@@ -60,7 +60,7 @@ module.exports = {
     {
       slug: "registry-classic",
       name: "Registry Classic",
-      price: 80000,
+      price: rp.classic,
       duration: "3 hours",
       edited: 80,
       tagline: "More time, with outdoor couple portraits after the ceremony.",
@@ -76,7 +76,7 @@ module.exports = {
     {
       slug: "registry-luxury",
       name: "Registry Luxury",
-      price: 120000,
+      price: rp.luxury,
       duration: "4 hours",
       edited: 120,
       promoFrame: true,
@@ -113,7 +113,7 @@ module.exports = {
 
   // Optional extras. Only the studio session has a published price; the rest are quoted.
   extras: [
-    { name: "Studio session at our Yemetu studio", price: "₦20,000", link: "/studio-prices/" },
+    { name: "Studio session at our Yemetu studio", price: require("../_shared/pricing.js").formatted.studio.session, link: "/studio-prices/" },
     { name: "Extra coverage time", price: "Quoted on WhatsApp" },
     { name: "Additional edited pictures", price: "Quoted on WhatsApp" },
     { name: "Printed photos or a photo album", price: "Quoted on WhatsApp" }

@@ -1,0 +1,115 @@
+[
+  {
+    "slug": "creative",
+    "anchor": "creative",
+    "name": "Creative Portrait",
+    "fullName": "Creative Portrait (Premium)",
+    "badge": "Per-Photo Pricing",
+    "priceUnit": "per edited picture",
+    "priceSub": "Minimum 2 pictures per session • Delivered within 24 hours • Same-day express: +[[studio.expressPerPicture]] per picture",
+    "turnaround": "Within 24 hours",
+    "locationType": "In-Studio (Yemetu, Ibadan)",
+    "popular": false,
+    "tagline": "Individual studio portraits, headshots, graduations & creative setups.",
+    "description": "Creative studio portrait photography at DPlanner Photography in Yemetu, Ibadan: [[studio.creative]] per edited picture (minimum 2 pictures per session), controlled studio strobes, backdrop choice, natural skin retouching, delivered within 24 hours. Same-day express delivery +[[studio.expressPerPicture]] per picture.",
+    "schemaDescription": "Controlled studio strobes, backdrop choice, natural skin retouching and 24-hour delivery at our Yemetu, Ibadan studio. [[studio.creative]] per edited picture, minimum 2 pictures per session (same-day express delivery: +[[studio.expressPerPicture]] per picture). 50% deposit secures the session.",
+    "shareText": "Creative Portrait – [[studio.creative]] per edited picture (minimum 2 pictures; delivered within 24 hours; same-day express +[[studio.expressPerPicture]]/picture). DPlanner Photography, Yemetu, Ibadan.",
+    "waMessage": "Hello DPlanner Photography! I'd like to book the Creative Portrait package ([[studio.creative]] per edited picture) at your Yemetu, Ibadan studio. My preferred date is: ",
+    "ctaLabel": "Book Creative Portrait",
+    "deliveryHours": 24,
+    "features": [
+      "[[studio.creative]] per edited picture",
+      "Minimum 2 pictures per session",
+      "Delivered within 24 hours",
+      "Same-day express delivery: +[[studio.expressPerPicture]] per picture",
+      "Controlled studio strobes & backdrop choice",
+      "Natural skin retouching & high-resolution digital files"
+    ],
+    "rateCard": {
+      "number": "01",
+      "chips": [
+        "Delivered in **{deliveryHours} hours**",
+        "Same-day express **+{expressFeePerPicture}**/picture",
+        "White, grey or black backdrop",
+        "Natural skin retouching"
+      ]
+    }
+  },
+  {
+    "slug": "studio-session",
+    "anchor": "studio-session",
+    "name": "Studio Session",
+    "fullName": "Studio Session Package",
+    "badge": "Complete Studio Package",
+    "priceUnit": "per session",
+    "priceSub": "5 edited photos • 1-minute video • All unedited pictures • 2–3 outfits",
+    "turnaround": "Within 24 hours",
+    "locationType": "In-Studio (Yemetu, Ibadan)",
+    "popular": true,
+    "tagline": "Our complete studio portrait & video session for birthdays, milestones & branding.",
+    "description": "Complete Studio Session at DPlanner Photography in Yemetu, Ibadan for [[studio.session]]: 5 creatively edited photos, a 1-minute video, all unedited pictures, and 2–3 outfits per session. Delivered within 24 hours.",
+    "schemaDescription": "Studio session in Yemetu, Ibadan for [[studio.session]]: includes 5 creatively edited photos, a 1-minute video, all unedited pictures, and 2–3 outfits per session. Delivered within 24 hours. 50% deposit secures the session.",
+    "shareText": "Studio Session – [[studio.session]] (5 creatively edited photos, a 1-minute video, all unedited pictures, 2–3 outfits per session). Delivered within 24 hours. DPlanner Photography, Ibadan.",
+    "waMessage": "Hello DPlanner Photography! I'd like to book the Studio Session package ([[studio.session]] — 5 creatively edited photos, 1-minute video, all unedited pictures, 2–3 outfits) at your Yemetu, Ibadan studio. My preferred date is: ",
+    "ctaLabel": "Book Studio Session",
+    "deliveryHours": 24,
+    "editedPictures": 5,
+    "features": [
+      "5 creatively edited photos",
+      "A 1-minute video",
+      "All unedited pictures included",
+      "2–3 outfits per session",
+      "Controlled studio strobes & backdrop choice",
+      "Delivered within 24 hours (same-day express: +[[studio.expressPerPicture]]/picture)"
+    ],
+    "rateCard": {
+      "number": "02",
+      "tag": "FULL PACKAGE",
+      "featured": true,
+      "chips": [
+        "**{editedPictures}** creatively edited photos",
+        "**1-minute** video",
+        "All unedited pictures",
+        "2–3 outfits",
+        "Delivered in **{deliveryHours} hours**"
+      ]
+    }
+  },
+  {
+    "slug": "night-shoot",
+    "anchor": "night-shoot",
+    "name": "Night Shoot",
+    "fullName": "Outdoor Night Shoot Package",
+    "badge": "Outdoors / On Location",
+    "priceUnit": "for 5 edited pictures",
+    "priceSub": "Outdoors / on location from 7:00 PM • Delivered within 48 hours",
+    "turnaround": "Within 48 hours",
+    "locationType": "Outdoors / On Location (from 7:00 PM)",
+    "popular": false,
+    "tagline": "After-dark outdoor and on-location portrait session starting from 7:00 PM.",
+    "description": "Outdoor Night Shoot package by DPlanner Photography in Ibadan: 5 edited pictures for [[studio.nightShoot]], shot outdoors or on location from 7:00 PM, delivered within 48 hours. Extra pictures [[studio.nightExtraPicture]] each.",
+    "schemaDescription": "Outdoor / on-location Night Shoot starting from 7:00 PM (not in the studio): 5 edited pictures for [[studio.nightShoot]], delivered within 48 hours. Extra edited pictures are [[studio.nightExtraPicture]] each. Location/transport fees, if any, are confirmed on WhatsApp. 50% deposit secures the session.",
+    "shareText": "Night Shoot – [[studio.nightShoot]] for 5 edited pictures (outdoors / on location from 7:00 PM, delivered within 48 hours, extra pictures [[studio.nightExtraPicture]] each). DPlanner Photography, Ibadan.",
+    "waMessage": "Hello DPlanner Photography! I'd like to book the Night Shoot package ([[studio.nightShoot]] for 5 edited pictures, outdoors / on location from 7:00 PM). My preferred date and location are: ",
+    "ctaLabel": "Book Night Shoot",
+    "deliveryHours": 48,
+    "editedPictures": 5,
+    "startTime": "7 PM",
+    "features": [
+      "5 edited pictures for [[studio.nightShoot]]",
+      "Outdoors / on location (not in the studio), from 7:00 PM",
+      "Delivered within 48 hours",
+      "Extra pictures: [[studio.nightExtraPicture]] each",
+      "Location/transport fees, if any, are confirmed on WhatsApp"
+    ],
+    "rateCard": {
+      "number": "03",
+      "chips": [
+        "Outdoors / on location, from **{startTime}**",
+        "Delivered in **{deliveryHours} hours**",
+        "Extra pictures **{extraPicturePrice}** each",
+        "Transport fees (if any) confirmed on WhatsApp"
+      ]
+    }
+  }
+]

@@ -2,7 +2,7 @@
 layout: layouts/post.njk
 title: "Birthday Photoshoot Prices and Ideas in Ibadan: Kids & Milestones"
 seoTitle: "Birthday Photoshoot Prices & Ideas in Ibadan | DPlanner Photography"
-description: "Birthday photoshoot prices in Ibadan: ₦3,000 per edited picture or a ₦20,000 studio session, ideas for kids' and milestone birthdays, and 24-hour delivery in Yemetu."
+description: "Birthday photoshoot prices in Ibadan: [[studio.creative]] per edited picture or a [[studio.session]] studio session, ideas for kids' and milestone birthdays, and 24-hour delivery in Yemetu."
 lead: "From a first birthday to a 70th jubilee, here is what a birthday photoshoot costs at DPlanner Photography in Yemetu, Ibadan, the setups that work best at each age, and how to plan a calm, happy session."
 date: 2026-11-27
 category: "Studio Guide"
@@ -12,7 +12,7 @@ heroImage: /assets/portfolio/children-01.webp
 heroAlt: "Smiling 5-year-old girl with twin buns standing on a platform beside a large white number 5 and pastel balloons, photographed at DPlanner Photography, Ibadan"
 heroCaption: "A 5th birthday balloon set in our Yemetu, Ibadan studio."
 ctaTitle: "Book a Birthday Photoshoot at DPlanner"
-ctaText: "Creative portraits are ₦3,000 per edited picture (minimum 2 pictures, delivered within 24 hours; same-day express +₦500 per picture). The Studio Session is ₦20,000: 5 creatively edited photos, a 1-minute video, all unedited pictures and 2–3 outfits, delivered within 24 hours. A 50% deposit secures your date."
+ctaText: "Creative portraits are [[studio.creative]] per edited picture (minimum 2 pictures, delivered within 24 hours; same-day express +[[studio.expressPerPicture]] per picture). The Studio Session is [[studio.session]]: 5 creatively edited photos, a 1-minute video, all unedited pictures and 2–3 outfits, delivered within 24 hours. A 50% deposit secures your date."
 ctaBtnText: "Book on WhatsApp"
 ctaSourcePage: "birthday_blog"
 ctaPackageLink: "/studio-prices/"
@@ -40,18 +40,18 @@ Our studio prices are the same for every age, so you know the cost before you ar
     </thead>
     <tbody>
       <tr>
-        <td><strong><a href="/studio-prices/#creative">Creative Portrait</a></strong><br><strong>₦3,000</strong> <span style="font-size: 0.85em; color: var(--text-muted); display: block;">per edited picture</span></td>
+        <td><strong><a href="/studio-prices/#creative">Creative Portrait</a></strong><br><strong>[[studio.creative]]</strong> <span style="font-size: 0.85em; color: var(--text-muted); display: block;">per edited picture</span></td>
         <td>
           <ul style="margin: 0; padding-left: 1.2rem; font-size: 0.95em;">
             <li>Minimum <strong>2 pictures</strong> per session</li>
             <li>Delivered within <strong>24 hours</strong></li>
-            <li>Same-day express: <strong>+₦500</strong> per picture</li>
+            <li>Same-day express: <strong>+[[studio.expressPerPicture]]</strong> per picture</li>
             <li>Best for a few quick portraits on the day</li>
           </ul>
         </td>
       </tr>
       <tr>
-        <td><strong><a href="/studio-prices/#studio-session">Studio Session</a></strong><br><strong>₦20,000</strong> <span style="font-size: 0.85em; color: var(--text-muted); display: block;">per session</span></td>
+        <td><strong><a href="/studio-prices/#studio-session">Studio Session</a></strong><br><strong>[[studio.session]]</strong> <span style="font-size: 0.85em; color: var(--text-muted); display: block;">per session</span></td>
         <td>
           <ul style="margin: 0; padding-left: 1.2rem; font-size: 0.95em;">
             <li><strong>5 creatively edited photos</strong></li>
@@ -129,7 +129,7 @@ Ideas for grown-up milestones:
 - **Traditional attire**: aso-oke, gele and agbada photograph beautifully under studio light, especially for 50th, 60th and 70th celebrations.
 - **Generations together**: a parent or grandparent photographed with children and grandchildren turns a birthday into a family heirloom.
 
-Prefer an after-dark, outdoor look for a milestone? Our [Night Shoot](/studio-prices/#night-shoot) is ₦20,000 for 5 edited pictures, shot outdoors or on location from 7:00 PM and delivered within 48 hours.
+Prefer an after-dark, outdoor look for a milestone? Our [Night Shoot](/studio-prices/#night-shoot) is [[studio.nightShoot]] for 5 edited pictures, shot outdoors or on location from 7:00 PM and delivered within 48 hours.
 
 ---
 
@@ -148,6 +148,6 @@ Prefer an after-dark, outdoor look for a milestone? Our [Night Shoot](/studio-pr
 
 - **Address**: **82 De ACE HALL, beside Turaya Food Canteen, Yemetu, Ibadan, Oyo State**.
 - **Opening hours**: **Monday to Saturday, 9:00 AM – 7:00 PM**; **Sunday, 3:00 PM – 7:00 PM**.
-- **Delivery**: studio pictures within **24 hours**, with same-day express available for **+₦500 per picture**.
+- **Delivery**: studio pictures within **24 hours**, with same-day express available for **+[[studio.expressPerPicture]] per picture**.
 
 To get the slot you want, message us a few days ahead with the birthday date and the package you would like.

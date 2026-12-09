@@ -1,7 +1,7 @@
 ---
 layout: layouts/post.njk
 title: "Graduation Photoshoot Prices and Ideas in Ibadan: A Graduate's Guide"
-description: "Planning your convocation photoshoot in Ibadan? Explore transparent studio rates from ₦3,000/photo, creative gown concepts, and fast 24-hour turnaround."
+description: "Planning your convocation photoshoot in Ibadan? Explore transparent studio rates from [[studio.creative]]/photo, creative gown concepts, and fast 24-hour turnaround."
 lead: "Graduating from UI, The Polytechnic Ibadan, Lead City, Koladaisi, or Dominican University? Here is your complete guide to graduation photoshoot prices, creative concepts, and 24-hour delivery at DPlanner Photography, Ibadan."
 date: 2026-11-11
 category: "Studio Guide"
@@ -11,7 +11,7 @@ heroImage: /assets/portfolio/studio-portrait-02.webp
 heroAlt: "Gentleman in emerald green corduroy suit jacket and black turtleneck looking confident, DPlanner Photography Ibadan"
 heroCaption: "A polished studio portrait by DPlanner Photography in Yemetu, Ibadan."
 ctaTitle: "Book Your Convocation Session at DPlanner"
-ctaText: "Creative studio portraits are ₦3,000 per edited picture (24h delivery; same-day express +₦500/picture). Studio sessions are ₦20,000 (5 creatively edited photos, 1-min video, all unedited pictures, 2–3 outfits; 24h delivery). Outdoor Night Shoots are ₦20,000 for 5 edited pictures (from 7:00 PM; 48h delivery)."
+ctaText: "Creative studio portraits are [[studio.creative]] per edited picture (24h delivery; same-day express +[[studio.expressPerPicture]]/picture). Studio sessions are [[studio.session]] (5 creatively edited photos, 1-min video, all unedited pictures, 2–3 outfits; 24h delivery). Outdoor Night Shoots are [[studio.nightShoot]] for 5 edited pictures (from 7:00 PM; 48h delivery)."
 ctaBtnText: "Book on WhatsApp"
 ctaPackageLink: "/studio-prices/"
 ctaPackageLabel: "View & Share Studio Prices"
@@ -44,10 +44,10 @@ At DPlanner Photography, pricing is straightforward: you pay per finished, profe
     <tbody>
       <tr>
         <td><strong><a href="/studio-prices/#creative">Creative Portrait</a></strong></td>
-        <td><strong>₦3,000</strong> <span style="font-size: 0.85em; color: var(--color-text-muted); display: block;">per edited picture</span></td>
+        <td><strong>[[studio.creative]]</strong> <span style="font-size: 0.85em; color: var(--color-text-muted); display: block;">per edited picture</span></td>
         <td>
           <ul style="margin: 0; padding-left: 1.2rem; font-size: 0.95em;">
-            <li>Delivered within <strong>24 hours</strong> (same-day express: +₦500 per picture)</li>
+            <li>Delivered within <strong>24 hours</strong> (same-day express: +[[studio.expressPerPicture]] per picture)</li>
             <li>Controlled studio strobe illumination tailored for radiant skin tones</li>
             <li>Choice of classic seamless backdrops (white, grey, black)</li>
             <li>Professional blemish retouching preserving authentic skin texture</li>
@@ -56,7 +56,7 @@ At DPlanner Photography, pricing is straightforward: you pay per finished, profe
       </tr>
       <tr>
         <td><strong><a href="/studio-prices/#studio-session">Studio Session</a></strong></td>
-        <td><strong>₦20,000</strong> <span style="font-size: 0.85em; color: var(--color-text-muted); display: block;">per session</span></td>
+        <td><strong>[[studio.session]]</strong> <span style="font-size: 0.85em; color: var(--color-text-muted); display: block;">per session</span></td>
         <td>
           <ul style="margin: 0; padding-left: 1.2rem; font-size: 0.95em;">
             <li><strong>5 creatively edited photos</strong></li>
@@ -69,20 +69,20 @@ At DPlanner Photography, pricing is straightforward: you pay per finished, profe
       </tr>
       <tr>
         <td><strong><a href="/studio-prices/#night-shoot">Night Shoot</a></strong></td>
-        <td><strong>₦20,000</strong> <span style="font-size: 0.85em; color: var(--color-text-muted); display: block;">for 5 edited pictures</span></td>
+        <td><strong>[[studio.nightShoot]]</strong> <span style="font-size: 0.85em; color: var(--color-text-muted); display: block;">for 5 edited pictures</span></td>
         <td>
           <ul style="margin: 0; padding-left: 1.2rem; font-size: 0.95em;">
             <li><strong>5 edited pictures</strong></li>
             <li><strong>Outdoors / on location</strong> (not in the studio), from <strong>7:00 PM</strong></li>
             <li>Delivered within <strong>48 hours</strong></li>
-            <li>Extra edited pictures: <strong>₦4,000 each</strong></li>
+            <li>Extra edited pictures: <strong>[[studio.nightExtraPicture]] each</strong></li>
             <li>Location/transport fees, if any, confirmed on WhatsApp</li>
           </ul>
         </td>
       </tr>
       <tr>
         <td><strong>Same-Day Express Delivery (In-Studio)</strong></td>
-        <td><strong>+₦500</strong> <span style="font-size: 0.85em; color: var(--color-text-muted); display: block;">add-on per picture</span></td>
+        <td><strong>+[[studio.expressPerPicture]]</strong> <span style="font-size: 0.85em; color: var(--color-text-muted); display: block;">add-on per picture</span></td>
         <td>
           <ul style="margin: 0; padding-left: 1.2rem; font-size: 0.95em;">
             <li>Priority expedited editing for in-studio portraits delivered same day</li>

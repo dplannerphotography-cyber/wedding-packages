@@ -24,13 +24,24 @@ module.exports = function (eleventyConfig) {
   // JSON-LD: output as a safe string for a <script type="application/ld+json">
   eleventyConfig.addFilter("jsonld", (obj) => JSON.stringify(obj, null, 2).replace(/</g, "\\u003c"));
 
-  const studioPackages = require("./src/_data/studio_packages.json");
+  const studioPackages = require("./src/_data/studio_packages.js");
   const promo = require("./src/_data/promo.js");
 
   // After the promo ends, strip promo-only markup from every page at build time, so no
   // promo or "was" price survives in the HTML (not just hidden by CSS), mark <html> as
   // promo-ended so post-promo text shows without JavaScript, and point WhatsApp links at
   // their promo-free messages.
+  // Prices: every [[studio.session]]-style token in any output (pages, front matter, blog
+  // posts, llms.txt, feeds) becomes the approved price from src/_shared/prices.json.
+  // An unknown token stops the build, so a typo can never publish a wrong price.
+  const pricing = require("./src/_shared/pricing.js");
+  // Fill [[price.path]] tokens inside a template, e.g. before truncating an excerpt.
+  eleventyConfig.addFilter("fillPrices", (str) => (typeof str === "string" ? pricing.fill(str) : str));
+  eleventyConfig.addTransform("fillPrices", function (content) {
+    if (typeof content !== "string" || content.indexOf("[[") === -1) return content;
+    return pricing.fill(content);
+  });
+
   eleventyConfig.addTransform("promoEnded", function (content) {
     if (promo.active || !(this.page.outputPath || "").endsWith(".html")) return content;
     let html = content.replace(/<html lang="en">/, '<html lang="en" class="promo-ended">');
@@ -87,9 +98,9 @@ module.exports = function (eleventyConfig) {
           name: "Wedding Photography & Film Coverage",
           description: "Full-day photography and cinematic film coverage for traditional and white weddings."
         },
-        price: "180000",
+        price: String(require("./src/_shared/prices.json").weddings.essential.price),
         priceCurrency: "NGN",
-        priceValidUntil: site.promo.ends.slice(0, 10),
+        priceValidUntil: promo.ends.slice(0, 10),
         availability: "https://schema.org/InStock",
         url: `${site.url}/weddings/`
       });
@@ -164,7 +175,7 @@ module.exports = function (eleventyConfig) {
         "@type": "Offer",
         price: String(pkg.price),
         priceCurrency: "NGN",
-        priceValidUntil: site.promo.ends.slice(0, 10),
+        priceValidUntil: promo.ends.slice(0, 10),
         availability: "https://schema.org/InStock",
         url: `${site.url}/weddings/${pkg.slug}/`
       };

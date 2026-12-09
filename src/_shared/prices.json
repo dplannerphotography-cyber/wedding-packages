@@ -1,0 +1,23 @@
+{
+  "_readme": "The single list of approved DPlanner prices, in naira. Change a number here and every page, package card, comparison table, share text, FAQ, structured data and WhatsApp booking message updates on the next build. Prices do not change when a promo campaign changes. See docs/PROMOTIONS.md.",
+  "weddings": {
+    "essential":  { "price": 180000, "usual": 200000 },
+    "classic":    { "price": 250000, "usual": 300000 },
+    "signature":  { "price": 450000, "usual": 550000 },
+    "albumAddon": { "price": 180000, "usual": 200000 }
+  },
+  "registry": {
+    "essential": 50000,
+    "express": 65000,
+    "classic": 80000,
+    "luxury": 120000
+  },
+  "studio": {
+    "creative": 3000,
+    "session": 20000,
+    "nightShoot": 20000,
+    "expressPerPicture": 500,
+    "nightExtraPicture": 4000,
+    "extraPicture": 3000
+  }
+}

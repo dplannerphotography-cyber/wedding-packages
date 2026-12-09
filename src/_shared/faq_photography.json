@@ -5,7 +5,7 @@
   },
   {
     "q": "How quickly will I receive my edited pictures?",
-    "a": "In-studio Creative Portraits and Studio Sessions are edited and delivered within 24 hours of your picture selection (same-day express delivery: +₦500 per picture). Outdoor Night Shoot pictures are delivered within 48 hours. For weddings, highlight films are delivered within 1 week, and edited wedding photos are delivered within 3–4 weeks after the wedding."
+    "a": "In-studio Creative Portraits and Studio Sessions are edited and delivered within 24 hours of your picture selection (same-day express delivery: +[[studio.expressPerPicture]] per picture). Outdoor Night Shoot pictures are delivered within 48 hours. For weddings, highlight films are delivered within 1 week, and edited wedding photos are delivered within 3–4 weeks after the wedding."
   },
   {
     "q": "Where is your studio located and what are your opening hours?",
@@ -13,11 +13,11 @@
   },
   {
     "q": "What are your rates for studio portraits and night shoots?",
-    "a": "Creative portraits are ₦3,000 per edited picture (minimum 2 pictures per session; delivered within 24 hours; same-day express delivery: +₦500 per picture). Studio sessions are ₦20,000 per session (5 creatively edited photos, a 1-minute video, all unedited pictures, and 2–3 outfits per session; delivered within 24 hours). Outdoor Night Shoots are ₦20,000 for 5 edited pictures (shot outdoors or on location from 7:00 PM, delivered within 48 hours, extra pictures ₦4,000 each; location/transport fees, if any, confirmed on WhatsApp)."
+    "a": "Creative portraits are [[studio.creative]] per edited picture (minimum 2 pictures per session; delivered within 24 hours; same-day express delivery: +[[studio.expressPerPicture]] per picture). Studio sessions are [[studio.session]] per session (5 creatively edited photos, a 1-minute video, all unedited pictures, and 2–3 outfits per session; delivered within 24 hours). Outdoor Night Shoots are [[studio.nightShoot]] for 5 edited pictures (shot outdoors or on location from 7:00 PM, delivered within 48 hours, extra pictures [[studio.nightExtraPicture]] each; location/transport fees, if any, confirmed on WhatsApp)."
   },
   {
     "q": "How does the Night Shoot package work?",
-    "a": "The Night Shoot is ₦20,000 for 5 edited pictures, shot outdoors or on location (not in the studio) starting from 7:00 PM. Edited pictures are delivered within 48 hours, and extra pictures are ₦4,000 each. A 50% deposit secures the session, and location or transport fees, if any, are confirmed on WhatsApp (+234 816 820 4080)."
+    "a": "The Night Shoot is [[studio.nightShoot]] for 5 edited pictures, shot outdoors or on location (not in the studio) starting from 7:00 PM. Edited pictures are delivered within 48 hours, and extra pictures are [[studio.nightExtraPicture]] each. A 50% deposit secures the session, and location or transport fees, if any, are confirmed on WhatsApp (+234 816 820 4080)."
   },
   {
     "q": "Do you travel outside Ibadan for weddings and events?",
@@ -29,6 +29,6 @@
   },
   {
     "q": "Can I do outfit changes during my studio session?",
-    "a": "Yes. Our Studio Session (₦20,000) includes 2–3 outfits per session, allowing you to capture different styles and looks."
+    "a": "Yes. Our Studio Session ([[studio.session]]) includes 2–3 outfits per session, allowing you to capture different styles and looks."
   }
 ]

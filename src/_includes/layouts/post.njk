@@ -82,7 +82,7 @@ ogType: article
               <div class="post-card-body">
                 <span class="label-over" style="font-size:0.72rem; margin-bottom:4px;">{{ post.data.category or "Guide" }}</span>
                 <h4>{{ post.data.title }}</h4>
-                <p>{{ post.data.description | truncate(110) }}</p>
+                <p>{{ post.data.description | fillPrices | truncate(110) }}</p>
                 <span class="post-card-link">Read Guide &rarr;</span>
               </div>
             </a>

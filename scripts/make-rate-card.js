@@ -13,7 +13,7 @@ const nunjucks = require("nunjucks");
 
 const root = path.join(__dirname, "..");
 const site = require(path.join(root, "src/_data/site.json"));
-const packages = require(path.join(root, "src/_data/studio_packages.json"));
+const packages = require(path.join(root, "src/_data/studio_packages.js"));
 const tplDir = path.join(__dirname, "rate-card");
 const fontDir = path.join(tplDir, "fonts");
 const assetsDir = path.join(root, "src/assets");
