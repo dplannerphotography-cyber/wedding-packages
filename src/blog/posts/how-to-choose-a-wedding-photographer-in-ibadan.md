@@ -83,7 +83,7 @@ Having a physical studio provides vital accountability:
 - You can inspect physical handcrafted photobook briefcases before ordering.
 - You have an established point of contact for inquiries and pickups.
 
-DPlanner Photography is based at **82 De ACE HALL, beside Turaya Food Canteen, Yemetu, Ibadan**, and is verified on Google with a **4.9 rating from 46 client reviews**.
+DPlanner Photography is based at **82 De ACE HALL, beside Turaya Food Canteen, Yemetu, Ibadan**, and is verified on Google with a **4.9 rating from 48 client reviews**.
 
 ---
 
